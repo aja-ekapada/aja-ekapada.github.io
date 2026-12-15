@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Aja S.">
-<meta name="description" content="A three-stage FLUX.1-dev LoRA hyperparameter study on one subject. Training steps matter more than learning rate, and twenty images is the working point.">
+<meta name="description" content="A three-stage seven-factor FLUX.1-dev LoRA experiment on one subject. Training steps matter more than learning rate, and twenty images is the working point.">
 
 <title>FLUX LoRA Influencer-Likeness Research – Aja S.</title>
 <style>
@@ -186,14 +186,14 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="FLUX LoRA Influencer-Likeness Research – Aja S.">
-<meta property="og:description" content="A three-stage FLUX.1-dev LoRA hyperparameter study on one subject. Training steps matter more than learning rate, and twenty images is the working point.">
+<meta property="og:description" content="A three-stage seven-factor FLUX.1-dev LoRA experiment on one subject. Training steps matter more than learning rate, and twenty images is the working point.">
 <meta property="og:image" content="https://aja-ekapada.github.io/flux-lora-likeness/figures/link_preview.png">
 <meta property="og:site_name" content="Aja S.">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:alt" content="Scatter plot of image-prompt cosine similarity against transfer face similarity for LoRAs trained on 10, 20 and 30 images at the learning-rate 2e-4, rank 8 cell, with arrows from 10 to 20 to 30 and a ring marking the recommended 20.">
 <meta name="twitter:title" content="FLUX LoRA Influencer-Likeness Research – Aja S.">
-<meta name="twitter:description" content="A three-stage FLUX.1-dev LoRA hyperparameter study on one subject. Training steps matter more than learning rate, and twenty images is the working point.">
+<meta name="twitter:description" content="A three-stage seven-factor FLUX.1-dev LoRA experiment on one subject. Training steps matter more than learning rate, and twenty images is the working point.">
 <meta name="twitter:image" content="https://aja-ekapada.github.io/flux-lora-likeness/figures/link_preview.png">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
@@ -284,7 +284,7 @@ window.Quarto = {
   <li><a href="#full-sweep" id="toc-full-sweep" class="nav-link" data-scroll-target="#full-sweep"><span class="header-section-number">6</span> Full Sweep</a>
   <ul class="collapse">
   <li><a href="#config-1" id="toc-config-1" class="nav-link" data-scroll-target="#config-1"><span class="header-section-number">6.1</span> Config</a></li>
-  <li><a href="#axes-design" id="toc-axes-design" class="nav-link" data-scroll-target="#axes-design"><span class="header-section-number">6.2</span> Axes Design</a></li>
+  <li><a href="#factors-design" id="toc-factors-design" class="nav-link" data-scroll-target="#factors-design"><span class="header-section-number">6.2</span> Factors Design</a></li>
   <li><a href="#threats-to-validity" id="toc-threats-to-validity" class="nav-link" data-scroll-target="#threats-to-validity"><span class="header-section-number">6.3</span> Threats to Validity</a></li>
   <li><a href="#execution-1" id="toc-execution-1" class="nav-link" data-scroll-target="#execution-1"><span class="header-section-number">6.4</span> Execution</a></li>
   <li><a href="#results-2" id="toc-results-2" class="nav-link" data-scroll-target="#results-2"><span class="header-section-number">6.5</span> Results</a></li>
@@ -309,7 +309,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">FLUX LoRA Influencer-Likeness Research</h1>
-<p class="subtitle lead">A three-stage hyperparameter study (Pilot, Partial Sweep, Full Sweep) of how learning rate, rank, training steps, dataset size, timestep sampling, dropout and inference scale trade identity fidelity against prompt adherence for one subject.</p>
+<p class="subtitle lead">A three-stage experiment on how seven LoRA training and inference factors (learning rate, rank, training steps, dataset size, timestep sampling, dropout and LoRA scale) trade identity fidelity against prompt adherence.</p>
   <div class="quarto-categories">
     <div class="quarto-category">LoRA</div>
     <div class="quarto-category">FLUX</div>
@@ -321,7 +321,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    A three-stage FLUX.1-dev LoRA hyperparameter study on one subject. Training steps matter more than learning rate, and twenty images is the working point.
+    A three-stage seven-factor FLUX.1-dev LoRA experiment on one subject. Training steps matter more than learning rate, and twenty images is the working point.
   </div>
 </div>
 
@@ -352,10 +352,22 @@ window.Quarto = {
 
 <section id="summary" class="level1 unnumbered">
 <h1 class="unnumbered">Summary</h1>
-<p><strong>Question:</strong> Which Low-Rank Adaptation (LoRA) training hyperparameters and inference-time settings give a FLUX.1-dev adapter the best trade-off between identity fidelity and prompt adherence for one subject, and how should that trade-off be measured so the answer transfers? Identity fidelity means the image looks like the subject. Prompt adherence means the image follows the requested scene, style, outfit or product.</p>
-<p><strong>Design:</strong> The study has three stages on a single subject, a well-known public figure with 30 openly licensed photographs. One evaluation serves all stages. It uses 25 prompts in five buckets of five prompts each, one demand per bucket: identity_only asks for the subject and nothing else, product_conditioning adds a product beside her, style_shift changes the rendering style, outfit_shift specifies clothing, and context_shift places her in a scene with priors of its own. Every checkpoint is scored on two metrics. The first is a commercial face_sim score against held-out reference photographs. The second is an image-prompt cosine for prompt adherence. They are reported separately throughout. The one place they combine is the face_sim × cosine_sim checkpoint-selection rule. Identity is read on two test sets, one sharing events with the training data and one not. A Pilot validated the toolchain and set the checkpoints to evaluate. A Partial Sweep of six configurations at a fixed 2000 steps under a cosine schedule found that configurations converge at widely different step counts. A fixed budget therefore confounds every comparison, so the sweep was stopped and redesigned. The Full Sweep trains each cell to a per-LR cap at constant LR and selects the best checkpoint afterwards from the scored trajectory. It screens learning rate (LR) {5e-5, 1e-4, 2e-4} × rank {4, 8, 16, 32} in full. Dataset size, timestep sampling, LoRA dropout and inference-time adapter scale are tested at one cell.</p>
-<p><strong>Findings:</strong> Trained to convergence, learning rate × rank stops differentiating: the twelve screen cells sit within 6.9 face_sim points and 0.005 cosine_sim of each other, and no cell wins by a clear margin. Across those cells the identity-versus-prompt-adherence trade-off is real but weak (correlation −0.33), far steeper along training than across converged configurations. Training steps matter more than learning rate. The configuration the Partial Sweep had written off (lr 5e-5, rank 8, transfer face_sim 16) reaches 82 when trained to its own convergence. Twenty images is the working point; thirty may trade face_sim for prompt adherence rather than improve both. Learning rate separates viable from non-viable configurations at a fixed budget, rank separates second within a learning rate, and a face fits in rank 8. Among timestep samplers shift is the clear loser; between sigmoid and linear no winner can be declared, and the switch’s effect changes between ranks. LoRA dropout and scaling the adapter down move along the trade-off rather than to a better one. Nothing supports moving off the near-universal inference-scale default of 1.0, though scaling up buys face_sim at the lowest-cost slope measured. The base model carries no usable prior on this subject (no-adapter identity_only 26 against 97-99 trained). The adapter therefore teaches an identity rather than sharpening one. Same-event references make an easier test, not a memorization trap: they flatter every checkpoint, most mid-learning, and flip the best-checkpoint pick in half the cells. Every headline number is therefore read on the event-clean set.</p>
-<p><strong>What this does not establish:</strong> Fine rankings within the screen. A mechanism for the identity-versus-transfer gap, which neither regularizer relieved. Every cell ran once, and every reported best-checkpoint score is selected on the metric it reports, so it is an upper bound. The numbers come from one subject, one dataset and one face-recognition model. What transfers is the procedure: held-out multi-reference scoring on two test sets, and per-LR training caps with retrospective checkpoint selection. The values do not.</p>
+<p><strong>Question:</strong> Which Low-Rank Adaptation (LoRA) training hyperparameters and inference-time settings give a FLUX.1-dev adapter the best trade-off between <strong>identity fidelity</strong> and <strong>prompt adherence</strong> for one subject, and how should that trade-off be measured so the answer transfers? Identity fidelity means the image looks like the subject. Prompt adherence means the image follows the requested scene, style, outfit or product.</p>
+<p><strong>Design:</strong> The experiment has three stages on a single subject, a well-known public figure with 30 openly licensed photographs. It uses <strong>25 prompts</strong> split into <strong>five buckets</strong> of five prompts each, each testing one specific situation. The <strong>identity_only</strong> bucket uses the subject alone, while the four <strong>transfer buckets</strong> add a product, a rendering style, an outfit or a scene. Identity fidelity is evaluated using the AWS Rekognition similarity score (<strong>face_sim</strong>, 0–100) against held-out reference photographs. Prompt adherence is evaluated using the Contrastive Language-Image Pre-training (CLIP) cosine similarity between image and prompt (<strong>cosine_sim</strong>, −1 to 1). Identity is evaluated on two test sets, one sharing photo shoot events with the training data and one not. The Pilot stage validated the toolchain and set the checkpoints to evaluate. The Partial Sweep stage with six configurations at a fixed 2000 steps under a cosine schedule found that configurations converge at widely different step counts. A fixed budget therefore confounds every comparison, so the sweep was stopped and redesigned. The Full Sweep stage screens all twelve combinations (cells) of learning rate {5e-5, 1e-4, 2e-4} × rank {4, 8, 16, 32}. Dataset size, timestep sampling, LoRA dropout and LoRA scale are tested at one or a few cells. Unlike the Partial Sweep stage, this stage trains each cell to a per-learning-rate training-step cap on a constant learning-rate schedule and selects the best checkpoint afterward from the scored trajectory.</p>
+<p><strong>Results:</strong></p>
+<ul>
+<li>Trained to convergence, learning rate × rank stops differentiating: the twelve screen cells sit within 6.9 face_sim points and 0.005 cosine_sim of each other, and no cell wins by a clear margin.</li>
+<li>Across those cells the identity-versus-prompt-adherence trade-off is real but weak (correlation −0.33), far steeper along training than across converged configurations.</li>
+<li>Training steps matter more than learning rate. The configuration the Partial Sweep had written off (lr 5e-5, rank 8, transfer face_sim 16) reaches 82 when trained to its own convergence.</li>
+<li>Twenty images is the working point; thirty may give up transfer face_sim to gain prompt adherence rather than improve both.</li>
+<li>Learning rate separates viable from non-viable configurations at a fixed budget, rank separates second within a learning rate, and a face fits in rank 8.</li>
+<li>Among timestep samplers shift is the clear loser; between sigmoid and linear no winner can be declared, and the switch’s effect changes between ranks.</li>
+<li>LoRA dropout and scaling the adapter down move along the trade-off rather than to a better one.</li>
+<li>Nothing supports moving off the near-universal LoRA-scale default of 1.0, though scaling up buys face_sim at the lowest-cost slope measured.</li>
+<li>The base model carries no usable prior on this subject (no-adapter identity_only 26 against 97-99 trained). The adapter therefore teaches an identity rather than sharpening one.</li>
+<li>Same-event references make an easier test, not a memorization trap: they flatter every checkpoint, most mid-learning, and flip the best-checkpoint pick in half the cells. Every headline number is therefore read on the event-clean set.</li>
+</ul>
+<p><strong>What this does not establish:</strong> Fine rankings within the screen. A mechanism for the identity-versus-transfer gap, which neither regularizer relieved. Every cell ran once, and every reported best-checkpoint score is selected on the metric it reports, so it is an upper bound. The numbers come from one subject, one dataset and one face-recognition model. What transfers is the procedure: held-out multi-reference scoring on two test sets, and per-learning-rate training caps with retrospective checkpoint selection. The values do not.</p>
 </section>
 <section id="research-question" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Research question</h1>
@@ -385,7 +397,7 @@ window.Quarto = {
 <li><p><strong>cosine_sim:</strong> OpenCLIP ViT-L/14 <span class="citation" data-cites="radford2021clip cherti2023openclip"><a href="#ref-radford2021clip" role="doc-biblioref">[8]</a>, <a href="#ref-cherti2023openclip" role="doc-biblioref">[9]</a></span> image-prompt cosine similarity, the prompt-adherence axis. It is largely set by the base model and perturbed by the adapter in proportion to how much identity it has learned. It is stored as <code>clip_cosine</code> per image and <code>mean_cosine</code> per bucket. Raw CLIP cosine_sim values occupy a narrow band of roughly 0 to 0.4 in practice, which is why CLIPScore rescales them by 2.5 <span class="citation" data-cites="hessel2021clipscore"><a href="#ref-hessel2021clipscore" role="doc-biblioref">[10]</a></span>. Matched image-prompt pairs here sit near 0.21-0.25, so differences of a few thousandths are meaningful.</p></li>
 </ul>
 <p>The two metrics are reported separately throughout, per bucket. Per-bucket values are arithmetic means over the bucket’s 5 prompts, unweighted and without outlier filtering. They are the axes of the trade-off this project characterizes. The pair is the one the identity-personalization literature uses: a face-embedding similarity on detected face crops for identity and CLIP text-image similarity for prompt adherence <span class="citation" data-cites="ruiz2022dreambooth li2023photomaker"><a href="#ref-ruiz2022dreambooth" role="doc-biblioref">[4]</a>, <a href="#ref-li2023photomaker" role="doc-biblioref">[11]</a></span>, with the held-out-reference discipline of <span class="citation" data-cites="metalora2025"><a href="#ref-metalora2025" role="doc-biblioref">[12]</a></span>. The difference here is that the face embedding comes from a commercial recognition service rather than FaceNet or ArcFace.</p>
-<p>Best checkpoints are selected by maximising face_sim × cosine_sim on the transfer buckets, the four buckets other than identity_only. In practice face_sim dominates the product, because its checkpoint-to-checkpoint spread is far larger than cosine_sim’s. cosine_sim breaks ties on face_sim plateaus.</p>
+<p>Best checkpoints are selected by maximizing face_sim × cosine_sim on the transfer buckets, the four buckets other than identity_only. In practice face_sim dominates the product, because its checkpoint-to-checkpoint spread is far larger than cosine_sim’s. cosine_sim breaks ties on face_sim plateaus.</p>
 <section id="the-two-test-sets" class="level3" data-number="2.4.1">
 <h3 data-number="2.4.1" class="anchored" data-anchor-id="the-two-test-sets"><span class="header-section-number">2.4.1</span> The two test sets</h3>
 <p>A face_sim score conflates two quantities. One is whether the generated face is the subject’s. The other is whether the generated image happens to share lighting, styling and framing with the reference photograph. One number cannot separate them. Identity is therefore scored against two test sets that differ in one property: whether the reference shares an event with the training data.</p>
@@ -434,7 +446,7 @@ Table&nbsp;1: The two test sets.
 </div>
 </figure>
 </div>
-<p>Both sets were built by the same pipeline. Rekognition CompareFaces was run against three training anchors, all three had to match, the face box had to be at least 200 px, and the crop is 1024x1024 at 2.2x the box. Test set 1 was cut from raw images rejected during dataset preparation, mostly multi-person shots. The subject was identified against known-good training images and cropped out. Test set 2 was fetched fresh under Creative Commons licences, because the processed pool is exactly 30 images and fully consumed at n=30. Reusing a training image for evaluation inflates estimates <span class="citation" data-cites="metalora2025"><a href="#ref-metalora2025" role="doc-biblioref">[12]</a></span>. Neither set therefore enters any training subset.</p>
+<p>Both sets were built by the same pipeline. Rekognition CompareFaces was run against three training anchors, all three had to match, the face box had to be at least 200 px, and the crop is 1024x1024 at 2.2x the box. Test set 1 was cut from raw images rejected during dataset preparation, mostly multi-person shots. The subject was identified against known-good training images and cropped out. Test set 2 was fetched fresh under Creative Commons licenses, because the processed pool is exactly 30 images and fully consumed at n=30. Reusing a training image for evaluation inflates estimates <span class="citation" data-cites="metalora2025"><a href="#ref-metalora2025" role="doc-biblioref">[12]</a></span>. Neither set therefore enters any training subset.</p>
 <p>Admission to either set used the same CompareFaces model that scores the generations. Absolute scores therefore lean high relative to an unfiltered test set. The filter applies to both sets equally, so between-set gaps and between-checkpoint comparisons are less affected than absolute levels.</p>
 <p>Per generated image, Rekognition CompareFaces is called once per reference and the mean across references is the score. This is the multiple-source-image comparison the API reference itself recommends against false negatives <span class="citation" data-cites="aws_comparefaces"><a href="#ref-aws_comparefaces" role="doc-biblioref">[7]</a></span>. Per-reference scores are stored per image, so the aggregation rule can change without re-calling the API. Every run retains its generated images, so scoring a second set costs Rekognition calls only.</p>
 <p><strong>Which is canonical:</strong> Test set 2, the harder set, is the headline number throughout. A score against it is the more conservative claim. Test set 1 is reported alongside it wherever the gap between the two is informative.</p>
@@ -574,7 +586,7 @@ Table&nbsp;2: Common config: ai-toolkit defaults accepted or changed in both swe
 </section>
 <section id="execution-plan" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Execution Plan</h1>
-<p>The work ran in three stages, each informing the next, on one toolchain. The toolchain is the data pipeline, grid-generated ai-toolkit configs, the 25-prompt eval harness with both scorers, and side-by-side comparison sheets of generated images. A <em>hyperparameter configuration</em> is one assignment of a value to every swept hyperparameter, for example (lr 1e-4, r16, n=20). It is referred to simply as a configuration in the rest of this document.</p>
+<p>The work ran in three stages, each informing the next, on one toolchain. The toolchain is the data pipeline, grid-generated ai-toolkit configs, the 25-prompt eval harness with both scorers, and side-by-side comparison sheets of generated images. A <em>configuration</em> is one assignment of a value to every swept factor, for example (lr 1e-4, r16, n=20).</p>
 <div id="tbl-stages" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -602,12 +614,12 @@ Table&nbsp;3: The three stages.
 </tr>
 <tr class="even">
 <td>Partial Sweep</td>
-<td>6 of 14 planned configurations over three axes (learning rate, rank, dataset size) at a fixed 2000-step budget, then stopped</td>
+<td>6 of 14 planned configurations over three factors (learning rate, rank, dataset size) at a fixed 2000-step budget, then stopped</td>
 <td>LR × rank corners and a dataset-size ablation</td>
 </tr>
 <tr class="odd">
 <td>Full Sweep</td>
-<td>3×4 LR × rank screen with per-LR budgets, plus dataset-size, timestep-sampling, dropout and inference-scale blocks</td>
+<td>3×4 LR × rank screen with per-LR budgets, plus dataset-size, timestep-sampling, dropout and LoRA-scale blocks</td>
 <td>the comparison at convergence</td>
 </tr>
 </tbody>
@@ -947,13 +959,13 @@ Table&nbsp;6: Partial Sweep config: deviations from ai-toolkit defaults.
 <td style="text-align: left;"><code>lr</code></td>
 <td style="text-align: left;">1e-6</td>
 <td style="text-align: left;">{5e-5, 1e-4, 2e-4}</td>
-<td style="text-align: left;">Sweep axis; the default is a do-nothing floor</td>
+<td style="text-align: left;">Sweep factor; the default is a do-nothing floor</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>linear</code> (rank)</td>
 <td style="text-align: left;">4</td>
 <td style="text-align: left;">{8, 16, 32, 64} planned; {8, 16, 64} run</td>
-<td style="text-align: left;">Sweep axis</td>
+<td style="text-align: left;">Sweep factor</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>steps</code></td>
@@ -964,13 +976,13 @@ Table&nbsp;6: Partial Sweep config: deviations from ai-toolkit defaults.
 <tr class="even">
 <td style="text-align: left;"><code>lr_scheduler</code></td>
 <td style="text-align: left;"><code>constant</code></td>
-<td style="text-align: left;"><code>cosine_sim</code>, no warmup</td>
+<td style="text-align: left;"><code>cosine</code>, no warmup</td>
 <td style="text-align: left;">Smooth decay; the cosine horizon is tied to <code>steps</code>, so each run’s LR-at-step function depends on its own number of training steps</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Dataset size</td>
 <td style="text-align: left;">-</td>
-<td style="text-align: left;">n=20 across the grid; n=10 at the centre configuration</td>
+<td style="text-align: left;">n=20 across the grid; n=10 at the center configuration</td>
 <td style="text-align: left;">One ablation at the Pilot’s configuration</td>
 </tr>
 <tr class="even">
@@ -986,7 +998,7 @@ Table&nbsp;6: Partial Sweep config: deviations from ai-toolkit defaults.
 <td style="text-align: left;">Regularization deferred</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Inference LoRA scale</td>
+<td style="text-align: left;">LoRA scale</td>
 <td style="text-align: left;">-</td>
 <td style="text-align: left;">1.0</td>
 <td style="text-align: left;">The trained scale; not a Partial Sweep variable</td>
@@ -2079,10 +2091,10 @@ Figure&nbsp;8: Mean cosine_sim per bucket, averaged over configurations.
 <h2 data-number="5.4" class="anchored" data-anchor-id="analysis-1"><span class="header-section-number">5.4</span> Analysis</h2>
 <section id="reading-the-two-grids-together-prompt-adherence-moves-inversely-to-identity" class="level3" data-number="5.4.1">
 <h3 data-number="5.4.1" class="anchored" data-anchor-id="reading-the-two-grids-together-prompt-adherence-moves-inversely-to-identity"><span class="header-section-number">5.4.1</span> Reading the two grids together — Prompt adherence moves inversely to identity</h3>
-<div id="fig-ps-face-vs-cosine_sim-by-bucket" class="quarto-float quarto-figure quarto-figure-center anchored" alt="face_sim vs cosine_sim for every configuration and checkpoint, coloured by bucket, absolute and one panel per bucket, test set 2">
+<div id="fig-ps-face-vs-cosine_sim-by-bucket" class="quarto-float quarto-figure quarto-figure-center anchored" alt="face_sim vs cosine_sim for every configuration and checkpoint, colored by bucket, absolute and one panel per bucket, test set 2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ps-face-vs-cosine_sim-by-bucket-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/23_ps_face_vs_cosine_by_bucket.svg" class="img-fluid figure-img" alt="face_sim vs cosine_sim for every configuration and checkpoint, coloured by bucket, absolute and one panel per bucket, test set 2">
+<img src="figures/23_ps_face_vs_cosine_by_bucket.svg" class="img-fluid figure-img" alt="face_sim vs cosine_sim for every configuration and checkpoint, colored by bucket, absolute and one panel per bucket, test set 2">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ps-face-vs-cosine_sim-by-bucket-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;9: Across configurations and checkpoints the correlation between face_sim and cosine_sim is negative in every transfer bucket. The legend gives ρ and the residual sd σ per bucket. The dashed lines are least-squares fits. The lower panels repeat the points one bucket per panel on the bucket’s own cosine_sim range; every panel spans the same 0.016, so the within-bucket slopes are visible and comparable. The steepness of the trade-off tracks how much the prompt asks for beyond the subject.
@@ -2116,8 +2128,8 @@ Figure&nbsp;10: outfit_shift and context_shift, every configuration and checkpoi
 </ul>
 </section>
 </section>
-<section id="ps-finding-1-rank-rank-64-is-not-conclusively-better-and-is-dropped" class="level3" data-number="5.4.2">
-<h3 data-number="5.4.2" class="anchored" data-anchor-id="ps-finding-1-rank-rank-64-is-not-conclusively-better-and-is-dropped"><span class="header-section-number">5.4.2</span> PS-Finding-1 — Rank: rank 64 is not conclusively better, and is dropped</h3>
+<section id="sec-ps-rank" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="sec-ps-rank"><span class="header-section-number">5.4.2</span> Rank: rank 64 is not conclusively better, and is dropped</h3>
 <div id="fig-ps-mean-face-per-rank" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mean face_sim vs. training steps, one line per rank, test set 2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ps-mean-face-per-rank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2129,14 +2141,14 @@ Figure&nbsp;11: Mean face_sim vs.&nbsp;training steps, one line per rank; the fi
 </figure>
 </div>
 <ul>
-<li><strong>Finding:</strong> Where the learning rate converges, rank 64 buys little. At 2e-4 it ends within 4.6 five-bucket points of rank 8 (89.0 against 84.3) at eight times the parameters.</li>
+<li><strong>Result:</strong> Where the learning rate converges, rank 64 buys little. At 2e-4 it ends within 4.6 five-bucket points of rank 8 (89.0 against 84.3) at eight times the parameters.</li>
 <li><strong>Why a low rank is enough:</strong> Face identity is a low-dimensional target. A face personalizes with a rank-1 adapter of about 30K parameters without losing face-recognition fidelity <span class="citation" data-cites="ruiz2023hyperdreambooth"><a href="#ref-ruiz2023hyperdreambooth" role="doc-biblioref">[21]</a></span>. Beyond the rank that encodes it, extra rank costs prompt adherence rather than buying identity <span class="citation" data-cites="shenaj2026layers"><a href="#ref-shenaj2026layers" role="doc-biblioref">[22]</a></span>.</li>
 <li><strong>Caveat:</strong> Read this as a heuristic, not a measured main effect. It rests on four corner configurations at two ranks and a fixed number of training steps.</li>
 </ul>
 <p><strong>Implication:</strong> Drop rank=64 and explore {8, 16, 32}. At four times rank 16’s parameters it is not conclusively better, so there is no strong reason to carry it once 32 enters the grid.</p>
 </section>
-<section id="ps-finding-2-training-steps-convergence-timing-depends-on-the-configuration" class="level3" data-number="5.4.3">
-<h3 data-number="5.4.3" class="anchored" data-anchor-id="ps-finding-2-training-steps-convergence-timing-depends-on-the-configuration"><span class="header-section-number">5.4.3</span> PS-Finding-2 — Training steps: convergence timing depends on the configuration</h3>
+<section id="sec-ps-steps" class="level3" data-number="5.4.3">
+<h3 data-number="5.4.3" class="anchored" data-anchor-id="sec-ps-steps"><span class="header-section-number">5.4.3</span> Training steps: convergence timing depends on the configuration</h3>
 <div id="fig-ps-mean-face-per-config" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Five-bucket mean face_sim vs. training steps, one line per configuration, test set 2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ps-mean-face-per-config-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2158,20 +2170,20 @@ Figure&nbsp;13: Heatmap of face gained from step 1000 to 2000, configurations 1-
 </figure>
 </div>
 <ul>
-<li><strong>Finding:</strong> The learning rate sets when a configuration stops improving. The 2e-4 cells are flat from step 1000 (lr2e-4/r64) and 1500 (lr2e-4/r8). lr1e-4/r16 is flat from 1500. lr5e-5/r64 is still rising at 2000, and lr5e-5/r8 stays below face_sim 20.</li>
+<li><strong>Result:</strong> The learning rate sets when a configuration stops improving. The 2e-4 cells are flat from step 1000 (lr2e-4/r64) and 1500 (lr2e-4/r8). lr1e-4/r16 is flat from 1500. lr5e-5/r64 is still rising at 2000, and lr5e-5/r8 stays below face_sim 20.</li>
 <li><strong>Why the sweep stopped at 6 of 14 configurations:</strong> The Pilot’s two-checkpoint Decision rested on a plateau seen at one configuration. Configurations 1-6 showed that only configuration 1 was flat after step 1000. Every other configuration was still gaining between 1000 and 2000 (<a href="#fig-postmortem-delta-heatmap" class="quarto-xref">Figure&nbsp;13</a>). At a shared number of training steps the sweep could not tell a weak configuration from a slow one, and the remaining eight configurations would have carried the same confound.</li>
 </ul>
-<p><strong>Implication:</strong> Train each configuration to its own convergence point, not to fixed training steps. Characterize convergence in the design and compare at converged performance in the analysis. Regularize a configuration that has peaked and begun to decline rather than train it further. More generally, pruning an axis needs a stated interaction assumption and an inexpensive check that would falsify it.</p>
+<p><strong>Implication:</strong> Train each configuration to its own convergence point, not to fixed training steps. Characterize convergence in the design and compare at converged performance in the analysis. Regularize a configuration that has peaked and begun to decline rather than train it further. More generally, pruning an factor needs a stated interaction assumption and an inexpensive check that would falsify it.</p>
 </section>
-<section id="ps-finding-3-buckets-they-converge-at-different-rates-within-the-same-configuration" class="level3" data-number="5.4.4">
-<h3 data-number="5.4.4" class="anchored" data-anchor-id="ps-finding-3-buckets-they-converge-at-different-rates-within-the-same-configuration"><span class="header-section-number">5.4.4</span> PS-Finding-3 — Buckets: they converge at different rates within the same configuration</h3>
+<section id="sec-ps-buckets" class="level3" data-number="5.4.4">
+<h3 data-number="5.4.4" class="anchored" data-anchor-id="sec-ps-buckets"><span class="header-section-number">5.4.4</span> Buckets: they converge at different rates within the same configuration</h3>
 <ul>
-<li><strong>Finding:</strong> Within a single configuration, the optimal checkpoint for one bucket is not necessarily the optimal checkpoint for another. The rings in <a href="#fig-ps-buckets-per-config" class="quarto-xref">Figure&nbsp;6</a> mark each trajectory’s peak; within a panel they do not fall on one step.</li>
+<li><strong>Result:</strong> Within a single configuration, the optimal checkpoint for one bucket is not necessarily the optimal checkpoint for another. The rings in <a href="#fig-ps-buckets-per-config" class="quarto-xref">Figure&nbsp;6</a> mark each trajectory’s peak; within a panel they do not fall on one step.</li>
 </ul>
 <p><strong>Implication:</strong> Report the peak per (configuration, bucket) rather than aggregating away the trade-off, and state which bucket a recommended checkpoint optimizes for.</p>
 </section>
-<section id="ps-finding-4-dataset-size-more-images-give-better-results-at-lr1e-4r16" class="level3" data-number="5.4.5">
-<h3 data-number="5.4.5" class="anchored" data-anchor-id="ps-finding-4-dataset-size-more-images-give-better-results-at-lr1e-4r16"><span class="header-section-number">5.4.5</span> PS-Finding-4 — Dataset size: more images give better results at lr1e-4/r16</h3>
+<section id="sec-ps-dataset" class="level3" data-number="5.4.5">
+<h3 data-number="5.4.5" class="anchored" data-anchor-id="sec-ps-dataset"><span class="header-section-number">5.4.5</span> Dataset size: more images score higher at lr1e-4/r16</h3>
 <div id="fig-ps-dataset-size" class="quarto-float quarto-figure quarto-figure-center anchored" alt="lr1e-4/r16: n=10 to n=20 per bucket at step 1500, test set 2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ps-dataset-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2183,8 +2195,8 @@ Figure&nbsp;14: Each bucket appears twice, n=10 then n=20 at the same step. Ever
 </figure>
 </div>
 <ul>
-<li><strong>Finding:</strong> At step 1500, n=20 beats n=10 on every bucket by +9.9 to +14.1, with no consistent prompt-adherence cost.</li>
-<li><strong>Why more images help:</strong> The gain is largest on style_shift and outfit_shift. More pose, expression and lighting variation helps the LoRA generalize, the mechanism practitioner guidance gives for favouring varied over redundant images <span class="citation" data-cites="segmind_fluxguide"><a href="#ref-segmind_fluxguide" role="doc-biblioref">[23]</a></span>.</li>
+<li><strong>Result:</strong> At step 1500, n=20 beats n=10 on every bucket by +9.9 to +14.1, with no consistent prompt-adherence cost.</li>
+<li><strong>Why more images help:</strong> The gain is largest on style_shift and outfit_shift. More pose, expression and lighting variation helps the LoRA generalize, the mechanism practitioner guidance gives for favoring varied over redundant images <span class="citation" data-cites="segmind_fluxguide"><a href="#ref-segmind_fluxguide" role="doc-biblioref">[23]</a></span>.</li>
 </ul>
 <p><strong>Implication:</strong> Add dataset size 30 to see whether even more images help.</p>
 </section>
@@ -2196,17 +2208,17 @@ Figure&nbsp;14: Each bucket appears twice, n=10 then n=20 at the same step. Ever
 <h2 data-number="6.1" class="anchored" data-anchor-id="config-1"><span class="header-section-number">6.1</span> Config</h2>
 <p>This document specifies the Full Sweep in two parts:</p>
 <ul>
-<li><strong>Axes Design:</strong> One section per axis. Each states which values or methods are used and why, and whether the axis could be studied separately from the main screen and on what basis. Separability is argued per axis rather than assumed.</li>
+<li><strong>Factors Design:</strong> One section per factor. Each states which values or methods are used and why, and whether the factor could be studied separately from the main screen and on what basis. Separability is argued per factor rather than assumed.</li>
 <li><strong>Threats to Validity:</strong> What could make these conclusions non-transferable.</li>
 </ul>
-<p>A full factorial over LR × rank × training steps × dataset size × timestep sampling × dropout × inference scale would exceed 100 training runs. The Full Sweep runs 18.</p>
+<p>A full factorial over LR × rank × training steps × dataset size × timestep sampling × dropout × LoRA scale would exceed 100 training runs. The Full Sweep runs 18.</p>
 </section>
-<section id="axes-design" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="axes-design"><span class="header-section-number">6.2</span> Axes Design</h2>
+<section id="factors-design" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="factors-design"><span class="header-section-number">6.2</span> Factors Design</h2>
 <section id="separability-the-general-argument" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="separability-the-general-argument"><span class="header-section-number">6.2.1</span> Separability: the general argument</h3>
-<p>The Partial Sweep’s failure was not that it pruned the design. It pruned training steps without stating the assumption that made pruning valid, and without any check that would have caught the assumption breaking [PS-Finding-2].</p>
-<p>The screening literature licenses this kind of pruning through three principles <span class="citation" data-cites="wu2009experiments"><a href="#ref-wu2009experiments" role="doc-biblioref">[24]</a></span>. Effect sparsity says few effects in a factorial matter. For hyperparameters specifically, only a few matter and which ones differs by dataset <span class="citation" data-cites="bergstra2012random"><a href="#ref-bergstra2012random" role="doc-biblioref">[25]</a></span>. Hierarchical ordering says low-order effects matter more than high-order ones. Effect heredity says an interaction is unlikely to matter unless a parent main effect does. Box and Wilson’s sequential method is the same logic in practice: screen, move to the region of interest, characterize, confirm <span class="citation" data-cites="box1951experimental"><a href="#ref-box1951experimental" role="doc-biblioref">[26]</a></span>. Bengio’s manual-search recommendation is coordinate descent, one hyperparameter at a time from the best configuration so far <span class="citation" data-cites="bengio2012practical"><a href="#ref-bengio2012practical" role="doc-biblioref">[27]</a></span>. All are conditional. Pruning is sound <em>when the assumption holds</em>. Each axis section therefore states, under <strong>Separability bucket</strong>, which assumption it makes and what would falsify it.</p>
+<p>The Partial Sweep’s failure was not that it pruned the design. It pruned training steps without stating the assumption that made pruning valid, and without any check that would have caught the assumption breaking (training steps, <a href="#sec-ps-steps" class="quarto-xref">§5.4.3</a>).</p>
+<p>The screening literature licenses this kind of pruning through three principles <span class="citation" data-cites="wu2009experiments"><a href="#ref-wu2009experiments" role="doc-biblioref">[24]</a></span>. Effect sparsity says few effects in a factorial matter. For hyperparameters specifically, only a few matter and which ones differs by dataset <span class="citation" data-cites="bergstra2012random"><a href="#ref-bergstra2012random" role="doc-biblioref">[25]</a></span>. Hierarchical ordering says low-order effects matter more than high-order ones. Effect heredity says an interaction is unlikely to matter unless a parent main effect does. Box and Wilson’s sequential method is the same logic in practice: screen, move to the region of interest, characterize, confirm <span class="citation" data-cites="box1951experimental"><a href="#ref-box1951experimental" role="doc-biblioref">[26]</a></span>. Bengio’s manual-search recommendation is coordinate descent, one hyperparameter at a time from the best configuration so far <span class="citation" data-cites="bengio2012practical"><a href="#ref-bengio2012practical" role="doc-biblioref">[27]</a></span>. All are conditional. Pruning is sound <em>when the assumption holds</em>. Each factor section therefore states, under <strong>Separability bucket</strong>, which assumption it makes and what would falsify it.</p>
 <p>Buckets:</p>
 <ul>
 <li><strong>(i) Structurally separable:</strong> Excluded by construction, not by an independence claim.</li>
@@ -2215,61 +2227,61 @@ Figure&nbsp;14: Each bucket appears twice, n=10 then n=20 at the same step. Ever
 <li><strong>(iv) Not separable:</strong> Must be absorbed into the design, not pruned.</li>
 </ul>
 </section>
-<section id="axis1-lr-learning-rate-5e-5-1e-4-2e-4" class="level3" data-number="6.2.2">
-<h3 data-number="6.2.2" class="anchored" data-anchor-id="axis1-lr-learning-rate-5e-5-1e-4-2e-4"><span class="header-section-number">6.2.2</span> Axis1-LR: Learning rate = {5e-5, 1e-4, 2e-4}</h3>
+<section id="factor1-lr-learning-rate-5e-5-1e-4-2e-4" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="factor1-lr-learning-rate-5e-5-1e-4-2e-4"><span class="header-section-number">6.2.2</span> Factor1-LR: Learning rate = {5e-5, 1e-4, 2e-4}</h3>
 <p>The learning rate sets the size of each optimizer update, and with it how fast the adapter learns.</p>
 <p><strong>Values:</strong> Three levels, geometric spacing, unchanged from the Partial Sweep.</p>
-<p><strong>Why these values:</strong> They span published FLUX practice. The low end, 1e-4, is EliGen’s setting <span class="citation" data-cites="eligen2025"><a href="#ref-eligen2025" role="doc-biblioref">[28]</a></span> and a rank-8 SimpleTuner run <span class="citation" data-cites="bghira_simpletuner635"><a href="#ref-bghira_simpletuner635" role="doc-biblioref">[29]</a></span>. The high end, 2e-4, is SimpleTuner’s rank-32 run <span class="citation" data-cites="bghira_simpletuner635"><a href="#ref-bghira_simpletuner635" role="doc-biblioref">[29]</a></span>. The 4e-4 one guide recommends <span class="citation" data-cites="segmind_fluxguide"><a href="#ref-segmind_fluxguide" role="doc-biblioref">[23]</a></span> sits above the range and was not tested. The Partial Sweep ran the same levels, and its LR ranking was confounded by the fixed number of training steps [PS-Finding-2]. That is a reason to re-run them under a corrected design, not to change them.</p>
+<p><strong>Why these values:</strong> They span published FLUX practice. The low end, 1e-4, is EliGen’s setting <span class="citation" data-cites="eligen2025"><a href="#ref-eligen2025" role="doc-biblioref">[28]</a></span> and a rank-8 SimpleTuner run <span class="citation" data-cites="bghira_simpletuner635"><a href="#ref-bghira_simpletuner635" role="doc-biblioref">[29]</a></span>. The high end, 2e-4, is SimpleTuner’s rank-32 run <span class="citation" data-cites="bghira_simpletuner635"><a href="#ref-bghira_simpletuner635" role="doc-biblioref">[29]</a></span>. The 4e-4 one guide recommends <span class="citation" data-cites="segmind_fluxguide"><a href="#ref-segmind_fluxguide" role="doc-biblioref">[23]</a></span> sits above the range and was not tested. The Partial Sweep ran the same levels, and its LR ranking was confounded by the fixed number of training steps (<a href="#sec-ps-steps" class="quarto-xref">§5.4.3</a>). That is a reason to re-run them under a corrected design, not to change them.</p>
 </section>
-<section id="axis2-rank-rank-4-8-16-32" class="level3" data-number="6.2.3">
-<h3 data-number="6.2.3" class="anchored" data-anchor-id="axis2-rank-rank-4-8-16-32"><span class="header-section-number">6.2.3</span> Axis2-Rank: Rank = {4, 8, 16, 32}</h3>
+<section id="factor2-rank-rank-4-8-16-32" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="factor2-rank-rank-4-8-16-32"><span class="header-section-number">6.2.3</span> Factor2-Rank: Rank = {4, 8, 16, 32}</h3>
 <p>Rank sets the width of the low-rank update, the number of directions the adapter can write into the frozen weights, and with it the adapter’s capacity.</p>
-<p><strong>Values:</strong> Four levels, geometric spacing. Rank 64 is dropped [PS-Finding-1]. Community guidance starts at 32 and warns that higher rank may overfit low-diversity datasets <span class="citation" data-cites="segmind_fluxguide"><a href="#ref-segmind_fluxguide" role="doc-biblioref">[23]</a></span>. Rank 4 is added.</p>
+<p><strong>Values:</strong> Four levels, geometric spacing. Rank 64 is dropped (rank, <a href="#sec-ps-rank" class="quarto-xref">§5.4.2</a>). Community guidance starts at 32 and warns that higher rank may overfit low-diversity datasets <span class="citation" data-cites="segmind_fluxguide"><a href="#ref-segmind_fluxguide" role="doc-biblioref">[23]</a></span>. Rank 4 is added.</p>
 <p><strong>Why these values:</strong> LoRA rests on the intrinsic-dimensionality hypothesis <span class="citation" data-cites="aghajanyan2021intrinsic"><a href="#ref-aghajanyan2021intrinsic" role="doc-biblioref">[30]</a></span>. Fine-tuning lives in a subspace far smaller than the parameter count, so a rank-r constraint loses little <span class="citation" data-cites="hu2021lora"><a href="#ref-hu2021lora" role="doc-biblioref">[31]</a></span>, and a single identity is a narrow target. Geometric spacing covers an 8x range in four runs. For positive-valued hyperparameters the ratio between levels, not their difference, predicts the size of the effect, so levels are placed evenly in the logarithm <span class="citation" data-cites="bengio2012practical"><a href="#ref-bengio2012practical" role="doc-biblioref">[27]</a></span>. Linear spacing would waste levels where the response is flat.</p>
-<p><strong>Why add rank 4:</strong> [PS-Finding-1] shows 8 is <em>sufficient</em>, not <em>minimal</em>, so the capability floor is unprobed. ai-toolkit’s default rank is 4, below the previous floor. The r4 cells test where that floor is, whether rank 4 keeps pace with 8-32 or falls off.</p>
+<p><strong>Why add rank 4:</strong> The Partial Sweep rank result (<a href="#sec-ps-rank" class="quarto-xref">§5.4.2</a>) shows 8 is <em>sufficient</em>, not <em>minimal</em>, so the capability floor is unprobed. ai-toolkit’s default rank is 4, below the previous floor. The r4 cells test where that floor is, whether rank 4 keeps pace with 8-32 or falls off.</p>
 <p><strong>Caveat:</strong> Alpha = rank throughout (Common config). “Rank does not help” is therefore a claim about that scaling convention, not about rank in general.</p>
 </section>
 <section id="why-lr-and-rank-are-swept-together" class="level3" data-number="6.2.4">
 <h3 data-number="6.2.4" class="anchored" data-anchor-id="why-lr-and-rank-are-swept-together"><span class="header-section-number">6.2.4</span> Why LR and rank are swept together</h3>
-<p>The screen must be the pair of axes with the largest, most entangled main effects, since everything downstream is conditioned on it. LR and rank interact by construction. LR sets how fast the update moves and rank sets how many directions it may occupy. The effective step size per direction depends on both through alpha/r scaling <span class="citation" data-cites="kalajdzievski2023rslora"><a href="#ref-kalajdzievski2023rslora" role="doc-biblioref">[20]</a></span>, so they cannot be studied one at a time. The Partial Sweep showed the interaction empirically (Partial Sweep — Results, face_sim per bucket vs.&nbsp;training steps, first two orderings): the learning rate separates first, every higher-LR configuration above every lower-LR one in every bucket, and rank separates second, within a learning rate. The size of the rank effect still depended on the learning rate (43.1 five-bucket points between the ranks at 5e-5 against 4.6 at 2e-4), so rank read at one learning rate would not have transferred to another. LR × rank therefore runs as a full 3x4 factorial, the only unpruned part of the Full Sweep.</p>
+<p>The screen must be the pair of factors with the largest, most entangled main effects, since everything downstream is conditioned on it. LR and rank interact by construction. LR sets how fast the update moves and rank sets how many directions it may occupy. The effective step size per direction depends on both through alpha/r scaling <span class="citation" data-cites="kalajdzievski2023rslora"><a href="#ref-kalajdzievski2023rslora" role="doc-biblioref">[20]</a></span>, so they cannot be studied one at a time. The Partial Sweep showed the interaction empirically (Partial Sweep — Results, face_sim per bucket vs.&nbsp;training steps, first two orderings): the learning rate separates first, every higher-LR configuration above every lower-LR one in every bucket, and rank separates second, within a learning rate. The size of the rank effect still depended on the learning rate (43.1 five-bucket points between the ranks at 5e-5 against 4.6 at 2e-4), so rank read at one learning rate would not have transferred to another. LR × rank therefore runs as a full 3x4 factorial, the only unpruned part of the Full Sweep.</p>
 <p><strong>The winner cell:</strong> The winner cell is the (LR, rank) cell that outperforms every other cell by two criteria, in order:</p>
 <ol type="1">
 <li><strong>Performance:</strong> Irrespective of the number of training steps used, it outperforms the others under the selection rule (Scoring) by a clear margin.</li>
 <li><strong>Tie-break:</strong> In case of a tie, the cell with the best transfer face_sim.</li>
 </ol>
-<p>“At the winner cell” in the sections below means this winner cell. The dataset-size, timestep-sampling and dropout blocks each run at this (LR, rank) winner cell while varying their own axis.</p>
+<p>“At the winner cell” in the sections below means this winner cell. The dataset-size, timestep-sampling and dropout blocks each run at this (LR, rank) winner cell while varying their own factor.</p>
 </section>
-<section id="axis3-steps-training-steps-per-cell-training-to-convergence" class="level3" data-number="6.2.5">
-<h3 data-number="6.2.5" class="anchored" data-anchor-id="axis3-steps-training-steps-per-cell-training-to-convergence"><span class="header-section-number">6.2.5</span> Axis3-Steps: Training steps = per-cell training to convergence</h3>
+<section id="factor3-steps-training-steps-per-cell-training-to-convergence" class="level3" data-number="6.2.5">
+<h3 data-number="6.2.5" class="anchored" data-anchor-id="factor3-steps-training-steps-per-cell-training-to-convergence"><span class="header-section-number">6.2.5</span> Factor3-Steps: Training steps = per-cell training to convergence</h3>
 <p>Training steps set how many optimizer updates a cell receives, and so where on its learning curve it stops.</p>
-<p><strong>Method:</strong> Each cell trains to a per-LR cap and saves checkpoints throughout. Its best checkpoint is chosen afterwards from the evaluated trajectory rather than by a stopping rule during training. This needs no in-loop monitoring, yields the full learning curve, and lets the selection rule change without retraining. Its cost is that some cells train past their peak. That is also the only way to observe the overtraining the Partial Sweep showed on test set 1 (Partial Sweep - Results). It is the opposite choice to adaptive early stopping <span class="citation" data-cites="li2018hyperband"><a href="#ref-li2018hyperband" role="doc-biblioref">[32]</a></span>, which saves compute by not training past the point where a run underperforms.</p>
+<p><strong>Method:</strong> Each cell trains to a per-LR cap and saves checkpoints throughout. Its best checkpoint is chosen afterward from the evaluated trajectory rather than by a stopping rule during training. This needs no in-loop monitoring, yields the full learning curve, and lets the selection rule change without retraining. Its cost is that some cells train past their peak. That is also the only way to observe the overtraining the Partial Sweep showed on test set 1 (Partial Sweep - Results). It is the opposite choice to adaptive early stopping <span class="citation" data-cites="li2018hyperband"><a href="#ref-li2018hyperband" role="doc-biblioref">[32]</a></span>, which saves compute by not training past the point where a run underperforms.</p>
 <p><strong>Budgets:</strong> Initial caps are 3000 steps at lr=2e-4, 4000 at 1e-4 and 5000 at 5e-5. The spacing prices only the prior that slower LRs converge later. The 5000 cap for 5e-5 is a declared bet, because the Partial Sweep gives no upper bound for it (still moving at its final checkpoint). The 2e-4 cap doubles as the floor. No characterized cell trains fewer than 3000 steps (≥6 checkpoints).</p>
-<p>The caps are allocations, not convergence claims. A cell unconverged at its cap has its best checkpoint on the border of the interval searched. That is the case where the search should be pushed past the border <span class="citation" data-cites="bengio2012practical"><a href="#ref-bengio2012practical" role="doc-biblioref">[27]</a></span>, so the cell is extended in 1000-step increments to a ceiling of cap+2000. A cell still climbing at its ceiling is reported unconverged rather than compared, and is itself a finding.</p>
+<p>The caps are allocations, not convergence claims. A cell unconverged at its cap has its best checkpoint on the border of the interval searched. That is the case where the search should be pushed past the border <span class="citation" data-cites="bengio2012practical"><a href="#ref-bengio2012practical" role="doc-biblioref">[27]</a></span>, so the cell is extended in 1000-step increments to a ceiling of cap+2000. A cell still climbing at its ceiling is reported unconverged rather than compared, and is itself a result.</p>
 <p>Extensions are a human decision, made at cap on a per-configuration summary (per-bucket trajectory, last-two-window deltas, incremental cost).</p>
 <p><strong>LR schedule:</strong> Constant with a 50-step warmup (Full Sweep — Config). A schedule whose shape depends on the number of training steps, as cosine_sim does, complicates extending the cap of an unconverged configuration. A constant LR does not, and it is ai-toolkit’s default <span class="citation" data-cites="ostris_aitoolkit"><a href="#ref-ostris_aitoolkit" role="doc-biblioref">[18]</a></span>.</p>
 <p><strong>Convergence:</strong> A configuration is taken as converged when every bucket’s face_sim on test set 2 changes by no more than 2-3 points over the last 500-step window. A bucket still gaining more than that means the configuration is still improving, and extension is decided at cap from those last-window deltas. The literature offers no standard finite-step convergence point, so this is a working reading, not a formal test.</p>
 <p><strong>Separability bucket:</strong> (iv) — absorbed</p>
 <ul>
 <li><strong>Assumption:</strong> The Partial Sweep assumed that the convergence point at (lr=1e-4, r=16) generalizes across the grid.</li>
-<li><strong>Status:</strong> Falsified [PS-Finding-2]. The interaction is strong and first-order.</li>
-<li><strong>Handling:</strong> Absorbed. It is optimized out within each cell by training to its own convergence [PS-Finding-2], with training steps to convergence reported as an outcome. That is the standard treatment for a strongly interacting nuisance parameter.</li>
+<li><strong>Status:</strong> Falsified by the training-steps result (<a href="#sec-ps-steps" class="quarto-xref">§5.4.3</a>). The interaction is strong and first-order.</li>
+<li><strong>Handling:</strong> Absorbed. It is optimized out within each cell by training to its own convergence (<a href="#sec-ps-steps" class="quarto-xref">§5.4.3</a>), with training steps to convergence reported as an outcome. That is the standard treatment for a strongly interacting nuisance parameter.</li>
 <li><strong>Falsification check:</strong> A cell still climbing at its ceiling (Budgets, above).</li>
 </ul>
 </section>
-<section id="axis4-ds-dataset-size-10-20-30-at-equal-training-steps" class="level3" data-number="6.2.6">
-<h3 data-number="6.2.6" class="anchored" data-anchor-id="axis4-ds-dataset-size-10-20-30-at-equal-training-steps"><span class="header-section-number">6.2.6</span> Axis4-DS: Dataset size = {10, 20, 30} at equal training steps</h3>
+<section id="factor4-ds-dataset-size-10-20-30-at-equal-training-steps" class="level3" data-number="6.2.6">
+<h3 data-number="6.2.6" class="anchored" data-anchor-id="factor4-ds-dataset-size-10-20-30-at-equal-training-steps"><span class="header-section-number">6.2.6</span> Factor4-DS: Dataset size = {10, 20, 30} at equal training steps</h3>
 <p>Dataset size n is the number of training images the adapter sees; it sets how much appearance variation the adapter can learn from.</p>
 <p><strong>Values:</strong> Three levels. n=20 is the screen default. n=10 and n=30 run at the winner cell only (The winner cell, above).</p>
-<p><strong>Why these values:</strong> They bracket the two published regimes. DreamBooth’s original protocol used 3-5 subject images <span class="citation" data-cites="ruiz2022dreambooth"><a href="#ref-ruiz2022dreambooth" role="doc-biblioref">[4]</a></span>. FLUX community guidance recommends 25-30 for a focused subject <span class="citation" data-cites="segmind_fluxguide"><a href="#ref-segmind_fluxguide" role="doc-biblioref">[23]</a></span>. The Partial Sweep measured +10 to +14 face_sim from n=10 to n=20 [PS-Finding-4], so more images helped. n=30 tests whether the gain continues.</p>
+<p><strong>Why these values:</strong> They bracket the two published regimes. DreamBooth’s original protocol used 3-5 subject images <span class="citation" data-cites="ruiz2022dreambooth"><a href="#ref-ruiz2022dreambooth" role="doc-biblioref">[4]</a></span>. FLUX community guidance recommends 25-30 for a focused subject <span class="citation" data-cites="segmind_fluxguide"><a href="#ref-segmind_fluxguide" role="doc-biblioref">[23]</a></span>. The Partial Sweep measured +10 to +14 face_sim from n=10 to n=20 (<a href="#sec-ps-dataset" class="quarto-xref">§5.4.5</a>), so more images helped. n=30 tests whether the gain continues.</p>
 <p><strong>Separability bucket:</strong> (ii) — winner cell sufficient</p>
 <ul>
 <li><strong>Interaction:</strong> The optimal n plausibly depends on rank. Rank caps how many distinct appearances the adapter can fit, and more varied images demand more of that capacity. Community guidance states the interaction outright: higher rank overfits low-diversity datasets <span class="citation" data-cites="segmind_fluxguide"><a href="#ref-segmind_fluxguide" role="doc-biblioref">[23]</a></span>.</li>
-<li><strong>Handling:</strong> The axis is nonetheless run at one cell, for cost.</li>
+<li><strong>Handling:</strong> The factor is nonetheless run at one cell, for cost.</li>
 <li><strong>Scope limit:</strong> n is characterized at the winner cell only. A rank-dependent optimal n is untested.</li>
 </ul>
 </section>
-<section id="axis5-tssampling-timestep-sampling-sigmoid-shift-linear" class="level3" data-number="6.2.7">
-<h3 data-number="6.2.7" class="anchored" data-anchor-id="axis5-tssampling-timestep-sampling-sigmoid-shift-linear"><span class="header-section-number">6.2.7</span> Axis5-TSSampling: Timestep sampling = {sigmoid, shift, linear}</h3>
+<section id="factor5-tssampling-timestep-sampling-sigmoid-shift-linear" class="level3" data-number="6.2.7">
+<h3 data-number="6.2.7" class="anchored" data-anchor-id="factor5-tssampling-timestep-sampling-sigmoid-shift-linear"><span class="header-section-number">6.2.7</span> Factor5-TSSampling: Timestep sampling = {sigmoid, shift, linear}</h3>
 <p><code>timestep_type</code> sets which noise levels the objective weights, so it changes the adapter learned.</p>
 <p><strong>Values:</strong> sigmoid (baseline), shift and linear. The baseline is already in the screen, so the block adds two new cells at the winner cell, shift and linear.</p>
 <p><strong>Why timestep sampling and not min-SNR gamma:</strong> ai-toolkit also exposes min-SNR-γ (minimum signal-to-noise ratio weighting), which reweights the loss per timestep <span class="citation" data-cites="hang2023minsnr"><a href="#ref-hang2023minsnr" role="doc-biblioref">[33]</a></span>. Under the rectified-flow objective it is the same control as the sampling density π(t) in a different parametrization, equivalent to the loss weighting <span class="math inline">w_t = \frac{t}{1-t}\,\pi(t)</span> <span class="citation" data-cites="esser2024sd3"><a href="#ref-esser2024sd3" role="doc-biblioref">[34]</a></span>, and the sampling-density form is the one the SD3 line argues in, so that form is swept and min-SNR-γ stays off.</p>
@@ -2278,14 +2290,14 @@ Figure&nbsp;14: Each bucket appears twice, n=10 then n=20 at the same step. Ever
 <ul>
 <li><strong>Assumption:</strong> None. An interaction is expected, since sampling sets which noise levels the adapter must model, which both capacity and gradient variance touch.</li>
 <li><strong>Basis:</strong> Sequencing, not independence. The main effect is contested in the literature <span class="citation" data-cites="fasterdit2024 curriculum2026sampling"><a href="#ref-fasterdit2024" role="doc-biblioref">[35]</a>, <a href="#ref-curriculum2026sampling" role="doc-biblioref">[36]</a></span> and absent for FLUX, so hierarchical ordering says measure it first <span class="citation" data-cites="wu2009experiments"><a href="#ref-wu2009experiments" role="doc-biblioref">[24]</a></span>.</li>
-<li><strong>Falsification check:</strong> One extra cell, about 3 GPU-hours. The best arm is re-run at a non-winning rank. If the effect reverses or vanishes there, heredity is falsified for this axis and that is reported instead.</li>
+<li><strong>Falsification check:</strong> One extra cell, about 3 GPU-hours. The best arm is re-run at a non-winning rank. If the effect reverses or vanishes there, heredity is falsified for this factor and that is reported instead.</li>
 </ul>
 </section>
-<section id="axis6-dropout-lora-dropout-0-0.1" class="level3" data-number="6.2.8">
-<h3 data-number="6.2.8" class="anchored" data-anchor-id="axis6-dropout-lora-dropout-0-0.1"><span class="header-section-number">6.2.8</span> Axis6-Dropout: LoRA dropout = {0, 0.1}</h3>
+<section id="factor6-dropout-lora-dropout-0-0.1" class="level3" data-number="6.2.8">
+<h3 data-number="6.2.8" class="anchored" data-anchor-id="factor6-dropout-lora-dropout-0-0.1"><span class="header-section-number">6.2.8</span> Factor6-Dropout: LoRA dropout = {0, 0.1}</h3>
 <p>LoRA dropout is standard dropout <span class="citation" data-cites="srivastava2014dropout"><a href="#ref-srivastava2014dropout" role="doc-biblioref">[37]</a></span> applied inside the adapter. During training a random fraction of the <code>lora_down</code> output is zeroed before <code>lora_up</code> <span class="citation" data-cites="ostris_aitoolkit"><a href="#ref-ostris_aitoolkit" role="doc-biblioref">[18]</a></span>, so the update cannot depend on any fixed subset of its rank directions. That is a constraint on the adapter’s capacity in the usual regularization sense.</p>
 <p><strong>Values:</strong> One arm at 0.1 against the winner cell as its control. The baseline is not regularization-free (caption dropout — Common config).</p>
-<p><strong>Why this axis:</strong> Low-cost insurance against overfitting, which subject-driven fine-tuning is known to suffer <span class="citation" data-cites="ruiz2022dreambooth noiseconsistency2025"><a href="#ref-ruiz2022dreambooth" role="doc-biblioref">[4]</a>, <a href="#ref-noiseconsistency2025" role="doc-biblioref">[38]</a></span>. The Partial Sweep showed only faint signs of it: outfit_shift flat after step 1000 at lr2e-4/r8, and context peak-and-decline at rank 64, both on test set 1. The arm therefore guards against a possibility, not an observed signature.</p>
+<p><strong>Why this factor:</strong> Low-cost insurance against overfitting, which subject-driven fine-tuning is known to suffer <span class="citation" data-cites="ruiz2022dreambooth noiseconsistency2025"><a href="#ref-ruiz2022dreambooth" role="doc-biblioref">[4]</a>, <a href="#ref-noiseconsistency2025" role="doc-biblioref">[38]</a></span>. The Partial Sweep showed only faint signs of it: outfit_shift flat after step 1000 at lr2e-4/r8, and context peak-and-decline at rank 64, both on test set 1. The arm therefore guards against a possibility, not an observed signature.</p>
 <p><strong>Separability bucket:</strong> (ii) — winner cell sufficient</p>
 <ul>
 <li><strong>Interaction:</strong> Dropout’s effect may depend on rank or learning rate.</li>
@@ -2293,38 +2305,38 @@ Figure&nbsp;14: Each bucket appears twice, n=10 then n=20 at the same step. Ever
 <li><strong>Falsification check:</strong> None, an accepted gap.</li>
 </ul>
 </section>
-<section id="axis7-ls-inference-lora-scale-0.7-0.85-1.0-1.15" class="level3" data-number="6.2.9">
-<h3 data-number="6.2.9" class="anchored" data-anchor-id="axis7-ls-inference-lora-scale-0.7-0.85-1.0-1.15"><span class="header-section-number">6.2.9</span> Axis7-LS: Inference LoRA scale = {0.7, 0.85, 1.0, 1.15}</h3>
-<p>The inference LoRA scale is the multiplier on the adapter’s contribution when it is loaded onto the base model. It applies at generation time, to already-trained checkpoints.</p>
+<section id="factor7-ls-lora-scale-0.7-0.85-1.0-1.15" class="level3" data-number="6.2.9">
+<h3 data-number="6.2.9" class="anchored" data-anchor-id="factor7-ls-lora-scale-0.7-0.85-1.0-1.15"><span class="header-section-number">6.2.9</span> Factor7-LS: LoRA scale = {0.7, 0.85, 1.0, 1.15}</h3>
+<p>The LoRA scale is the multiplier on the adapter’s contribution when it is loaded onto the base model. It applies at generation time, to already-trained checkpoints.</p>
 <p><strong>Values:</strong> Four levels around the Partial Sweep default and reference point, 1.0.</p>
-<p><strong>Why this axis:</strong> [PS-Finding-3] showed buckets converge at different rates within one configuration, so “which checkpoint do I ship” has no single answer. Inference scale is a second inference-time parameter on the same trade-off, and the Full Sweep asks whether it substitutes for choosing an earlier checkpoint. The two directions carry different hypotheses:</p>
+<p><strong>Why this factor:</strong> The Partial Sweep bucket result (<a href="#sec-ps-buckets" class="quarto-xref">§5.4.4</a>) showed buckets converge at different rates within one configuration, so “which checkpoint do I ship” has no single answer. LoRA scale is a second inference-time parameter on the same trade-off, and the Full Sweep asks whether it substitutes for choosing an earlier checkpoint. The two directions carry different hypotheses:</p>
 <ul>
 <li><strong>Below 1.0 (0.7, 0.85):</strong> The identity signal, the face direction itself, should survive attenuation, while an overfit component, what the adapter memorized beyond the face (the training-set styling that suppresses prompt adherence), may not. For a converged adapter, scaling down is, under local convexity, the minimizer of the training objective plus a Hessian-weighted L2 penalty toward the base weights, “Tikhonov regularization” in the terms of <span class="citation" data-cites="rewarddiversity2024"><a href="#ref-rewarddiversity2024" role="doc-biblioref">[39]</a></span>.</li>
 <li><strong>Above 1.0 (1.15):</strong> A trained checkpoint may under-assert the identity at scale 1.0. Amplifying the adapter’s contribution past its trained strength would then recover face_sim from the same checkpoint without retraining.</li>
 </ul>
 <p><strong>Separability bucket:</strong> (i) — separable by timing</p>
 <ul>
-<li><strong>Not an independence claim:</strong> Scale traverses the ray <span class="math inline">\theta_{\text{base}} + \alpha'\,\theta_{\text{LoRA}}</span>, whose direction is fixed by every other axis, so the interaction is total.</li>
+<li><strong>Not an independence claim:</strong> Scale traverses the ray <span class="math inline">\theta_{\text{base}} + \alpha'\,\theta_{\text{LoRA}}</span>, whose direction is fixed by every other factor, so the interaction is total.</li>
 <li><strong>Why outside the factorial:</strong> It is applied after training at zero training cost <span class="citation" data-cites="rewarddiversity2024"><a href="#ref-rewarddiversity2024" role="doc-biblioref">[39]</a></span>. Any configuration’s scale curve costs one eval run.</li>
-<li><strong>Scope limit:</strong> 3 of 12 screen cells, spanning the observed behaviour.</li>
+<li><strong>Scope limit:</strong> 3 of 12 screen cells, spanning the observed behavior.</li>
 </ul>
 </section>
-<section id="axis8-alpha-alpha-4-8-16-32-tied-to-rank" class="level3" data-number="6.2.10">
-<h3 data-number="6.2.10" class="anchored" data-anchor-id="axis8-alpha-alpha-4-8-16-32-tied-to-rank"><span class="header-section-number">6.2.10</span> Axis8-Alpha: Alpha = {4, 8, 16, 32}, tied to rank</h3>
+<section id="factor8-alpha-alpha-4-8-16-32-tied-to-rank" class="level3" data-number="6.2.10">
+<h3 data-number="6.2.10" class="anchored" data-anchor-id="factor8-alpha-alpha-4-8-16-32-tied-to-rank"><span class="header-section-number">6.2.10</span> Factor8-Alpha: Alpha = {4, 8, 16, 32}, tied to rank</h3>
 <p>Alpha sets how strongly the adapter’s update is scaled relative to its rank.</p>
 <p><strong>Not swept, because it is not independent:</strong> Every rank cell is also an alpha cell. The adapter is scaled by <span class="math inline">\gamma_r = \alpha/r</span>, so alpha = rank fixes <span class="math inline">\gamma_r = 1</span> at every rank. That is one slice through (rank, alpha) space, not a neutral default.</p>
-<p><strong>Why it matters:</strong> A scaling convention set at one rank changes the effective learning rate at another, so the optimal LR must be re-tuned when rank changes. <span class="citation" data-cites="chen2026lrscaling"><a href="#ref-chen2026lrscaling" role="doc-biblioref">[40]</a></span> finds two regimes for LoRA, decided by initialization and the scaling factor. In one the optimal LR is roughly rank-invariant. In the other it scales inversely with rank. Alpha = rank therefore fixes one LR-vs-rank relationship, and [PS-Finding-1]’s flat rank response holds under it. <span class="citation" data-cites="kalajdzievski2023rslora"><a href="#ref-kalajdzievski2023rslora" role="doc-biblioref">[20]</a></span> shows fixed-alpha scaling stunts higher ranks, and <span class="citation" data-cites="biderman2024lora"><a href="#ref-biderman2024lora" role="doc-biblioref">[41]</a></span> found performance <em>increases</em> with rank once scaling is corrected. Under another convention the same comparison could come out differently.</p>
+<p><strong>Why it matters:</strong> A scaling convention set at one rank changes the effective learning rate at another, so the optimal LR must be re-tuned when rank changes. <span class="citation" data-cites="chen2026lrscaling"><a href="#ref-chen2026lrscaling" role="doc-biblioref">[40]</a></span> finds two regimes for LoRA, decided by initialization and the scaling factor. In one the optimal LR is roughly rank-invariant. In the other it scales inversely with rank. Alpha = rank therefore fixes one LR-vs-rank relationship, and the flat rank response of <a href="#sec-ps-rank" class="quarto-xref">§5.4.2</a> holds under it. <span class="citation" data-cites="kalajdzievski2023rslora"><a href="#ref-kalajdzievski2023rslora" role="doc-biblioref">[20]</a></span> shows fixed-alpha scaling stunts higher ranks, and <span class="citation" data-cites="biderman2024lora"><a href="#ref-biderman2024lora" role="doc-biblioref">[41]</a></span> found performance <em>increases</em> with rank once scaling is corrected. Under another convention the same comparison could come out differently.</p>
 <p><strong>No justification is available for pruning this:</strong> Our convention avoids the collapse <span class="citation" data-cites="kalajdzievski2023rslora"><a href="#ref-kalajdzievski2023rslora" role="doc-biblioref">[20]</a></span> describes for fixed alpha. Rank-stabilized scaling (rsLoRA, <span class="math inline">\gamma = \alpha/\sqrt{r}</span> instead of <span class="math inline">\alpha/r</span> <span class="citation" data-cites="kalajdzievski2023rslora"><a href="#ref-kalajdzievski2023rslora" role="doc-biblioref">[20]</a></span>) is untested and the Full Sweep does not add it. Every rank claim is conditional on this convention.</p>
 </section>
 <section id="summary-ledger" class="level3" data-number="6.2.11">
 <h3 data-number="6.2.11" class="anchored" data-anchor-id="summary-ledger"><span class="header-section-number">6.2.11</span> Summary ledger</h3>
-<p>One row per axis. It records whether the axis interacts with the LR × rank screen, how the design handled it, and what would have shown the handling to be wrong.</p>
-<div id="tbl-axis-ledger" class="quarto-float quarto-figure quarto-figure-center anchored">
+<p>One row per factor. It records whether the factor interacts with the LR × rank screen, how the design handled it, and what would have shown the handling to be wrong.</p>
+<div id="tbl-factor-ledger" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-axis-ledger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;17: Axis ledger: interaction assumption, separability bucket, basis and falsification check.
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-factor-ledger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;17: Factor ledger: interaction assumption, separability bucket, basis and falsification check.
 </figcaption>
-<div aria-describedby="tbl-axis-ledger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-factor-ledger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 13%">
@@ -2335,7 +2347,7 @@ Table&nbsp;17: Axis ledger: interaction assumption, separability bucket, basis a
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Axis</th>
+<th style="text-align: left;">Factor</th>
 <th style="text-align: left;">Interacts with LR x rank?</th>
 <th style="text-align: left;">Bucket</th>
 <th style="text-align: left;">Basis</th>
@@ -2345,7 +2357,7 @@ Table&nbsp;17: Axis ledger: interaction assumption, separability bucket, basis a
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Training steps</td>
-<td style="text-align: left;">Yes, proven [PS-Finding-2]</td>
+<td style="text-align: left;">Yes, proven (<a href="#sec-ps-steps" class="quarto-xref">§5.4.3</a>)</td>
 <td style="text-align: left;">(iv) absorbed</td>
 <td style="text-align: left;">the Partial Sweep data</td>
 <td style="text-align: left;">Cell still climbing at cap</td>
@@ -2372,7 +2384,7 @@ Table&nbsp;17: Axis ledger: interaction assumption, separability bucket, basis a
 <td style="text-align: left;">None (accepted gap)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Inference scale</td>
+<td style="text-align: left;">LoRA scale</td>
 <td style="text-align: left;">Yes, totally</td>
 <td style="text-align: left;">(i) structural</td>
 <td style="text-align: left;">Post-training, zero cost <span class="citation" data-cites="rewarddiversity2024"><a href="#ref-rewarddiversity2024" role="doc-biblioref">[39]</a></span></td>
@@ -2389,14 +2401,14 @@ Table&nbsp;17: Axis ledger: interaction assumption, separability bucket, basis a
 <h2 data-number="6.3" class="anchored" data-anchor-id="threats-to-validity"><span class="header-section-number">6.3</span> Threats to Validity</h2>
 <section id="single-subject-the-largest-limit-on-external-validity" class="level3" data-number="6.3.1">
 <h3 data-number="6.3.1" class="anchored" data-anchor-id="single-subject-the-largest-limit-on-external-validity"><span class="header-section-number">6.3.1</span> Single subject, the largest limit on external validity</h3>
-<p>Every number comes from one subject at one resolution, and all but the dataset-size axis from one 20-image dataset. Specific recommendations might not transfer, for four reasons:</p>
+<p>Every number comes from one subject at one resolution, and all but the dataset-size factor from one 20-image dataset. Specific recommendations might not transfer, for four reasons:</p>
 <ul>
 <li><strong>Prior strength:</strong> Black Forest Labs discloses no training data for FLUX.1 <span class="citation" data-cites="bfl_flux1dev"><a href="#ref-bfl_flux1dev" role="doc-biblioref">[16]</a></span>. The consistent community report is that it does not reproduce recognizable public figures, copyrighted characters or named artist styles, apparently by design <span class="citation" data-cites="fooocus_3561"><a href="#ref-fooocus_3561" role="doc-biblioref">[42]</a></span>. The prior on this subject’s face is therefore expected to be weak. The adapter teaches an identity rather than sharpening one, and results would transfer to an unknown subject <em>better</em>, not worse.</li>
 <li><strong>Subject distinctiveness:</strong> Faces near the model’s average may need more capacity to separate. Distinctive features may bind faster.</li>
 <li><strong>Dataset composition:</strong> Curated professional photography, frontal, with consistent lighting, one adult, one gender presentation and one apparent ethnicity. Casual phone photos or wider age and styling variation is a different learning problem.</li>
-<li><strong>Metric characteristics:</strong> Conclusions inherit whatever properties AWS Rekognition’s face model has. Demographic differentials in face recognition are documented. They are large for false matches, factors of 10 to over 100 across groups in the National Institute of Standards and Technology’s (NIST) evaluation of 189 algorithms, and smaller but algorithm-specific for similarity between true matches <span class="citation" data-cites="grother2019frvt buolamwini2018gendershades"><a href="#ref-grother2019frvt" role="doc-biblioref">[43]</a>, <a href="#ref-buolamwini2018gendershades" role="doc-biblioref">[44]</a></span>. The similarity scores used here were not characterised for this subject’s demographic.</li>
+<li><strong>Metric characteristics:</strong> Conclusions inherit whatever properties AWS Rekognition’s face model has. Demographic differentials in face recognition are documented. They are large for false matches, factors of 10 to over 100 across groups in the National Institute of Standards and Technology’s (NIST) evaluation of 189 algorithms, and smaller but algorithm-specific for similarity between true matches <span class="citation" data-cites="grother2019frvt buolamwini2018gendershades"><a href="#ref-grother2019frvt" role="doc-biblioref">[43]</a>, <a href="#ref-buolamwini2018gendershades" role="doc-biblioref">[44]</a></span>. The similarity scores used here were not characterized for this subject’s demographic.</li>
 </ul>
-<p>What transfers is the <em>shape</em> of the findings and the procedure: held-out multi-reference scoring, per-LR caps on training steps, and retrospective checkpoint selection. Run the procedure for your subject. Do not copy the numbers.</p>
+<p>What transfers is the <em>shape</em> of the results and the procedure: held-out multi-reference scoring, per-LR caps on training steps, and retrospective checkpoint selection. Run the procedure for your subject. Do not copy the numbers.</p>
 </section>
 <section id="single-seed-per-cell" class="level3" data-number="6.3.2">
 <h3 data-number="6.3.2" class="anchored" data-anchor-id="single-seed-per-cell"><span class="header-section-number">6.3.2</span> Single seed per cell</h3>
@@ -2408,11 +2420,11 @@ Table&nbsp;17: Axis ledger: interaction assumption, separability bucket, basis a
 </section>
 <section id="coordinate-descent-blindness-and-no-winner-cell-to-descend-from" class="level3" data-number="6.3.4">
 <h3 data-number="6.3.4" class="anchored" data-anchor-id="coordinate-descent-blindness-and-no-winner-cell-to-descend-from"><span class="header-section-number">6.3.4</span> Coordinate-descent blindness, and no winner cell to descend from</h3>
-<p>The dataset-size, timestep-sampling and dropout blocks run at one screen cell. An axis that helps some other cell more is therefore invisible, except where Axis5-TSSampling’s falsification check probes it.</p>
+<p>The dataset-size, timestep-sampling and dropout blocks run at one screen cell. An factor that helps some other cell more is therefore invisible, except where Factor5-TSSampling’s falsification check probes it.</p>
 </section>
 <section id="alpha-convention" class="level3" data-number="6.3.5">
 <h3 data-number="6.3.5" class="anchored" data-anchor-id="alpha-convention"><span class="header-section-number">6.3.5</span> Alpha convention</h3>
-<p>All rank findings are conditional on alpha = rank (Axis8).</p>
+<p>All rank results are conditional on alpha = rank (Factor8).</p>
 </section>
 <section id="test-set-sensitivity-measured-not-eliminated" class="level3" data-number="6.3.6">
 <h3 data-number="6.3.6" class="anchored" data-anchor-id="test-set-sensitivity-measured-not-eliminated"><span class="header-section-number">6.3.6</span> Test-set sensitivity (measured, not eliminated)</h3>
@@ -2420,7 +2432,7 @@ Table&nbsp;17: Axis ledger: interaction assumption, separability bucket, basis a
 </section>
 <section id="training-set-event-clustering" class="level3" data-number="6.3.7">
 <h3 data-number="6.3.7" class="anchored" data-anchor-id="training-set-event-clustering"><span class="header-section-number">6.3.7</span> Training-set event clustering</h3>
-<p>The 30 training images come from a handful of events. The adapter may therefore be learning “this person at a handful of public events” rather than a condition-independent identity. Test set 1 shares events with the training data and would not reveal the difference. Test set 2 shares none, and its images share no event with each other. Whatever the clustering costs is therefore already reflected in the test-set-2 scores the report leads with, and the identity findings generalize to the extent test set 2 does.</p>
+<p>The 30 training images come from a handful of events. The adapter may therefore be learning “this person at a handful of public events” rather than a condition-independent identity. Test set 1 shares events with the training data and would not reveal the difference. Test set 2 shares none, and its images share no event with each other. Whatever the clustering costs is therefore already reflected in the test-set-2 scores the report leads with, and the identity results generalize to the extent test set 2 does.</p>
 </section>
 <section id="training-caption-vocabulary-overlaps-the-eval-prompts" class="level3" data-number="6.3.8">
 <h3 data-number="6.3.8" class="anchored" data-anchor-id="training-caption-vocabulary-overlaps-the-eval-prompts"><span class="header-section-number">6.3.8</span> Training-caption vocabulary overlaps the eval prompts</h3>
@@ -2467,7 +2479,7 @@ Table&nbsp;18: Full Sweep: blocks, cells and caps.
 <tr class="odd">
 <td style="text-align: left;">Timestep sampling</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: left;">winner (LR, rank) with shift and linear sampling; additionally (winner LR, r32) with linear (Axis5 falsification check)</td>
+<td style="text-align: left;">winner (LR, rank) with shift and linear sampling; additionally (winner LR, r32) with linear (Factor5 falsification check)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">LoRA dropout</td>
@@ -2475,9 +2487,9 @@ Table&nbsp;18: Full Sweep: blocks, cells and caps.
 <td style="text-align: left;">winner (LR, rank) at dropout 0.1</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Inference scale</td>
+<td style="text-align: left;">LoRA scale</td>
 <td style="text-align: right;">0 trained</td>
-<td style="text-align: left;">winner (LR, rank) at scales {0.7, 0.85, 1.15}; additionally (winner LR, r4) and (winner LR, r32), spanning capacity (Axis7)</td>
+<td style="text-align: left;">winner (LR, rank) at scales {0.7, 0.85, 1.15}; additionally (winner LR, r4) and (winner LR, r32), spanning capacity (Factor7)</td>
 </tr>
 </tbody>
 </table>
@@ -2488,8 +2500,8 @@ Table&nbsp;18: Full Sweep: blocks, cells and caps.
 <h3 data-number="6.4.1" class="anchored" data-anchor-id="extensions"><span class="header-section-number">6.4.1</span> Extensions</h3>
 <p>Four cells were extended past their cap, all at 2e-4. No 5e-5 cell needed one, so the 5000 bet was never called.</p>
 <ul>
-<li>Two dataset-size arms were already converged: n=30, and the screen cell lr2e-4/r8/n20 also serving as the axis’s middle point. What read as a final-window gain was checkpoint-to-checkpoint variation. The extra 1000 steps (3000 → 4000) returned them to where they started.</li>
-<li>Two rank-8 timestep arms were genuinely still learning. Both reached the 5000 ceiling still climbing, and are reported unconverged and compared only provisionally. One overtook the baseline only after extension, having been behind it at the shared 3000-step cap. That is [PS-Finding-2] repeating on a second axis.</li>
+<li>Two dataset-size arms were already converged: n=30, and the screen cell lr2e-4/r8/n20 also serving as the factor’s middle point. What read as a final-window gain was checkpoint-to-checkpoint variation. The extra 1000 steps (3000 → 4000) returned them to where they started.</li>
+<li>Two rank-8 timestep arms were genuinely still learning. Both reached the 5000 ceiling still climbing, and are reported unconverged and compared only provisionally. One overtook the baseline only after extension, having been behind it at the shared 3000-step cap. That is the training-steps result (<a href="#sec-ps-steps" class="quarto-xref">§5.4.3</a>) repeating on a second factor.</li>
 <li>The rank-32 linear arm converged inside its 3000-step budget, so “still climbing at the ceiling” applies only to the rank-8 arms.</li>
 <li><strong>Lesson:</strong> The extension rule should trigger on a gain sustained over two windows, since one can reverse at the next checkpoint.</li>
 </ul>
@@ -2829,7 +2841,7 @@ Table&nbsp;23: LoRA dropout 0.1 against its control at the winner cell (lr2e-4/r
 <div id="tbl-fs-scale" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fs-scale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;24: Inference LoRA scale: three cells × four scales, test set 2.
+Table&nbsp;24: LoRA scale: three cells × four scales, test set 2.
 </figcaption>
 <div aria-describedby="tbl-fs-scale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -3057,10 +3069,10 @@ Figure&nbsp;20: Mean cosine_sim per bucket, averaged over the cells evaluated at
 <h2 data-number="6.6" class="anchored" data-anchor-id="analysis-2"><span class="header-section-number">6.6</span> Analysis</h2>
 <section id="reading-the-two-grids-together-prompt-adherence-moves-inversely-to-identity-1" class="level3" data-number="6.6.1">
 <h3 data-number="6.6.1" class="anchored" data-anchor-id="reading-the-two-grids-together-prompt-adherence-moves-inversely-to-identity-1"><span class="header-section-number">6.6.1</span> Reading the two grids together — Prompt adherence moves inversely to identity</h3>
-<div id="fig-fs-face-vs-cosine-by-bucket" class="quarto-float quarto-figure quarto-figure-center anchored" alt="face_sim vs cosine_sim for every Full Sweep screen cell and checkpoint, coloured by bucket, absolute and one panel per bucket, test set 2">
+<div id="fig-fs-face-vs-cosine-by-bucket" class="quarto-float quarto-figure quarto-figure-center anchored" alt="face_sim vs cosine_sim for every Full Sweep screen cell and checkpoint, colored by bucket, absolute and one panel per bucket, test set 2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fs-face-vs-cosine-by-bucket-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/40_fs_face_vs_cosine_by_bucket.svg" class="img-fluid figure-img" alt="face_sim vs cosine_sim for every Full Sweep screen cell and checkpoint, coloured by bucket, absolute and one panel per bucket, test set 2">
+<img src="figures/40_fs_face_vs_cosine_by_bucket.svg" class="img-fluid figure-img" alt="face_sim vs cosine_sim for every Full Sweep screen cell and checkpoint, colored by bucket, absolute and one panel per bucket, test set 2">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fs-face-vs-cosine-by-bucket-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;21: Across the screen’s cells and checkpoints the correlation between face_sim and cosine_sim is negative in every transfer bucket. The legend gives ρ and the residual sd σ per bucket. The lower panels repeat the points one bucket per panel on the bucket’s own cosine_sim range.
@@ -3089,8 +3101,8 @@ Figure&nbsp;22: Every cell’s identity_only sits within two points of the ceili
 <li><strong>No prompt structure to adhere to, so excluded from the trade-off:</strong> The analysis is about the face_sim-cosine_sim trade-off. identity_only’s prompts ask for the subject and nothing else, so there is no real prompt structure to adhere to and the bucket cannot sit on that trade-off. It is reported as the baseline, what a cell scores when nothing competes with the face, against which the transfer buckets’ real trade-offs are read. From here on the analysis is about transfer.</li>
 </ul>
 </section>
-<section id="fs_finding-1-learning-rate-rank-axis1-axis2-given-enough-training-steps-neither-is-a-differentiator" class="level3" data-number="6.6.3">
-<h3 data-number="6.6.3" class="anchored" data-anchor-id="fs_finding-1-learning-rate-rank-axis1-axis2-given-enough-training-steps-neither-is-a-differentiator"><span class="header-section-number">6.6.3</span> FS_Finding-1 — Learning rate × rank (Axis1, Axis2): given enough training steps, neither is a differentiator</h3>
+<section id="sec-fs-lr-rank" class="level3" data-number="6.6.3">
+<h3 data-number="6.6.3" class="anchored" data-anchor-id="sec-fs-lr-rank"><span class="header-section-number">6.6.3</span> Learning rate × rank: given enough training steps, neither is a differentiator</h3>
 <div id="fig-fs-screen" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Full Sweep screen: best checkpoint per cell, test set 2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fs-screen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3103,15 +3115,15 @@ Figure&nbsp;23: Hue gives the learning rate (legend) and shade gives the rank, l
 </div>
 <ul>
 <li><strong>What is plotted:</strong> Best checkpoint per cell (<a href="#tbl-fs-screen" class="quarto-xref">Table&nbsp;19</a>; selection rule, see Scoring).</li>
-<li><strong>Finding:</strong> Trained to convergence, LR × rank stops differentiating. The twelve cells sit within 6.92 face_sim and 0.0052 cosine_sim of each other, and no cell leads by a clear margin.</li>
+<li><strong>Result:</strong> Trained to convergence, LR × rank stops differentiating. The twelve cells sit within 6.92 face_sim and 0.0052 cosine_sim of each other, and no cell leads by a clear margin.</li>
 <li><strong>Between learning rates the direction holds:</strong> 5e-5 has three of the four highest cosine_sim values and two of the three lowest face_sim values. 2e-4 has the highest.</li>
 <li><strong>Within a learning rate it does not order:</strong> At 2e-4, r8 pairs the best face_sim with a middling cosine_sim, and r4 is worst on both, off the trade-off rather than on it.</li>
-<li><strong>The winner cell:</strong> The screen’s points cluster tightly (<a href="#fig-fs-screen" class="quarto-xref">Figure&nbsp;23</a>), and with one seed per cell the differences are not separable from run-to-run variation, so no cell wins by a clear margin under the Performance criterion (The winner cell). The tie-break applies: <strong>lr2e-4/r8</strong>, the cell with the best face_sim, is the winner cell. The dataset-size, timestep-sampling and dropout blocks ran at it while varying their own axis.</li>
+<li><strong>The winner cell:</strong> The screen’s points cluster tightly (<a href="#fig-fs-screen" class="quarto-xref">Figure&nbsp;23</a>), and with one seed per cell the differences are not separable from run-to-run variation, so no cell wins by a clear margin under the Performance criterion (The winner cell). The tie-break applies: <strong>lr2e-4/r8</strong>, the cell with the best face_sim, is the winner cell. The dataset-size, timestep-sampling and dropout blocks ran at it while varying their own factor.</li>
 <li><strong>The trade-off:</strong> Across the twelve best checkpoints the trade-off is much weaker (ρ = −0.33 pooled) than along training (−0.35 to −0.69 per bucket, Reading the two grids together): converged cells cluster at one end of the trade-off rather than spreading along it.</li>
 </ul>
 </section>
-<section id="fs_finding-2-training-steps-axis3-not-learning-rate-decides-whether-a-cell-converges" class="level3" data-number="6.6.4">
-<h3 data-number="6.6.4" class="anchored" data-anchor-id="fs_finding-2-training-steps-axis3-not-learning-rate-decides-whether-a-cell-converges"><span class="header-section-number">6.6.4</span> FS_Finding-2 — Training steps (Axis3): not learning rate, decides whether a cell converges</h3>
+<section id="sec-fs-steps" class="level3" data-number="6.6.4">
+<h3 data-number="6.6.4" class="anchored" data-anchor-id="sec-fs-steps"><span class="header-section-number">6.6.4</span> Training steps: not learning rate, decides whether a cell converges</h3>
 <div id="fig-fs-5e5-budget" class="quarto-float quarto-figure quarto-figure-center anchored" alt="lr5e-5/r8 under two budgets and schedules, with the screen's winner cell for reference, test set 2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fs-5e5-budget-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3124,9 +3136,9 @@ Figure&nbsp;24: The two runs of the same cell, joined by the arrow, with the scr
 </div>
 <ul>
 <li><strong>What is plotted:</strong> The same learning rate and rank as the Partial Sweep’s failed cell, retrained to the 5e-5 cap of 4000 steps at a constant learning rate, in place of 2000 steps under cosine decay (<a href="#tbl-fs-5e5-budget" class="quarto-xref">Table&nbsp;20</a>).</li>
-<li><strong>Finding:</strong> Trained to its own convergence at constant LR, lr5e-5/r8 goes from face_sim 16 to 82. The Partial Sweep’s “5e-5 does not work” was a budget artefact.</li>
+<li><strong>Result:</strong> Trained to its own convergence at constant LR, lr5e-5/r8 goes from face_sim 16 to 82. The Partial Sweep’s “5e-5 does not work” was a budget artifact.</li>
 <li><strong>Two mechanisms compounded in the Partial Sweep:</strong> 2000 steps are too few for a slow learning rate. Under cosine decay the cell labelled 5e-5 was already at <code>2.5e-05</code> by step 999 and still falling, an average rate closer to 3e-5. The label described what was configured, not what the optimizer used.</li>
-<li><strong>The failed cell is one end of the trade-off, not off the chart:</strong> Its cosine_sim, 0.2519, is the highest in the study. Full Sweep cells top out at 0.2491, and no inference scale exceeds it. An adapter that learned almost no identity barely perturbs the base model, so the prompt is followed nearly as if none were loaded. That is the extreme prompt-adherence corner FS_Finding-1 predicts.</li>
+<li><strong>The failed cell is one end of the trade-off, not off the chart:</strong> Its cosine_sim, 0.2519, is the highest in the experiment. Full Sweep cells top out at 0.2491, and no LoRA scale exceeds it. An adapter that learned almost no identity barely perturbs the base model, so the prompt is followed nearly as if none were loaded. That is the extreme prompt-adherence corner the learning rate × rank result (<a href="#sec-fs-lr-rank" class="quarto-xref">§6.6.3</a>) predicts.</li>
 </ul>
 <div id="fig-fs-transfer-mean-per-cell" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Full Sweep screen: mean transfer face_sim vs. training steps, one line per cell, test set 2">
 <figure class="quarto-float quarto-float-fig figure">
@@ -3142,8 +3154,8 @@ Figure&nbsp;25: Mean transfer face_sim per cell vs.&nbsp;training steps. The 2e-
 <li><strong>Learning rate buys convergence speed, not performance:</strong> 2e-4 cells plateau at a median of 2750 steps against 4500 at 5e-5. The ranges overlap at 4000, so the saving holds on average only. At 2e-4, r8 takes as long as the fastest 5e-5 cells.</li>
 </ul>
 </section>
-<section id="fs_finding-3-dataset-size-axis4-twenty-images-is-the-working-point-thirty-may-trade-face_sim-for-cosine_sim" class="level3" data-number="6.6.5">
-<h3 data-number="6.6.5" class="anchored" data-anchor-id="fs_finding-3-dataset-size-axis4-twenty-images-is-the-working-point-thirty-may-trade-face_sim-for-cosine_sim"><span class="header-section-number">6.6.5</span> FS_Finding-3 — Dataset size (Axis4): twenty images is the working point; thirty may trade face_sim for cosine_sim</h3>
+<section id="sec-fs-dataset" class="level3" data-number="6.6.5">
+<h3 data-number="6.6.5" class="anchored" data-anchor-id="sec-fs-dataset"><span class="header-section-number">6.6.5</span> Dataset size: twenty images is the working point; thirty may give up transfer face_sim to gain cosine_sim</h3>
 <div id="fig-fs-dataset-size" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dataset-size variation at the winner cell (lr2e-4/r8), equal 3000-step budget, test set 2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fs-dataset-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3155,14 +3167,14 @@ Figure&nbsp;26: Arrows follow 10 → 20 → 30: the first step moves right, a fa
 </figure>
 </div>
 <ul>
-<li><strong>What is plotted:</strong> The winner cell (lr2e-4/r8) at n=10, 20 and 30, all read at the equal 3000-step budget (Axis4; <a href="#tbl-fs-dataset-size" class="quarto-xref">Table&nbsp;21</a>).</li>
-<li><strong>Finding:</strong> At the equal budget n=20 has the best face_sim (87.9), and the step beyond it trades identity fidelity for prompt adherence at 4.4 times the slope at which 10→20 bought it.</li>
-<li><strong>10 to 20 is a gain in the expected direction:</strong> +5.42 face_sim at a slope of −0.00087 cosine/face. 20 therefore reads as better rather than differently positioned, within the single-seed limits Threat 2 sets. Ten images already fit the face. What more images buy is coverage (Axis4).</li>
+<li><strong>What is plotted:</strong> The winner cell (lr2e-4/r8) at n=10, 20 and 30, all read at the equal 3000-step budget (Factor4; <a href="#tbl-fs-dataset-size" class="quarto-xref">Table&nbsp;21</a>).</li>
+<li><strong>Result:</strong> At the equal budget n=20 has the best face_sim (87.9), and the step beyond it trades identity fidelity for prompt adherence at 4.4 times the slope at which 10→20 bought it.</li>
+<li><strong>10 to 20 is a gain in the expected direction:</strong> +5.42 face_sim at a slope of −0.00087 cosine/face. 20 therefore reads as better rather than differently positioned, within the single-seed limits Threat 2 sets. Ten images already fit the face. What more images buy is coverage (Factor4).</li>
 <li><strong>20 to 30 looks like a trade-off, not an improvement:</strong> −1.88 face_sim at a slope of −0.00378 cosine/face, 4.4 times the 10→20 slope. The −1.88 is inside the range Threat 2 says a seed can move. n=30 sits further along the trade-off toward prompt adherence. Whether that slope is worth paying, or even perceptible, depends on the application and is not established here. For identity-fidelity-led work, 20 remains the point.</li>
 </ul>
 </section>
-<section id="fs_finding-4-timestep-sampling-axis5-shift-is-the-clear-loser-and-sigmoid-vs.-linear-has-no-verdict" class="level3" data-number="6.6.6">
-<h3 data-number="6.6.6" class="anchored" data-anchor-id="fs_finding-4-timestep-sampling-axis5-shift-is-the-clear-loser-and-sigmoid-vs.-linear-has-no-verdict"><span class="header-section-number">6.6.6</span> FS_Finding-4 — Timestep sampling (Axis5): shift is the clear loser, and sigmoid vs.&nbsp;linear has no verdict</h3>
+<section id="sec-fs-timestep" class="level3" data-number="6.6.6">
+<h3 data-number="6.6.6" class="anchored" data-anchor-id="sec-fs-timestep"><span class="header-section-number">6.6.6</span> Timestep sampling: shift is the clear loser, and sigmoid vs.&nbsp;linear has no verdict</h3>
 <div id="fig-fs-sampler" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Timestep sampling at the winner cell (lr2e-4/r8), test set 2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fs-sampler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3175,28 +3187,28 @@ Figure&nbsp;27: Black arrows run from the sigmoid baseline to each arm, labelled
 </div>
 <ul>
 <li><strong>What is plotted:</strong> The timestep-sampling arms at the winner cell (lr2e-4/r8), best checkpoint each (selection rule, see Scoring).</li>
-<li><strong>Finding:</strong> shift is the clear loser, trading at −0.00606 cosine/face, the worst slope of any arm here. Between sigmoid and linear no winner can be declared: linear’s 5.2 face_sim at −0.00126 cosine/face is a position along the trade-off, not an improvement, and both arms were still climbing at the 5000-step ceiling (Extensions, above; marked *, <a href="#tbl-fs-sampler" class="quarto-xref">Table&nbsp;22</a>).</li>
+<li><strong>Result:</strong> shift is the clear loser, trading at −0.00606 cosine/face, the worst slope of any arm here. Between sigmoid and linear no winner can be declared: linear’s 5.2 face_sim at −0.00126 cosine/face is a position along the trade-off, not an improvement, and both arms were still climbing at the 5000-step ceiling (Extensions, above; marked *, <a href="#tbl-fs-sampler" class="quarto-xref">Table&nbsp;22</a>).</li>
 </ul>
 <section id="the-falsification-check-linear-at-r32" class="level4" data-number="6.6.6.1">
 <h4 data-number="6.6.6.1" class="anchored" data-anchor-id="the-falsification-check-linear-at-r32"><span class="header-section-number">6.6.6.1</span> The falsification check: linear at r32</h4>
-<div id="fig-fs-sampler-check" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Axis5 falsification check: the sampler effect at r8 and at r32, test set 2">
+<div id="fig-fs-sampler-check" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Factor5 falsification check: the sampler effect at r8 and at r32, test set 2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fs-sampler-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/42_fs_sampler_check.svg" class="img-fluid figure-img" alt="Axis5 falsification check: the sampler effect at r8 and at r32, test set 2">
+<img src="figures/42_fs_sampler_check.svg" class="img-fluid figure-img" alt="Factor5 falsification check: the sampler effect at r8 and at r32, test set 2">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fs-sampler-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;28: The two within-rank effects the check compares: sigmoid → linear at r8 (grey) and at r32 (black), each with its slope. The movement does not reproduce; the slope changes sign.
+Figure&nbsp;28: The two within-rank effects the check compares: sigmoid → linear at r8 (gray) and at r32 (black), each with its slope. The movement does not reproduce; the slope changes sign.
 </figcaption>
 </figure>
 </div>
 <ul>
-<li><strong>What was run:</strong> linear re-run at r32, the one extra cell of the single-axis blocks (Axis5, Separability). The check asks whether linear’s movement against sigmoid reproduces at a second rank; if it reverses or vanishes, heredity is falsified.</li>
-<li><strong>Finding:</strong> The check could not deliver a verdict, because the winner cell gave it no definite effect to test: linear against sigmoid at r8 is a trade-off on an arm still climbing at the ceiling, not an improvement that could reverse or vanish. What the extra cell shows instead is rank-dependence: at r32 the same switch leads on both axes (+7.6 face_sim, +0.0036 cosine_sim, slope +0.00048) where at r8 it traded (slope −0.00126). The assumption that the sampler’s effect is the same at every (LR, rank) cell is unsupported and remains untested.</li>
+<li><strong>What was run:</strong> linear re-run at r32, the one extra cell of the single-factor blocks (Factor5, Separability). The check asks whether linear’s movement against sigmoid reproduces at a second rank; if it reverses or vanishes, heredity is falsified.</li>
+<li><strong>Result:</strong> The check could not deliver a verdict, because the winner cell gave it no definite effect to test: linear against sigmoid at r8 is a trade-off on an arm still climbing at the ceiling, not an improvement that could reverse or vanish. What the extra cell shows instead is rank-dependence: at r32 the same switch leads on both axes (+7.6 face_sim, +0.0036 cosine_sim, slope +0.00048) where at r8 it traded (slope −0.00126). The assumption that the sampler’s effect is the same at every (LR, rank) cell is unsupported and remains untested.</li>
 </ul>
 </section>
 </section>
-<section id="fs_finding-5-lora-dropout-axis6-moves-the-winner-cell-along-the-trade-off-not-to-a-better-one" class="level3" data-number="6.6.7">
-<h3 data-number="6.6.7" class="anchored" data-anchor-id="fs_finding-5-lora-dropout-axis6-moves-the-winner-cell-along-the-trade-off-not-to-a-better-one"><span class="header-section-number">6.6.7</span> FS_Finding-5 — LoRA dropout (Axis6): moves the winner cell along the trade-off, not to a better one</h3>
+<section id="sec-fs-dropout" class="level3" data-number="6.6.7">
+<h3 data-number="6.6.7" class="anchored" data-anchor-id="sec-fs-dropout"><span class="header-section-number">6.6.7</span> LoRA dropout: moves the winner cell along the trade-off, not to a better one</h3>
 <div id="fig-fs-dropout" class="quarto-float quarto-figure quarto-figure-center anchored" alt="LoRA dropout at the winner cell (lr2e-4/r8), test set 2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fs-dropout-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3208,15 +3220,15 @@ Figure&nbsp;29: Dropout 0.1 at the winner cell: the black arrow runs from the co
 </figure>
 </div>
 <ul>
-<li><strong>What is plotted:</strong> The dropout arm (Axis6): the winner cell (lr2e-4/r8) re-run with adapter dropout 0.1, against the winner cell as its control at the same budget (<a href="#tbl-fs-dropout" class="quarto-xref">Table&nbsp;23</a>).</li>
+<li><strong>What is plotted:</strong> The dropout arm (Factor6): the winner cell (lr2e-4/r8) re-run with adapter dropout 0.1, against the winner cell as its control at the same budget (<a href="#tbl-fs-dropout" class="quarto-xref">Table&nbsp;23</a>).</li>
 <li><strong>The test:</strong> Dropout tests the overfitting account at the winner cell. If the identity-versus-transfer gap were over-commitment to the training set, a regularizer should relieve it: a move to a better point, not along the trade-off.</li>
-<li><strong>Finding:</strong> Dropout 0.1 trades face_sim for cosine_sim at a slope of −0.00108 cosine/face (−3.42 face_sim). That is a move along the trade-off, not to a better one: the overfitting account is not supported.</li>
+<li><strong>Result:</strong> Dropout 0.1 gives up face_sim to gain cosine_sim at a slope of −0.00108 cosine/face (−3.42 face_sim). That is a move along the trade-off, not to a better one: the overfitting account is not supported.</li>
 <li><strong>Not inert, a trade-off in the direction regularization should produce:</strong> The 3.42 face_sim is inside the range Threat 2 says a seed can move. The cosine_sim gain is over two thirds of the screen’s 0.0052 range, with identity_only unchanged at 98-99.</li>
 <li><strong>What that changes:</strong> For identity-fidelity-led work dropout is a loss. For prompt-adherence-led work it is a valid lever, and its best checkpoint arrived at step 2500 against the control’s 4000.</li>
 </ul>
 </section>
-<section id="fs_finding-6-inference-scale-axis7-a-generation-time-lever-on-the-trade-off-with-no-case-to-move-off-scale-1.0" class="level3" data-number="6.6.8">
-<h3 data-number="6.6.8" class="anchored" data-anchor-id="fs_finding-6-inference-scale-axis7-a-generation-time-lever-on-the-trade-off-with-no-case-to-move-off-scale-1.0"><span class="header-section-number">6.6.8</span> FS_Finding-6 — Inference scale (Axis7): a generation-time lever on the trade-off, with no case to move off scale 1.0</h3>
+<section id="sec-fs-scale" class="level3" data-number="6.6.8">
+<h3 data-number="6.6.8" class="anchored" data-anchor-id="sec-fs-scale"><span class="header-section-number">6.6.8</span> LoRA scale: a generation-time lever on the trade-off, with no case to move off scale 1.0</h3>
 <div id="fig-fs-scale-curves" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Transfer face_sim and cosine_sim against LoRA scale for three cells, test set 2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fs-scale-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3227,43 +3239,43 @@ Figure&nbsp;30: The table’s 0.7-1.15 columns as curves.
 </figcaption>
 </figure>
 </div>
-<div id="fig-fs-inference-scale" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Inference LoRA scale 0.7 to 1.15 in the face_sim-cosine_sim plane, one panel per cell, test set 2">
+<div id="fig-fs-lora-scale" class="quarto-float quarto-figure quarto-figure-center anchored" alt="LoRA scale 0.7 to 1.15 in the face_sim-cosine_sim plane, one panel per cell, test set 2">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-fs-inference-scale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/09_fs_inference_scale.svg" class="img-fluid figure-img" alt="Inference LoRA scale 0.7 to 1.15 in the face_sim-cosine_sim plane, one panel per cell, test set 2">
+<div aria-describedby="fig-fs-lora-scale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/09_fs_inference_scale.svg" class="img-fluid figure-img" alt="LoRA scale 0.7 to 1.15 in the face_sim-cosine_sim plane, one panel per cell, test set 2">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fs-inference-scale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fs-lora-scale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;31: The same four scales in the face_sim-cosine_sim plane, one panel per cell on shared axes.
 </figcaption>
 </figure>
 </div>
 <ul>
 <li><strong>What is plotted:</strong> Three checkpoints spanning capacity, lr2e-4 at ranks 4, 8 (the winner cell) and 32, each at its best checkpoint, run at four scales (Execution, <a href="#tbl-fs-scale" class="quarto-xref">Table&nbsp;24</a>).</li>
-<li><strong>The test:</strong> Whether a generation-time parameter substitutes for retraining choices (Axis7): scaling down as free regularization, scaling up as recovery of under-asserted identity.</li>
-<li><strong>Finding:</strong> Scaling down to 0.7 gives up 10-14 face_sim at −0.00031 cosine/face at best, and at r8 it loses on both axes. Scale 1.15 gains +3.1 to +6.7 face_sim over 1.0 at a slope of −0.00042 to −0.00068 cosine/face. Both directions are positions along the trade-off, not improvements, and scale 1.0 is the near-universal default: single-seed evidence does not support moving off it.</li>
+<li><strong>The test:</strong> Whether a generation-time parameter substitutes for retraining choices (Factor7): scaling down as free regularization, scaling up as recovery of under-asserted identity.</li>
+<li><strong>Result:</strong> Scaling down to 0.7 gives up 10-14 face_sim at −0.00031 cosine/face at best, and at r8 it loses on both axes. Scale 1.15 gains +3.1 to +6.7 face_sim over 1.0 at a slope of −0.00042 to −0.00068 cosine/face. Both directions are positions along the trade-off, not improvements, and scale 1.0 is the near-universal default: single-seed evidence does not support moving off it.</li>
 </ul>
 <section id="scale-1-scaling-down-buys-almost-nothing" class="level4" data-number="6.6.8.1">
 <h4 data-number="6.6.8.1" class="anchored" data-anchor-id="scale-1-scaling-down-buys-almost-nothing"><span class="header-section-number">6.6.8.1</span> Scale &lt; 1: scaling down buys almost nothing</h4>
 <ul>
-<li><strong>The premise:</strong> Under the Tikhonov reading (Axis7), the identity signal, the face direction itself, should survive scaling down, while the overfit component, what the adapter memorized beyond the face, should not: prompt adherence recovered at little face_sim cost.</li>
+<li><strong>The premise:</strong> Under the Tikhonov reading (Factor7), the identity signal, the face direction itself, should survive scaling down, while the overfit component, what the adapter memorized beyond the face, should not: prompt adherence recovered at little face_sim cost.</li>
 <li><strong>The slope undercuts it:</strong> The 1.0→0.7 trade-off runs at −0.00031 cosine/face at best (r4; r32 −0.00012, r8 loses on both axes), a far worse slope than any other lever here. <span class="citation" data-cites="rewarddiversity2024"><a href="#ref-rewarddiversity2024" role="doc-biblioref">[39]</a></span> itself found LoRA scaling recovers less of the base model’s diversity than the regularization reading suggests.</li>
-<li><strong>Substitution verdict:</strong> As a stand-in for choosing an earlier checkpoint, the question this axis was run to answer (Axis7), scaling down fails: the prompt adherence it recovers is marginal at best and negative at r8.</li>
+<li><strong>Substitution verdict:</strong> As a stand-in for choosing an earlier checkpoint, the question this factor was run to answer (Factor7), scaling down fails: the prompt adherence it recovers is marginal at best and negative at r8.</li>
 </ul>
 </section>
 <section id="scale-1-scaling-up-buys-face_sim-at-the-cheapest-slope-measured-here" class="level4" data-number="6.6.8.2">
 <h4 data-number="6.6.8.2" class="anchored" data-anchor-id="scale-1-scaling-up-buys-face_sim-at-the-cheapest-slope-measured-here"><span class="header-section-number">6.6.8.2</span> Scale &gt; 1: scaling up buys face_sim at the lowest-cost slope measured here</h4>
 <ul>
-<li><strong>The premise half-holds:</strong> Amplifying past trained strength does recover face_sim from the same checkpoint without retraining (Axis7), but at a real cosine_sim cost: a move along the trade-off, not a free recovery.</li>
+<li><strong>The premise half-holds:</strong> Amplifying past trained strength does recover face_sim from the same checkpoint without retraining (Factor7), but at a real cosine_sim cost: a move along the trade-off, not a free recovery.</li>
 <li><strong>The 1.0→1.15 step is a trade-off:</strong> r8 gains +3.4 face_sim, r32 +3.1 and r4 +6.7, concentrated on context_shift prompts (+8 to +14), and every cell pays cosine_sim for it: the step trades at −0.00061 to −0.00068 cosine/face (r4 −0.00042), 1.8 to 3.0 times the screen’s between-cell slope of −0.00023, on the same cosine_sim basis.</li>
 </ul>
-<p><strong>Practical form:</strong> Scale is a generation-time position on the trade-off. The 1.0→1.15 step buys face_sim at the lowest-cost slope measured here, on one seed; whether to take it is an application call, not a recommendation this study can make.</p>
+<p><strong>Practical form:</strong> Scale is a generation-time position on the trade-off. The 1.0→1.15 step buys face_sim at the lowest-cost slope measured here, on one seed; whether to take it is an application call, not a recommendation this experiment can make.</p>
 </section>
 </section>
-<section id="fs_finding-7-no-adapter-control-no-axis-the-base-model-carries-no-usable-prior-so-the-adapter-taught-an-identity" class="level3" data-number="6.6.9">
-<h3 data-number="6.6.9" class="anchored" data-anchor-id="fs_finding-7-no-adapter-control-no-axis-the-base-model-carries-no-usable-prior-so-the-adapter-taught-an-identity"><span class="header-section-number">6.6.9</span> FS_Finding-7 — No-adapter control (no axis): the base model carries no usable prior, so the adapter taught an identity</h3>
+<section id="sec-fs-noadapter" class="level3" data-number="6.6.9">
+<h3 data-number="6.6.9" class="anchored" data-anchor-id="sec-fs-noadapter"><span class="header-section-number">6.6.9</span> No-adapter control: the base model carries no usable prior, so the adapter taught an identity</h3>
 <ul>
 <li><strong>What is plotted:</strong> The 25 eval prompts were generated once with <strong>no adapter loaded</strong>, substituting the subject’s real name for the trigger token, and scored through the same pipeline (test set 2, <a href="#tbl-fs-noadapter" class="quarto-xref">Table&nbsp;25</a>).</li>
-<li><strong>Finding:</strong> With no adapter the base model scores identity_only 26.13 and the transfer buckets 8-15. It carries no usable prior on this subject, and the Partial Sweep’s worst cell (15.9) sat below even that.</li>
+<li><strong>Result:</strong> With no adapter the base model scores identity_only 26.13 and the transfer buckets 8-15. It carries no usable prior on this subject, and the Partial Sweep’s worst cell (15.9) sat below even that.</li>
 </ul>
 <section id="face_sim-the-base-model-does-not-reproduce-this-subject" class="level4" data-number="6.6.9.1">
 <h4 data-number="6.6.9.1" class="anchored" data-anchor-id="face_sim-the-base-model-does-not-reproduce-this-subject"><span class="header-section-number">6.6.9.1</span> face_sim: the base model does not reproduce this subject</h4>
@@ -3273,13 +3285,13 @@ Figure&nbsp;31: The same four scales in the face_sim-cosine_sim plane, one panel
 <img src="figures/18_fs_noadapter_bars.svg" class="img-fluid figure-img" alt="Twelve screen cells against the no-adapter run, face_sim per bucket, test set 2">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fs-noadapter-bars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;32: Per bucket, the twelve screen cells at best checkpoint against the no-adapter run (dark bar). The dashed outline in identity_only is the Partial Sweep’s lr5e-5/r8 at 2000 steps, the cell the Finding compares with the no-adapter run.
+Figure&nbsp;32: Per bucket, the twelve screen cells at best checkpoint against the no-adapter run (dark bar). The dashed outline in identity_only is the Partial Sweep’s lr5e-5/r8 at 2000 steps, the cell the result compares with the no-adapter run.
 </figcaption>
 </figure>
 </div>
 <ul>
-<li><strong>Against the trained cells:</strong> The trained cells score 97-99 identity_only and 81-88 transfer (FS_Finding-1). FLUX carries little or no usable prior on this face, the weak prior Threat 1 expects, now shown by the data. The adapter was teaching an identity, not sharpening one: the base model already draws faces, it does not put this subject on them.</li>
-<li><strong>Why identity_only scores above the transfer buckets is not separable:</strong> It may be a weak prior surfacing when nothing competes, frontal studio portraits of similar-looking women simply resembling each other, or the scene prompts compromising the rendered face itself: smaller and angled against frontal reference photographs, any face scores lower.</li>
+<li><strong>Against the trained cells:</strong> The trained cells score 97-99 identity_only and 81-88 transfer (<a href="#sec-fs-lr-rank" class="quarto-xref">§6.6.3</a>). FLUX carries little or no usable prior on this face, the weak prior Threat 1 expects, now shown by the data. The adapter was teaching an identity, not sharpening one: the base model already draws faces, it does not put this subject on them.</li>
+<li><strong>Why identity_only scores above the transfer buckets is not separable:</strong> It may be a weak prior surfacing when nothing competes, frontal studio portraits of similar-looking people simply resembling each other, or the scene prompts compromising the rendered face itself: smaller and angled against frontal reference photographs, any face scores lower.</li>
 </ul>
 </section>
 <section id="prompt-adherence-no-verdict-on-an-adapter-imposed-cost" class="level4" data-number="6.6.9.2">
@@ -3296,7 +3308,7 @@ Figure&nbsp;33: DiD per bucket across the twelve screen cells: bars above zero m
 </div>
 <ul>
 <li><strong>The read:</strong> cosine_sim ignores whose face appears, so a difference-in-differences read is available: per bucket, the identity_only→bucket cosine_sim change with the adapter minus the same change without it, netting out per-bucket prompt difficulty and any global adapter offset. The same read is not available on face_sim: with no adapter every prompt generates an arbitrary person, so the control’s face_sim carries no identity to erode. Read at the twelve screen cells’ best checkpoints.</li>
-<li><strong>Two tendencies are stable across cells:</strong> outfit_shift loses less prompt adherence with an adapter than without (mean +0.0041, 11 of 12 cells non-negative); context_shift leans the other way (mean −0.0030, 9 of 12 negative, all four 2e-4 cells among them, the direction FS_Finding-1’s trade-off predicts). product_conditioning and style_shift are noise.</li>
+<li><strong>Two tendencies are stable across cells:</strong> outfit_shift loses less prompt adherence with an adapter than without (mean +0.0041, 11 of 12 cells non-negative); context_shift leans the other way (mean −0.0030, 9 of 12 negative, all four 2e-4 cells among them, the direction the trade-off of <a href="#sec-fs-lr-rank" class="quarto-xref">§6.6.3</a> predicts). product_conditioning and style_shift are noise.</li>
 <li><strong>The control is the bottleneck:</strong> averaging across cells de-noises only the adapter side. The no-adapter control is one run of five prompts per bucket, subtracted from every cell alike, so one noisy control value can set a whole column’s sign, and the twelve cells share a seed and eval prompt set, so they are not independent replicates. No statement about an adapter-imposed prompt-adherence cost is supported; a calibrated version needs the control re-run over seeds.</li>
 </ul>
 </section>
@@ -3305,9 +3317,9 @@ Figure&nbsp;33: DiD per bucket across the twelve screen cells: bars above zero m
 <section id="what-none-of-this-establishes" class="level2" data-number="6.7">
 <h2 data-number="6.7" class="anchored" data-anchor-id="what-none-of-this-establishes"><span class="header-section-number">6.7</span> What none of this establishes</h2>
 <ul>
-<li><strong>Any fine ranking within the screen, or between a single-axis arm and its control (Threat 2):</strong> The screen supports the direction and ratio of the trade-off, not an ordering.</li>
+<li><strong>Any fine ranking within the screen, or between a single-factor arm and its control (Threat 2):</strong> The screen supports the direction and ratio of the trade-off, not an ordering.</li>
 <li><strong>That these numbers transfer to another subject</strong> (Threat 1).</li>
-<li><strong>A mechanism for the identity-versus-transfer gap:</strong> Two regularization tests, scaling the adapter down (FS_Finding-6) and LoRA dropout (FS_Finding-5), did not relieve it at a better slope. The no-adapter run cannot supply one (FS_Finding-7).</li>
+<li><strong>A mechanism for the identity-versus-transfer gap:</strong> Two regularization tests, scaling the adapter down (<a href="#sec-fs-scale" class="quarto-xref">§6.6.8</a>) and LoRA dropout (<a href="#sec-fs-dropout" class="quarto-xref">§6.6.7</a>), did not relieve it at a better slope. The no-adapter run cannot supply one (<a href="#sec-fs-noadapter" class="quarto-xref">§6.6.9</a>).</li>
 </ul>
 </section>
 </section>
@@ -3433,9 +3445,9 @@ Figure&nbsp;38: One panel per rank and test set, the three learning rates within
 <section id="conclusion" class="level1" data-number="8">
 <h1 data-number="8"><span class="header-section-number">8</span> Conclusion</h1>
 <ul>
-<li><strong>The settings that survive this study are modest:</strong> Twenty images, rank 8, a viable learning rate trained to its own convergence, the default sigmoid sampling, no dropout, scale 1.0 at generation, and the checkpoint picked retrospectively on held-out references. Every lever tried beyond it moved along the identity/prompt-adherence trade-off rather than to a better point.</li>
-<li><strong>Checkpoint state, not configuration, is the load-bearing variable:</strong> Given enough steps, learning rate and rank stop separating configurations (FS_Finding-1); a configuration written off at a fixed budget converged to 82 face_sim at its own pace (FS_Finding-2); and the test-set gap, the bucket orderings and the between-set compression all track how far training has progressed, not which cell was chosen.</li>
-<li><strong>The trade-off is the finding:</strong> Identity and prompt adherence trade against each other, weakly across converged cells and in every lever priced here; the currency that makes levers comparable is the slope, cosine per face_sim point.</li>
+<li><strong>The settings that survive this experiment are modest:</strong> Twenty images, rank 8, a viable learning rate trained to its own convergence, the default sigmoid sampling, no dropout, scale 1.0 at generation, and the checkpoint picked retrospectively on held-out references. Every lever tried beyond it moved along the identity/prompt-adherence trade-off rather than to a better point.</li>
+<li><strong>Checkpoint state, not configuration, is the load-bearing variable:</strong> Given enough steps, learning rate and rank stop separating configurations (<a href="#sec-fs-lr-rank" class="quarto-xref">§6.6.3</a>); a configuration written off at a fixed budget converged to 82 face_sim at its own pace (<a href="#sec-fs-steps" class="quarto-xref">§6.6.4</a>); and the test-set gap, the bucket orderings and the between-set compression all track how far training has progressed, not which cell was chosen.</li>
+<li><strong>The trade-off is the result:</strong> Identity and prompt adherence trade against each other, weakly across converged cells and in every lever priced here; the currency that makes levers comparable is the slope, cosine per face_sim point.</li>
 <li><strong>Score against references training has never seen:</strong> Same-event references flatter half-learned checkpoints by up to 26 face_sim points and pick a different “best” checkpoint in half the cells.</li>
 <li><strong>What transfers is the procedure, not the values:</strong> Held-out multi-reference scoring on two test sets, per-LR training caps with retrospective checkpoint selection, and convergence-aware comparison. The numbers come from one subject, one dataset, one seed and one face model, and stay there.</li>
 </ul>

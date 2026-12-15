@@ -35,7 +35,7 @@
   <title>FLUX LoRA Influencer-Likeness Research</title>
   <dc:creator>Aja S.</dc:creator>
   <link>https://aja-ekapada.github.io/flux-lora-likeness/</link>
-  <description><![CDATA[ A three-stage FLUX.1-dev LoRA hyperparameter study on one subject. Training steps matter more than learning rate, and twenty images is the working point. ]]></description>
+  <description><![CDATA[ A three-stage seven-factor FLUX.1-dev LoRA experiment on one subject. Training steps matter more than learning rate, and twenty images is the working point. ]]></description>
   <category>LoRA</category>
   <category>FLUX</category>
   <category>diffusion models</category>

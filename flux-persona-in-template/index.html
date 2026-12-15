@@ -493,7 +493,7 @@ window.Quarto = {
 <li><strong>Pose similarity:</strong> Measured by pose_sim. Body keypoints are detected in both images by YOLO11n-pose <span class="citation" data-cites="jocher2024yolo11"><a href="#ref-jocher2024yolo11" role="doc-biblioref">[19]</a></span> and scored by an object keypoint similarity in the Common Objects in Context (COCO) form with COCO’s per-joint sigmas <span class="citation" data-cites="lin2014coco"><a href="#ref-lin2014coco" role="doc-biblioref">[20]</a></span>, at half the COCO tolerance and with the person’s box area as the scale.</li>
 <li>An image in which the pose detector finds no person, or fewer than four joints in common with the template, has no pose_sim and is left out of every pose_sim mean; 5 of the 2,716 scored rows are such.</li>
 </ul>
-<p>The three are cycle-consistency measurements: they re-extract from the output the controls the ControlNet consumed <span class="citation" data-cites="zhang2023controlnet"><a href="#ref-zhang2023controlnet" role="doc-biblioref">[2]</a></span> and ask how much of the template’s structure persisted. This is the standard controllability measure of the ControlNet literature: ControlNet reports mean intersection over union (mIoU) between re-extracted and input segmentation maps, and Uni-ControlNet compares re-extracted edges, depth and pose to the input condition <span class="citation" data-cites="zhang2023controlnet zhao2023unicontrolnet"><a href="#ref-zhang2023controlnet" role="doc-biblioref">[2]</a>, <a href="#ref-zhao2023unicontrolnet" role="doc-biblioref">[3]</a></span>.</p>
+<p>The three are cycle-consistency measurements <span class="citation" data-cites="li2024controlnetpp"><a href="#ref-li2024controlnetpp" role="doc-biblioref">[21]</a></span>: they re-extract from the output the controls the ControlNet consumed <span class="citation" data-cites="zhang2023controlnet"><a href="#ref-zhang2023controlnet" role="doc-biblioref">[2]</a></span> and ask how much of the template’s structure persisted. This is the standard controllability measure of the ControlNet literature: ControlNet reports mean intersection over union (mIoU) between re-extracted and input segmentation maps, and Uni-ControlNet compares re-extracted edges, depth and pose to the input condition <span class="citation" data-cites="zhang2023controlnet zhao2023unicontrolnet"><a href="#ref-zhang2023controlnet" role="doc-biblioref">[2]</a>, <a href="#ref-zhao2023unicontrolnet" role="doc-biblioref">[3]</a></span>.</p>
 </section>
 </section>
 <section id="sec-calibration" class="level2" data-number="3.7">
@@ -669,7 +669,7 @@ Table&nbsp;2: Ceilings and floors per score. face_sim: the genuine and impostor 
 <img src="figures/14_metric_ranges.svg" class="img-fluid figure-img" alt="Seed noise, floor and ceiling within the working range for face_sim and the structure scores">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ranges-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Blue band: p5-p95 of all 2,716 scores. Hatched: the eleven-seed sweep’s mean at cs 0.40-0.42 +/- the pooled across-seed sd at cs 0.40 (20 seeds). Grey: floor mean to p90. Hollow circle: the ceiling. face_sim is drawn divided by 100.
+Figure&nbsp;1: Blue band: p5-p95 of all 2,716 scores. Hatched: the eleven-seed sweep’s mean at cs 0.40-0.42 +/- the pooled across-seed sd at cs 0.40 (20 seeds). Gray: floor mean to p90. Hollow circle: the ceiling. face_sim is drawn divided by 100.
 </figcaption>
 </figure>
 </div>
@@ -701,7 +701,7 @@ Table&nbsp;3: Common config: constants across sweeps.
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Base model</td>
-<td style="text-align: left;">FLUX.1-dev, run under diffusers <span class="citation" data-cites="diffusers2024flux"><a href="#ref-diffusers2024flux" role="doc-biblioref">[21]</a></span></td>
+<td style="text-align: left;">FLUX.1-dev, run under diffusers <span class="citation" data-cites="diffusers2024flux"><a href="#ref-diffusers2024flux" role="doc-biblioref">[22]</a></span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Resolution</td>
@@ -1096,7 +1096,7 @@ Table&nbsp;4: The twenty-one sweeps of the search, one row each.
 <li><strong>Stage:</strong> The Union branch’s stages are named U1–U6 and the control-LoRA branch’s C1.</li>
 <li><strong>Sweep Id:</strong> A sweep id is its stage code followed by an alphabetical count within the stage; the stages contain between one and eight sweeps each (<a href="#tbl-plan" class="quarto-xref">Table&nbsp;4</a>).</li>
 <li><strong>Sweep variables:</strong> The configurations varied in the sweep, in column order; pf/pm is the persona, tf/tm the template and s the seed.</li>
-<li><strong>Images:</strong> How many images the sweep analysed.</li>
+<li><strong>Images:</strong> How many images the sweep analyzed.</li>
 <li><strong>Persona, Template, Seed, gs, ls, cs, ds, ps:</strong> The value(s) used: the persona(s), template(s) and seed(s), then the guidance, LoRA, canny, depth and pose scale value(s).</li>
 </ul>
 <p>Table conventions:</p>
@@ -1132,8 +1132,8 @@ Table&nbsp;4: The twenty-one sweeps of the search, one row each.
 </section>
 <section id="guidance-scale-gs" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="guidance-scale-gs"><span class="header-section-number">5.4</span> Guidance scale (gs)</h2>
-<p>FLUX.1-dev is guidance-distilled: the guidance scale is an input the model was trained to take in place of the classifier-free guidance weight, and no unconditional pass runs at inference <span class="citation" data-cites="bfl_flux1dev"><a href="#ref-bfl_flux1dev" role="doc-biblioref">[22]</a></span>. Higher values follow the prompt more strongly, as they would under classifier-free guidance.</p>
-<p><strong>Values:</strong> U1’s two coarse grids interleave rather than repeat, from near-unguided to strong guidance across the model’s shipped default <span class="citation" data-cites="bfl_flux1dev"><a href="#ref-bfl_flux1dev" role="doc-biblioref">[22]</a></span>, and its refinements tighten on the top of that range; C1.a, on the control-LoRA, runs past every Union-Pro value, as the control-LoRAs’ providers recommend higher guidance.</p>
+<p>FLUX.1-dev is guidance-distilled: the guidance scale is an input the model was trained to take in place of the classifier-free guidance weight, and no unconditional pass runs at inference <span class="citation" data-cites="bfl_flux1dev"><a href="#ref-bfl_flux1dev" role="doc-biblioref">[23]</a></span>. Higher values follow the prompt more strongly, as they would under classifier-free guidance.</p>
+<p><strong>Values:</strong> U1’s two coarse grids interleave rather than repeat, from near-unguided to strong guidance across the model’s shipped default <span class="citation" data-cites="bfl_flux1dev"><a href="#ref-bfl_flux1dev" role="doc-biblioref">[23]</a></span>, and its refinements tighten on the top of that range; C1.a, on the control-LoRA, runs past every Union-Pro value, as the control-LoRAs’ providers recommend higher guidance.</p>
 </section>
 <section id="lora-scale-ls" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="lora-scale-ls"><span class="header-section-number">5.5</span> LoRA scale (ls)</h2>
@@ -1143,12 +1143,12 @@ Table&nbsp;4: The twenty-one sweeps of the search, one row each.
 <section id="canny-scale-cs" class="level2" data-number="5.6">
 <h2 data-number="5.6" class="anchored" data-anchor-id="canny-scale-cs"><span class="header-section-number">5.6</span> Canny scale (cs)</h2>
 <p>The canny scale is the primary ControlNet scale and the search’s main axis.</p>
-<p><strong>Values:</strong> Varied in nearly every sweep, it is walked down from the coarse grids to the quadrant with the step shrinking twentyfold: coarse-to-fine spacing places cells where the response changes, not where it is flat <span class="citation" data-cites="bengio2012practical"><a href="#ref-bengio2012practical" role="doc-biblioref">[23]</a></span>. U2.b retains the wide grid while seeds vary, U4 re-centres it downward once depth carries part of the conditioning, and U6 walks it down again with pose added.</p>
+<p><strong>Values:</strong> Varied in nearly every sweep, it is walked down from the coarse grids to the quadrant with the step shrinking twentyfold: coarse-to-fine spacing places cells where the response changes, not where it is flat <span class="citation" data-cites="bengio2012practical"><a href="#ref-bengio2012practical" role="doc-biblioref">[24]</a></span>. U2.b retains the wide grid while seeds vary, U4 re-centers it downward once depth carries part of the conditioning, and U6 walks it down again with pose added.</p>
 </section>
 <section id="depth-scale-ds" class="level2" data-number="5.7">
 <h2 data-number="5.7" class="anchored" data-anchor-id="depth-scale-ds"><span class="header-section-number">5.7</span> Depth scale (ds)</h2>
 <p>The depth scale sets the strength of the second control mode.</p>
-<p><strong>Values:</strong> No sweep before U4 conditions on depth. U4’s grid brackets the hypothesis that two control modes each need roughly half the single-mode scale: canny alone reaches its high structure scores near cs 0.6 in U2.b, so the joint grid centres both scales near 0.3; U5 retains that quadrant, and U6 sweeps depth again alongside canny and pose.</p>
+<p><strong>Values:</strong> No sweep before U4 conditions on depth. U4’s grid brackets the hypothesis that two control modes each need roughly half the single-mode scale: canny alone reaches its high structure scores near cs 0.6 in U2.b, so the joint grid centers both scales near 0.3; U5 retains that quadrant, and U6 sweeps depth again alongside canny and pose.</p>
 </section>
 <section id="pose-scale-ps" class="level2" data-number="5.8">
 <h2 data-number="5.8" class="anchored" data-anchor-id="pose-scale-ps"><span class="header-section-number">5.8</span> Pose scale (ps)</h2>
@@ -1246,7 +1246,7 @@ Table&nbsp;5: Scales ledger, in the execution plan’s column order: each config
 <li><strong>Single-seed:</strong> One seed per cell, every change measured against the seed noise borrowed from the nearest multi-seed sweep.</li>
 <li><strong>Replicated:</strong> Several seeds per cell.</li>
 </ul>
-<p>Neither tier is confirmatory in the sense of a hypothesis fixed before the data: an adaptive search is exploratory throughout <span class="citation" data-cites="tukey1980exploratory wagenmakers2012confirmatory"><a href="#ref-tukey1980exploratory" role="doc-biblioref">[24]</a>, <a href="#ref-wagenmakers2012confirmatory" role="doc-biblioref">[25]</a></span>. The Summary’s Limits name the single-seed findings.</p>
+<p>Neither tier is confirmatory in the sense of a hypothesis fixed before the data: an adaptive search is exploratory throughout <span class="citation" data-cites="tukey1980exploratory wagenmakers2012confirmatory"><a href="#ref-tukey1980exploratory" role="doc-biblioref">[25]</a>, <a href="#ref-wagenmakers2012confirmatory" role="doc-biblioref">[26]</a></span>. The Summary’s Limits name the single-seed findings.</p>
 </section>
 </section>
 <section id="results" class="level1" data-number="6">
@@ -1756,7 +1756,7 @@ Figure&nbsp;3: Each point is the mean of the images at its value, 27 in the swee
 <ul>
 <li><strong>Mixed results, neither direction from 1.0 is preferred:</strong>
 <ul>
-<li>Increasing ls 0.8 → 1.0 → 1.2 decreases face_sim <span class="inside">a few points</span> and canny_f1 <span class="inside">a few hundredths</span> while depth_corr and pose_sim <span class="inside">increase</span>, so the refinements converge towards 1.0.</li>
+<li>Increasing ls 0.8 → 1.0 → 1.2 decreases face_sim <span class="inside">a few points</span> and canny_f1 <span class="inside">a few hundredths</span> while depth_corr and pose_sim <span class="inside">increase</span>, so the refinements converge toward 1.0.</li>
 </ul></li>
 </ul>
 </section>
@@ -1999,7 +1999,7 @@ Figure&nbsp;6: Each point is the mean over the 11 seeds generated at that canny 
 </section>
 </section>
 <section id="u2.b-wider-canny-grid-higher-cs-stabilises-depth-and-pose-and-destabilises-identity-fidelity" class="level3" data-number="6.2.2">
-<h3 data-number="6.2.2" class="anchored" data-anchor-id="u2.b-wider-canny-grid-higher-cs-stabilises-depth-and-pose-and-destabilises-identity-fidelity"><span class="header-section-number">6.2.2</span> U2.b — wider canny grid: higher cs stabilises depth and pose and destabilises identity fidelity</h3>
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="u2.b-wider-canny-grid-higher-cs-stabilises-depth-and-pose-and-destabilises-identity-fidelity"><span class="header-section-number">6.2.2</span> U2.b — wider canny grid: higher cs stabilizes depth and pose and destabilizes identity fidelity</h3>
 <div id="tbl-plan-u2b" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-plan-u2b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2203,7 +2203,7 @@ Figure&nbsp;7: Each point is the mean over the 10 seeds generated at that canny 
 <ul>
 <li><strong>The gains in the structure scores persist under seed stress; the identity value does not:</strong> Across cs 0.40 → 0.60 each of the structure scores’ change is well clear of its seed noise; face_sim’s decrease is marginally clear.</li>
 <li><strong>Identity’s seed noise grows as depth’s and pose’s shrinks; canny’s does neither:</strong> Negligible at cs 0.40 and 0.45, face_sim’s seed noise then widens to tens of points, while canny_f1’s ends about where it started and depth_corr’s and pose_sim’s shrink to about a third of their width; every seed is usable at 0.40 and 0.45, four of ten at 0.60.</li>
-<li><strong>cs 0.40 and 0.45 persist under seed stress, from 0.50 upward no value does:</strong> From cs 0.50 upward face_sim’s seed noise is wider than the step between neighbouring canny values, so a single-seed sweep, judged against this borrowed noise, cannot resolve neighbouring values there.</li>
+<li><strong>cs 0.40 and 0.45 persist under seed stress, from 0.50 upward no value does:</strong> From cs 0.50 upward face_sim’s seed noise is wider than the step between neighboring canny values, so a single-seed sweep, judged against this borrowed noise, cannot resolve neighboring values there.</li>
 </ul>
 </section>
 </section>
@@ -3329,7 +3329,7 @@ Figure&nbsp;12: Six personas at seed 1; cell labels are the means. Lightness car
 <ul>
 <li><strong>The identity loss and the structure improvement track the scale sum, not the individual scales:</strong>
 <ul>
-<li>As we follow the left-bottom to right-top diagonal the conditioning sum increases from 0.5 → 0.6 → 0.7, which results in face_sim decreasing 97 → 47 and the structure scores increasing 0.35 → 0.71, 0.71 → 0.96 and 0.33 → 0.66. The off-diagonal cells are between their diagonal neighbours on every score; the one exception is (0.25, 0.3), below both neighbours on face_sim. The cells summing to 0.60 have almost identical face_sim and structure scores.</li>
+<li>As we follow the left-bottom to right-top diagonal the conditioning sum increases from 0.5 → 0.6 → 0.7, which results in face_sim decreasing 97 → 47 and the structure scores increasing 0.35 → 0.71, 0.71 → 0.96 and 0.33 → 0.66. The off-diagonal cells are between their diagonal neighbors on every score; the one exception is (0.25, 0.3), below both neighbors on face_sim. The cells summing to 0.60 have almost identical face_sim and structure scores.</li>
 <li>If we focus on the cells where face_sim is in the usable region and exclude the (0.35, 0.25) and (0.25, 0.35) cells and retain (0.3, 0.3), which gives almost identical results as they share the same conditioning sum, we get a “frozen quadrant”, i.e.&nbsp;the four cells with cs and ds at 0.25 or 0.30. This quadrant looks like a good candidate to restrict to.</li>
 </ul></li>
 </ul>
@@ -5915,7 +5915,7 @@ Figure&nbsp;24: Each point is one canny scale on the control-LoRA, averaged over
 </ul>
 <p>This pipeline clears the structure floors from cs 0.71, where the Union branch’s canny-only sweeps work at 0.40–0.50.</p>
 <ul>
-<li><strong>What the next sweep changed:</strong> C1.a’s face_sim is flat below its threshold, so C1.b removes that half of the range and resamples the upper half at twice the density, freezes guidance at the centre of C1.a’s range, and changes the material: seven female persona-LoRAs on five female templates against C1.a’s one male persona on six male templates.</li>
+<li><strong>What the next sweep changed:</strong> C1.a’s face_sim is flat below its threshold, so C1.b removes that half of the range and resamples the upper half at twice the density, freezes guidance at the center of C1.a’s range, and changes the material: seven female persona-LoRAs on five female templates against C1.a’s one male persona on six male templates.</li>
 </ul>
 </section>
 </section>
@@ -6734,7 +6734,7 @@ Figure&nbsp;30: Semi-partial R²: the reduction in explained variance when a fac
 <h1 data-number="7"><span class="header-section-number">7</span> Threats to Validity</h1>
 <section id="single-seed-grid-cells" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="single-seed-grid-cells"><span class="header-section-number">7.1</span> Single-seed grid cells</h2>
-<p>Generation is stochastic per seed, so a cell-level comparison needs several seeds averaged, not one sample each <span class="citation" data-cites="bouthillier2021variance"><a href="#ref-bouthillier2021variance" role="doc-biblioref">[26]</a></span>. Four findings were not re-run on several seeds, and they are the threat:</p>
+<p>Generation is stochastic per seed, so a cell-level comparison needs several seeds averaged, not one sample each <span class="citation" data-cites="bouthillier2021variance"><a href="#ref-bouthillier2021variance" role="doc-biblioref">[27]</a></span>. Four findings were not re-run on several seeds, and they are the threat:</p>
 <ul>
 <li><strong>The guidance and LoRA-scale freezes:</strong> Both depend on the same end-to-end direction across many independent series, never on a cell.</li>
 <li><strong>The position of the cliff:</strong> No multi-seed sweep reaches past the quadrant, so where identity collapses depends on U4’s single-seed cells; the quadrant itself, one step inside, is the multi-seed part.</li>
@@ -6744,7 +6744,7 @@ Figure&nbsp;30: Semi-partial R²: the reduction in explained variance when a fac
 </section>
 <section id="selection-bias-the-scores-that-select-the-frozen-configuration-also-report-it" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="selection-bias-the-scores-that-select-the-frozen-configuration-also-report-it"><span class="header-section-number">7.2</span> Selection bias: the scores that select the frozen configuration also report it</h2>
-<p>The cell that comes out top of a noisy search is partly the one whose noise decreased on the high side <span class="citation" data-cites="cawley2010overfitting"><a href="#ref-cawley2010overfitting" role="doc-biblioref">[27]</a></span>, so a selected configuration’s value is trustworthy only when it is scored again on images that took no part in the choice. The state of each decision:</p>
+<p>The cell that comes out top of a noisy search is partly the one whose noise decreased on the high side <span class="citation" data-cites="cawley2010overfitting"><a href="#ref-cawley2010overfitting" role="doc-biblioref">[28]</a></span>, so a selected configuration’s value is trustworthy only when it is scored again on images that took no part in the choice. The state of each decision:</p>
 <ul>
 <li><strong>The frozen quadrant is re-scored:</strong> Selected on U4’s single-seed cells and re-scored by U5.a on fresh seeds and templates. On the fresh seeds the quadrant’s order by conditioning sum persists and the selection luck at the top is small, so the top cell’s U4 value is an upper bound and the two sum-0.55 cells are not separable.</li>
 <li><strong>The U6 band is re-scored on seeds:</strong> It was selected on U6.g’s single-seed cells, and U6.h retains those cells and adds two fresh seeds. On the fresh seeds alone the band’s face_sim mean is 97.3, against 98.4 on the seed it was selected on.</li>
@@ -6753,7 +6753,7 @@ Figure&nbsp;30: Semi-partial R²: the reduction in explained variance when a fac
 </section>
 <section id="the-usable-line" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="the-usable-line"><span class="header-section-number">7.3</span> The usable line</h2>
-<p>The usable face_sim of 80 is the scorer’s default match threshold, not a value the study derived <span class="citation" data-cites="iso19795"><a href="#ref-iso19795" role="doc-biblioref">[28]</a></span>, so every decision that names it was recomputed with the usable line at 70, 75, 85 and 90. Every decision remains valid for a usable line ≤ 80; for a usable line &gt; 80 the frozen quadrant starts losing cells, because its own face_sim means exceed the line by a few points.</p>
+<p>The usable face_sim of 80 is the scorer’s default match threshold, not a value the study derived <span class="citation" data-cites="iso19795"><a href="#ref-iso19795" role="doc-biblioref">[29]</a></span>, so every decision that names it was recomputed with the usable line at 70, 75, 85 and 90. Every decision remains valid for a usable line ≤ 80; for a usable line &gt; 80 the frozen quadrant starts losing cells, because its own face_sim means exceed the line by a few points.</p>
 </section>
 <section id="images-with-no-detectable-face" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="images-with-no-detectable-face"><span class="header-section-number">7.4</span> Images with no detectable face</h2>
@@ -6761,11 +6761,11 @@ Figure&nbsp;30: Semi-partial R²: the reduction in explained variance when a fac
 </section>
 <section id="multiple-comparisons" class="level2" data-number="7.5">
 <h2 data-number="7.5" class="anchored" data-anchor-id="multiple-comparisons"><span class="header-section-number">7.5</span> Multiple comparisons</h2>
-<p>Across the sweeps the report quotes returns and treats an interval that excludes zero as evidence of a trade; 20 of the 27 intervals do (one of them negative), and 19 still do after Holm’s correction <span class="citation" data-cites="holm1979"><a href="#ref-holm1979" role="doc-biblioref">[29]</a></span>; the one the correction removes is the negative one. No decision depends on one interval, nor on the single-seed change claims, which are judged one at a time against two sds of a difference without correction, so about one in twenty of those marked clear could be noise.</p>
+<p>Across the sweeps the report quotes returns and treats an interval that excludes zero as evidence of a trade; 20 of the 27 intervals do (one of them negative), and 19 still do after Holm’s correction <span class="citation" data-cites="holm1979"><a href="#ref-holm1979" role="doc-biblioref">[30]</a></span>; the one the correction removes is the negative one. No decision depends on one interval, nor on the single-seed change claims, which are judged one at a time against two sds of a difference without correction, so about one in twenty of those marked clear could be noise.</p>
 </section>
 <section id="face-model-demographic-differentials" class="level2" data-number="7.6">
 <h2 data-number="7.6" class="anchored" data-anchor-id="face-model-demographic-differentials"><span class="header-section-number">7.6</span> Face-model demographic differentials</h2>
-<p>Every face_sim value inherits the face model’s behaviour across demographics, and the documented differentials are large, up to two orders of magnitude in false-match rates across groups <span class="citation" data-cites="grother2019frvt buolamwini2018gendershades"><a href="#ref-grother2019frvt" role="doc-biblioref">[30]</a>, <a href="#ref-buolamwini2018gendershades" role="doc-biblioref">[31]</a></span>. The three lowest-scoring persona-LoRAs are the two East-Asian people, face_sim was not characterised per demographic here, and the reference sets differ in source, so cross-persona face_sim gaps may partly reflect the face model: per-persona claims lean on within-persona contrasts.</p>
+<p>Every face_sim value inherits the face model’s behavior across demographics, and the documented differentials are large, up to two orders of magnitude in false-match rates across groups <span class="citation" data-cites="grother2019frvt buolamwini2018gendershades"><a href="#ref-grother2019frvt" role="doc-biblioref">[31]</a>, <a href="#ref-buolamwini2018gendershades" role="doc-biblioref">[32]</a></span>. The three lowest-scoring persona-LoRAs are the two East-Asian people, face_sim was not characterized per demographic here, and the reference sets differ in source, so cross-persona face_sim gaps may partly reflect the face model: per-persona claims lean on within-persona contrasts.</p>
 <p>Whether face_sim separates personas on generated images was checked on the 457 images of U3, U4, U5.a, U5.b and C1.b that were also scored against a second persona’s reference set, as the share whose own set scores higher (<a href="#eq-share" class="quarto-xref">Equation&nbsp;3</a>):</p>
 <p><span id="eq-share"><span class="math display">
 \text{share} = \frac{1}{M} \sum_{m=1}^{M} \mathbf{1}\left[\text{own}_m &gt; \text{second}_m\right]
@@ -6804,7 +6804,7 @@ Figure&nbsp;30: Semi-partial R²: the reduction in explained variance when a fac
 <section id="sec-u1-sweeps" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="sec-u1-sweeps"><span class="header-section-number">9.1</span> The U1 stage: Guidance, LoRA and canny scales on one persona</h2>
 <section id="u1.b-the-second-half-of-the-coarse-grid-the-same-behaviour-persists" class="level3" data-number="9.1.1">
-<h3 data-number="9.1.1" class="anchored" data-anchor-id="u1.b-the-second-half-of-the-coarse-grid-the-same-behaviour-persists"><span class="header-section-number">9.1.1</span> U1.b — the second half of the coarse grid: the same behaviour persists</h3>
+<h3 data-number="9.1.1" class="anchored" data-anchor-id="u1.b-the-second-half-of-the-coarse-grid-the-same-behaviour-persists"><span class="header-section-number">9.1.1</span> U1.b — the second half of the coarse grid: the same behavior persists</h3>
 <div id="tbl-plan-u1b" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-plan-u1b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -7325,7 +7325,7 @@ Figure&nbsp;33: Each point is the mean of the images at its value, 27 in the swe
 <ul>
 <li>Increasing cs 0.4 → 0.6 <span class="clear">collapses face_sim</span> while canny_f1 stays constant and depth_corr and pose_sim <span class="clear">increase</span>.</li>
 <li>Increasing cs 0.6 → 0.8 decreases face_sim <span class="inside">further</span> while canny_f1 <span class="clear">more than doubles</span>, depth_corr <span class="inside">changes</span> and pose_sim <span class="clear">increases</span>: the two steps increase different structure scores.</li>
-<li>Identity is high through cs 0.4 and collapses by 0.5, so the refinements are around 0.4 and reach to 0.47, below where the collapse begins rather than centred on the coarse values.</li>
+<li>Identity is high through cs 0.4 and collapses by 0.5, so the refinements are around 0.4 and reach to 0.47, below where the collapse begins rather than centered on the coarse values.</li>
 </ul></li>
 </ul>
 </section>
@@ -9253,7 +9253,7 @@ Table&nbsp;59: U5.b: the mean of each score per persona-LoRA at tf11, one image 
 <img src="figures/F_U5b_template.svg" class="img-fluid figure-img" alt="U5.b: face_sim and the structure scores at every template at one cell">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-u5b-template-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;44: Each point is one template, the mean over the 7 persona-LoRAs generated on it at cs 0.25 and ds 0.30, 105 images. Grey dashed: the mean over the fifteen; red: the floor. face_sim clears the usable 80 at thirteen of fifteen templates; the structure scores are lowest at the same few.
+Figure&nbsp;44: Each point is one template, the mean over the 7 persona-LoRAs generated on it at cs 0.25 and ds 0.30, 105 images. Gray dashed: the mean over the fifteen; red: the floor. face_sim clears the usable 80 at thirteen of fifteen templates; the structure scores are lowest at the same few.
 </figcaption>
 </figure>
 </div>
@@ -9276,7 +9276,7 @@ Figure&nbsp;44: Each point is one template, the mean over the 7 persona-LoRAs ge
 <img src="figures/F_U5b_persona_id.svg" class="img-fluid figure-img" alt="U5.b: face_sim and the structure scores at every persona-LoRA at tf11">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-u5b-persona-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;45: Each point is one persona-LoRA at tf11, one image each at cs 0.25 and ds 0.30. The grey dashed line is the mean over the 7, the red one the floor: what a generation made from a different template scores.
+Figure&nbsp;45: Each point is one persona-LoRA at tf11, one image each at cs 0.25 and ds 0.30. The gray dashed line is the mean over the 7, the red one the floor: what a generation made from a different template scores.
 </figcaption>
 </figure>
 </div>
@@ -12247,7 +12247,7 @@ Table&nbsp;83: Working ranges: the 5th and 95th percentile of each score over th
 <li>Scored against: face_sim – own reference set, structure scores – own template.</li>
 </ul>
 <p>face_sim is 0 for the 14 images whose face the detector cannot find, and pose_sim is empty for the 5 images with no pose.</p></li>
-<li><p><strong>Computation method:</strong> Each score is ranked over all 2,716 study images, the empty pose_sim values left out, and the 5th and 95th percentiles are computed by linear interpolation between neighbouring ranks:</p>
+<li><p><strong>Computation method:</strong> Each score is ranked over all 2,716 study images, the empty pose_sim values left out, and the 5th and 95th percentiles are computed by linear interpolation between neighboring ranks:</p>
 <p><span class="math display">
 h = (N - 1)\, p
 </span></p>
@@ -12337,7 +12337,7 @@ s_g = \sqrt{\frac{1}{n_g - 1} \sum_{i=1}^{n_g} \left(x_{g,i} - \bar{x}_g\right)^
 <li>Scored against: face_sim – own reference set, structure scores – own template.</li>
 <li>Key: the value <span class="math inline">c</span> of the factor the chart’s x axis varies, a conditioning value or gs, ls, persona, template or seed.</li>
 </ul></li>
-<li><p><strong>Computation method:</strong> A bootstrap 95% interval from resampling the seed groups with their images retained together <span class="citation" data-cites="efron1993bootstrap"><a href="#ref-efron1993bootstrap" role="doc-biblioref">[32]</a></span>. Let <span class="math inline">G_c</span> be the number of seed groups whose configuration has the conditioning value <span class="math inline">c</span>. Take <span class="math inline">b = 1, \dots, B</span> resamples of <span class="math inline">G_c</span> of those groups with replacement, <span class="math inline">g^{*}_{b,1}, \dots, g^{*}_{b,G_c}</span>, and compute the mean over their images:</p>
+<li><p><strong>Computation method:</strong> A bootstrap 95% interval from resampling the seed groups with their images retained together <span class="citation" data-cites="efron1993bootstrap"><a href="#ref-efron1993bootstrap" role="doc-biblioref">[33]</a></span>. Let <span class="math inline">G_c</span> be the number of seed groups whose configuration has the conditioning value <span class="math inline">c</span>. Take <span class="math inline">b = 1, \dots, B</span> resamples of <span class="math inline">G_c</span> of those groups with replacement, <span class="math inline">g^{*}_{b,1}, \dots, g^{*}_{b,G_c}</span>, and compute the mean over their images:</p>
 <p><span class="math display">
 m_b(c) = \frac{\sum_{k=1}^{G_c} \sum_{i \in g^{*}_{b,k}} x_i}{\sum_{k=1}^{G_c} n_{g^{*}_{b,k}}}
 </span></p>
@@ -12366,7 +12366,7 @@ m_b(c) = \frac{\sum_{k=1}^{G_c} \sum_{i \in g^{*}_{b,k}} x_i}{\sum_{k=1}^{G_c} n
 <p><span id="eq-return"><span class="math display">
 r = \frac{a}{b}, \quad a = -\left(\bar{y}(c_1) - \bar{y}(c_0)\right), \quad b = \bar{f}(c_1) - \bar{f}(c_0)
 \tag{8}</span></span></p>
-<p>where <span class="math inline">\bar{y}(c)</span> is the mean structure score and <span class="math inline">\bar{f}(c)</span> the mean face_sim at <span class="math inline">c</span>. The images are grouped into blocks by persona, template and every scale the axis does not set; the blocks are resampled with their images at both values retained together, <span class="math inline">B = 4000</span> times <span class="citation" data-cites="efron1993bootstrap"><a href="#ref-efron1993bootstrap" role="doc-biblioref">[32]</a></span>, and <span class="math inline">a</span> and <span class="math inline">b</span> recomputed on each resample. A single-seed sweep has no seed groups, so each per-value mean is resampled from a normal distribution centred on it with sd its sd_mean, <span class="math inline">B = 4000</span> times. The resamples give variances <span class="math inline">s_a^2</span>, <span class="math inline">s_b^2</span> and covariance <span class="math inline">s_{ab}</span>, and the interval is Fieller’s <span class="citation" data-cites="fieller1954"><a href="#ref-fieller1954" role="doc-biblioref">[33]</a></span> for a ratio of two means:</p>
+<p>where <span class="math inline">\bar{y}(c)</span> is the mean structure score and <span class="math inline">\bar{f}(c)</span> the mean face_sim at <span class="math inline">c</span>. The images are grouped into blocks by persona, template and every scale the axis does not set; the blocks are resampled with their images at both values retained together, <span class="math inline">B = 4000</span> times <span class="citation" data-cites="efron1993bootstrap"><a href="#ref-efron1993bootstrap" role="doc-biblioref">[33]</a></span>, and <span class="math inline">a</span> and <span class="math inline">b</span> recomputed on each resample. A single-seed sweep has no seed groups, so each per-value mean is resampled from a normal distribution centered on it with sd its sd_mean, <span class="math inline">B = 4000</span> times. The resamples give variances <span class="math inline">s_a^2</span>, <span class="math inline">s_b^2</span> and covariance <span class="math inline">s_{ab}</span>, and the interval is Fieller’s <span class="citation" data-cites="fieller1954"><a href="#ref-fieller1954" role="doc-biblioref">[34]</a></span> for a ratio of two means:</p>
 <p><span class="math display">
 g = \frac{z^2 s_b^2}{b^2}
 </span></p>
@@ -12393,7 +12393,7 @@ g = \frac{z^2 s_b^2}{b^2}
 <li>Scores: face_sim.</li>
 <li>Scored against: each of the eight other personas’ reference sets, pf6 and pf8 excluded from each other, since they share one reference set.</li>
 </ul></li>
-<li><p><strong>Computation method:</strong> The impostor comparison of biometric evaluation <span class="citation" data-cites="iso19795"><a href="#ref-iso19795" role="doc-biblioref">[28]</a></span>. The impostor score of a reference photograph <span class="math inline">k</span> against an impostor persona <span class="math inline">Q</span> is the mean face_sim computed using <span class="math inline">Q</span>’s reference set <span class="math inline">S_Q</span> with reference photographs <span class="math inline">j \in S_Q</span>:</p>
+<li><p><strong>Computation method:</strong> The impostor comparison of biometric evaluation <span class="citation" data-cites="iso19795"><a href="#ref-iso19795" role="doc-biblioref">[29]</a></span>. The impostor score of a reference photograph <span class="math inline">k</span> against an impostor persona <span class="math inline">Q</span> is the mean face_sim computed using <span class="math inline">Q</span>’s reference set <span class="math inline">S_Q</span> with reference photographs <span class="math inline">j \in S_Q</span>:</p>
 <p><span id="eq-impostor"><span class="math display">
 \text{imp}_{k,Q} = \frac{1}{6} \sum_{j \in S_Q} s(k, j)
 \tag{10}</span></span></p>
@@ -12412,7 +12412,7 @@ g = \frac{z^2 s_b^2}{b^2}
 <li>Scores: face_sim.</li>
 <li>Scored against: own reference set with the match to itself removed.</li>
 </ul></li>
-<li><p><strong>Computation method:</strong> The genuine comparison of biometric evaluation <span class="citation" data-cites="iso19795"><a href="#ref-iso19795" role="doc-biblioref">[28]</a></span>. For a persona <span class="math inline">P</span>, its reference set <span class="math inline">S_P</span> and a reference photograph <span class="math inline">k \in S_P</span>, the genuine score of <span class="math inline">k</span> is its mean face_sim against the other five:</p>
+<li><p><strong>Computation method:</strong> The genuine comparison of biometric evaluation <span class="citation" data-cites="iso19795"><a href="#ref-iso19795" role="doc-biblioref">[29]</a></span>. For a persona <span class="math inline">P</span>, its reference set <span class="math inline">S_P</span> and a reference photograph <span class="math inline">k \in S_P</span>, the genuine score of <span class="math inline">k</span> is its mean face_sim against the other five:</p>
 <p><span id="eq-genuine"><span class="math display">
 \text{gen}_k = \frac{1}{5} \sum_{j \in S_P,\ j \ne k} s(k, j)
 \tag{11}</span></span></p>
@@ -12440,7 +12440,7 @@ g = \frac{z^2 s_b^2}{b^2}
 \tag{12}</span></span></p>
 <p>where <span class="math inline">P_{90}</span> is the percentile by the same linear interpolation as the working ranges (<a href="#eq-percentile" class="quarto-xref">Equation&nbsp;4</a>).</p></li>
 <li><p><strong>Place of use:</strong> The stopping rule; the U5.b charts draw the floor as a red line and the U6 sweeps test each score against it; <a href="#tbl-floors" class="quarto-xref">Table&nbsp;2</a> and <a href="#fig-ranges" class="quarto-xref">Figure&nbsp;1</a> carry the values.</p></li>
-<li><p><strong>Result:</strong> The floors are canny_f1 0.277, depth_corr 0.554 and pose_sim 0.156; depth_corr’s is the highest because unrelated generations already correlate, 0.34 on average, most ads sharing a centred-subject layout, which is why it is the weakest discriminator (<a href="#sec-depth-weakest" class="quarto-xref">Section&nbsp;6.10.3</a>).</p></li>
+<li><p><strong>Result:</strong> The floors are canny_f1 0.277, depth_corr 0.554 and pose_sim 0.156; depth_corr’s is the highest because unrelated generations already correlate, 0.34 on average, most ads sharing a centered-subject layout, which is why it is the weakest discriminator (<a href="#sec-depth-weakest" class="quarto-xref">Section&nbsp;6.10.3</a>).</p></li>
 </ul>
 </section>
 <section id="ceilings" class="level4" data-number="11.3.2.2">
@@ -12474,7 +12474,7 @@ g = \frac{z^2 s_b^2}{b^2}
 <li>Configurations: the conditioning value, 29 in all.</li>
 <li>sd_seed: for four scores at each value.</li>
 </ul></li>
-<li><p><strong>Computation method:</strong> The minimum detectable effect between two cell means at 80% power and a two-sided 5% alpha <span class="citation" data-cites="bloom1995mde cohen1988power"><a href="#ref-bloom1995mde" role="doc-biblioref">[34]</a>, <a href="#ref-cohen1988power" role="doc-biblioref">[35]</a></span>:</p>
+<li><p><strong>Computation method:</strong> The minimum detectable effect between two cell means at 80% power and a two-sided 5% alpha <span class="citation" data-cites="bloom1995mde cohen1988power"><a href="#ref-bloom1995mde" role="doc-biblioref">[35]</a>, <a href="#ref-cohen1988power" role="doc-biblioref">[36]</a></span>:</p>
 <p><span id="eq-resolvable"><span class="math display">
 \Delta_{\min} = \left(z_{0.975} + z_{0.80}\right)\ \tilde{\sigma}\ \sqrt{\frac{2}{n}} = 2.80\ \tilde{\sigma}\ \sqrt{\frac{2}{n}}
 \tag{14}</span></span></p>
@@ -12497,7 +12497,7 @@ g = \frac{z^2 s_b^2}{b^2}
 <li>Scores: all four scores.</li>
 <li>Scored against: face_sim – own reference set, structure scores – own template.</li>
 </ul></li>
-<li><p><strong>Computation method:</strong> The increase in R² a factor adds to a one-hot least-squares model of the other factors, the semi-partial R² <span class="citation" data-cites="cohen2003regression"><a href="#ref-cohen2003regression" role="doc-biblioref">[36]</a></span>. For a least-squares fit of one score <span class="math inline">s</span> on a set of factors, fitted separately for each of the four scores,</p>
+<li><p><strong>Computation method:</strong> The increase in R² a factor adds to a one-hot least-squares model of the other factors, the semi-partial R² <span class="citation" data-cites="cohen2003regression"><a href="#ref-cohen2003regression" role="doc-biblioref">[37]</a></span>. For a least-squares fit of one score <span class="math inline">s</span> on a set of factors, fitted separately for each of the four scores,</p>
 <p><span class="math display">
 R^2_s = 1 - \frac{\text{SSE}_s}{\text{SST}_s}
 </span></p>
@@ -12520,7 +12520,7 @@ R^2_s = 1 - \frac{\text{SSE}_s}{\text{SST}_s}
 <li>Generated: the generated images of these sweeps, all 2,716.</li>
 <li>Genuine and impostor: the 54 reference photographs, six per persona, 48 of them distinct since pf6 and pf8 share one reference set.</li>
 </ul></li>
-<li>Scores: face_sim, and arcface_sim from an ArcFace embedding <span class="citation" data-cites="deng2019arcface"><a href="#ref-deng2019arcface" role="doc-biblioref">[37]</a></span>.</li>
+<li>Scores: face_sim, and arcface_sim from an ArcFace embedding <span class="citation" data-cites="deng2019arcface"><a href="#ref-deng2019arcface" role="doc-biblioref">[38]</a></span>.</li>
 <li>Scored against:
 <ul>
 <li>Generated: own reference set.</li>
@@ -12528,7 +12528,7 @@ R^2_s = 1 - \frac{\text{SSE}_s}{\text{SST}_s}
 <li>Impostor: each of the eight other personas’ reference sets, as in the Floor.</li>
 </ul></li>
 </ul></li>
-<li><p><strong>Computation method:</strong> The embeddings come from InsightFace’s buffalo_l pack <span class="citation" data-cites="insightface2024"><a href="#ref-insightface2024" role="doc-biblioref">[38]</a></span>, run on CPU. The ArcFace similarity of two images <span class="math inline">a</span> and <span class="math inline">b</span> is the cosine similarity of their embeddings <span class="math inline">\mathbf{e}_a</span> and <span class="math inline">\mathbf{e}_b</span>:</p>
+<li><p><strong>Computation method:</strong> The embeddings come from InsightFace’s buffalo_l pack <span class="citation" data-cites="insightface2024"><a href="#ref-insightface2024" role="doc-biblioref">[39]</a></span>, run on CPU. The ArcFace similarity of two images <span class="math inline">a</span> and <span class="math inline">b</span> is the cosine similarity of their embeddings <span class="math inline">\mathbf{e}_a</span> and <span class="math inline">\mathbf{e}_b</span>:</p>
 <p><span id="eq-arcface"><span class="math display">
 \text{arcface}(a, b) = \frac{\mathbf{e}_a \cdot \mathbf{e}_b}{\lVert \mathbf{e}_a \rVert\ \lVert \mathbf{e}_b \rVert}
 \tag{16}</span></span></p>
@@ -12742,59 +12742,62 @@ Table&nbsp;85: The floor and ceiling of each identity score, in the columns of <
 <div id="ref-lin2014coco" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[20] </div><div class="csl-right-inline"><span class="nocase">T.-Y. Lin <em>et al.</em></span>, <span>“Microsoft <span>COCO</span>: <span class="nocase">Common Objects in Context</span>,”</span> in <em>Proceedings of ECCV 2014</em>, 2014. Available: <a href="https://arxiv.org/abs/1405.0312">https://arxiv.org/abs/1405.0312</a></div>
 </div>
+<div id="ref-li2024controlnetpp" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[21] </div><div class="csl-right-inline">M. Li <em>et al.</em>, <span>“<span>ControlNet++</span>: Improving conditional controls with efficient consistency feedback,”</span> in <em>Proceedings of ECCV 2024</em>, 2024. Available: <a href="https://arxiv.org/abs/2404.07987">https://arxiv.org/abs/2404.07987</a></div>
+</div>
 <div id="ref-diffusers2024flux" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[21] </div><div class="csl-right-inline">Hugging Face, <span>“Diffusers: <span>FLUX</span> pipelines.”</span> <a href="https://github.com/huggingface/diffusers/tree/main/src/diffusers/pipelines/flux" class="uri">https://github.com/huggingface/diffusers/tree/main/src/diffusers/pipelines/flux</a>, 2024.</div>
+<div class="csl-left-margin">[22] </div><div class="csl-right-inline">Hugging Face, <span>“Diffusers: <span>FLUX</span> pipelines.”</span> <a href="https://github.com/huggingface/diffusers/tree/main/src/diffusers/pipelines/flux" class="uri">https://github.com/huggingface/diffusers/tree/main/src/diffusers/pipelines/flux</a>, 2024.</div>
 </div>
 <div id="ref-bfl_flux1dev" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[22] </div><div class="csl-right-inline">Black Forest Labs, <span>“<span class="nocase">FLUX.1-dev</span> model card.”</span> Hugging Face, 2024. Accessed: Oct. 07, 2026. [Online]. Available: <a href="https://huggingface.co/black-forest-labs/FLUX.1-dev">https://huggingface.co/black-forest-labs/FLUX.1-dev</a></div>
+<div class="csl-left-margin">[23] </div><div class="csl-right-inline">Black Forest Labs, <span>“<span class="nocase">FLUX.1-dev</span> model card.”</span> Hugging Face, 2024. Accessed: Oct. 07, 2026. [Online]. Available: <a href="https://huggingface.co/black-forest-labs/FLUX.1-dev">https://huggingface.co/black-forest-labs/FLUX.1-dev</a></div>
 </div>
 <div id="ref-bengio2012practical" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[23] </div><div class="csl-right-inline">Y. Bengio, <span>“Practical recommendations for gradient-based training of deep architectures.”</span> 2012. Available: <a href="https://arxiv.org/abs/1206.5533">https://arxiv.org/abs/1206.5533</a></div>
+<div class="csl-left-margin">[24] </div><div class="csl-right-inline">Y. Bengio, <span>“Practical recommendations for gradient-based training of deep architectures.”</span> 2012. Available: <a href="https://arxiv.org/abs/1206.5533">https://arxiv.org/abs/1206.5533</a></div>
 </div>
 <div id="ref-tukey1980exploratory" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[24] </div><div class="csl-right-inline">J. W. Tukey, <span>“We need both exploratory and confirmatory,”</span> <em>The American Statistician</em>, vol. 34, no. 1, pp. 23–25, 1980.</div>
+<div class="csl-left-margin">[25] </div><div class="csl-right-inline">J. W. Tukey, <span>“We need both exploratory and confirmatory,”</span> <em>The American Statistician</em>, vol. 34, no. 1, pp. 23–25, 1980.</div>
 </div>
 <div id="ref-wagenmakers2012confirmatory" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[25] </div><div class="csl-right-inline">E.-J. Wagenmakers, R. Wetzels, D. Borsboom, H. L. J. van der Maas, and R. A. Kievit, <span>“An agenda for purely confirmatory research,”</span> <em>Perspectives on Psychological Science</em>, vol. 7, no. 6, pp. 632–638, 2012.</div>
+<div class="csl-left-margin">[26] </div><div class="csl-right-inline">E.-J. Wagenmakers, R. Wetzels, D. Borsboom, H. L. J. van der Maas, and R. A. Kievit, <span>“An agenda for purely confirmatory research,”</span> <em>Perspectives on Psychological Science</em>, vol. 7, no. 6, pp. 632–638, 2012.</div>
 </div>
 <div id="ref-bouthillier2021variance" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[26] </div><div class="csl-right-inline"><span class="nocase">X. Bouthillier, P. Delaunay, M. Bronzi, <em>et al.</em></span>, <span>“Accounting for variance in machine learning benchmarks,”</span> in <em><span class="nocase">Proceedings of Machine Learning and Systems (MLSys)</span></em>, 2021. Available: <a href="https://arxiv.org/abs/2103.03098">https://arxiv.org/abs/2103.03098</a></div>
+<div class="csl-left-margin">[27] </div><div class="csl-right-inline"><span class="nocase">X. Bouthillier, P. Delaunay, M. Bronzi, <em>et al.</em></span>, <span>“Accounting for variance in machine learning benchmarks,”</span> in <em><span class="nocase">Proceedings of Machine Learning and Systems (MLSys)</span></em>, 2021. Available: <a href="https://arxiv.org/abs/2103.03098">https://arxiv.org/abs/2103.03098</a></div>
 </div>
 <div id="ref-cawley2010overfitting" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[27] </div><div class="csl-right-inline">G. C. Cawley and N. L. C. Talbot, <span>“On over-fitting in model selection and subsequent selection bias in performance evaluation,”</span> <em>Journal of Machine Learning Research</em>, vol. 11, pp. 2079–2107, 2010, Available: <a href="https://www.jmlr.org/papers/v11/cawley10a.html">https://www.jmlr.org/papers/v11/cawley10a.html</a></div>
+<div class="csl-left-margin">[28] </div><div class="csl-right-inline">G. C. Cawley and N. L. C. Talbot, <span>“On over-fitting in model selection and subsequent selection bias in performance evaluation,”</span> <em>Journal of Machine Learning Research</em>, vol. 11, pp. 2079–2107, 2010, Available: <a href="https://www.jmlr.org/papers/v11/cawley10a.html">https://www.jmlr.org/papers/v11/cawley10a.html</a></div>
 </div>
 <div id="ref-iso19795" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[28] </div><div class="csl-right-inline">ISO/IEC JTC 1/SC 37, <span>“ISO/IEC 19795-1:2021 information technology — biometric performance testing and reporting — part 1: Principles and framework,”</span> International Organization for Standardization, Geneva, 2021.</div>
+<div class="csl-left-margin">[29] </div><div class="csl-right-inline">ISO/IEC JTC 1/SC 37, <span>“ISO/IEC 19795-1:2021 information technology — biometric performance testing and reporting — part 1: Principles and framework,”</span> International Organization for Standardization, Geneva, 2021.</div>
 </div>
 <div id="ref-holm1979" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[29] </div><div class="csl-right-inline">S. Holm, <span>“A simple sequentially rejective multiple test procedure,”</span> <em>Scandinavian Journal of Statistics</em>, vol. 6, no. 2, pp. 65–70, 1979.</div>
+<div class="csl-left-margin">[30] </div><div class="csl-right-inline">S. Holm, <span>“A simple sequentially rejective multiple test procedure,”</span> <em>Scandinavian Journal of Statistics</em>, vol. 6, no. 2, pp. 65–70, 1979.</div>
 </div>
 <div id="ref-grother2019frvt" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[30] </div><div class="csl-right-inline">P. Grother, M. Ngan, and K. Hanaoka, <span>“<span>Face Recognition Vendor Test</span> (<span>FRVT</span>) part 3: Demographic effects,”</span> <span>National Institute of Standards and Technology</span>, NISTIR 8280, 2019. doi: <a href="https://doi.org/10.6028/NIST.IR.8280">10.6028/NIST.IR.8280</a>.</div>
+<div class="csl-left-margin">[31] </div><div class="csl-right-inline">P. Grother, M. Ngan, and K. Hanaoka, <span>“<span>Face Recognition Vendor Test</span> (<span>FRVT</span>) part 3: Demographic effects,”</span> <span>National Institute of Standards and Technology</span>, NISTIR 8280, 2019. doi: <a href="https://doi.org/10.6028/NIST.IR.8280">10.6028/NIST.IR.8280</a>.</div>
 </div>
 <div id="ref-buolamwini2018gendershades" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[31] </div><div class="csl-right-inline">J. Buolamwini and T. Gebru, <span>“Gender shades: Intersectional accuracy disparities in commercial gender classification,”</span> in <em><span class="nocase">Proceedings of the 1st Conference on Fairness, Accountability and Transparency</span> (FAT*), PMLR 81</em>, 2018. Available: <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">https://proceedings.mlr.press/v81/buolamwini18a.html</a></div>
+<div class="csl-left-margin">[32] </div><div class="csl-right-inline">J. Buolamwini and T. Gebru, <span>“Gender shades: Intersectional accuracy disparities in commercial gender classification,”</span> in <em><span class="nocase">Proceedings of the 1st Conference on Fairness, Accountability and Transparency</span> (FAT*), PMLR 81</em>, 2018. Available: <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">https://proceedings.mlr.press/v81/buolamwini18a.html</a></div>
 </div>
 <div id="ref-efron1993bootstrap" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[32] </div><div class="csl-right-inline">B. Efron and R. J. Tibshirani, <em>An introduction to the bootstrap</em>. New York: Chapman &amp; Hall, 1993.</div>
+<div class="csl-left-margin">[33] </div><div class="csl-right-inline">B. Efron and R. J. Tibshirani, <em>An introduction to the bootstrap</em>. New York: Chapman &amp; Hall, 1993.</div>
 </div>
 <div id="ref-fieller1954" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[33] </div><div class="csl-right-inline">E. C. Fieller, <span>“Some problems in interval estimation,”</span> <em>Journal of the Royal Statistical Society: Series B</em>, vol. 16, no. 2, pp. 175–185, 1954.</div>
+<div class="csl-left-margin">[34] </div><div class="csl-right-inline">E. C. Fieller, <span>“Some problems in interval estimation,”</span> <em>Journal of the Royal Statistical Society: Series B</em>, vol. 16, no. 2, pp. 175–185, 1954.</div>
 </div>
 <div id="ref-bloom1995mde" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[34] </div><div class="csl-right-inline">H. S. Bloom, <span>“Minimum detectable effects: A simple way to report the statistical power of experimental designs,”</span> <em>Evaluation Review</em>, vol. 19, no. 5, pp. 547–556, 1995.</div>
+<div class="csl-left-margin">[35] </div><div class="csl-right-inline">H. S. Bloom, <span>“Minimum detectable effects: A simple way to report the statistical power of experimental designs,”</span> <em>Evaluation Review</em>, vol. 19, no. 5, pp. 547–556, 1995.</div>
 </div>
 <div id="ref-cohen1988power" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[35] </div><div class="csl-right-inline">J. Cohen, <em>Statistical power analysis for the behavioral sciences</em>, 2nd ed. Hillsdale, NJ: Lawrence Erlbaum, 1988.</div>
+<div class="csl-left-margin">[36] </div><div class="csl-right-inline">J. Cohen, <em>Statistical power analysis for the behavioral sciences</em>, 2nd ed. Hillsdale, NJ: Lawrence Erlbaum, 1988.</div>
 </div>
 <div id="ref-cohen2003regression" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[36] </div><div class="csl-right-inline">J. Cohen, P. Cohen, S. G. West, and L. S. Aiken, <em>Applied multiple regression/correlation analysis for the behavioral sciences</em>, 3rd ed. Mahwah, NJ: Lawrence Erlbaum, 2003.</div>
+<div class="csl-left-margin">[37] </div><div class="csl-right-inline">J. Cohen, P. Cohen, S. G. West, and L. S. Aiken, <em>Applied multiple regression/correlation analysis for the behavioral sciences</em>, 3rd ed. Mahwah, NJ: Lawrence Erlbaum, 2003.</div>
 </div>
 <div id="ref-deng2019arcface" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[37] </div><div class="csl-right-inline">J. Deng, J. Guo, N. Xue, and S. Zafeiriou, <span>“ArcFace: Additive angular margin loss for deep face recognition,”</span> in <em>Proceedings of CVPR 2019</em>, 2019. Available: <a href="https://arxiv.org/abs/1801.07698">https://arxiv.org/abs/1801.07698</a></div>
+<div class="csl-left-margin">[38] </div><div class="csl-right-inline">J. Deng, J. Guo, N. Xue, and S. Zafeiriou, <span>“ArcFace: Additive angular margin loss for deep face recognition,”</span> in <em>Proceedings of CVPR 2019</em>, 2019. Available: <a href="https://arxiv.org/abs/1801.07698">https://arxiv.org/abs/1801.07698</a></div>
 </div>
 <div id="ref-insightface2024" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[38] </div><div class="csl-right-inline">InsightFace contributors, <span>“<span>InsightFace</span>: <span>2D</span> and <span>3D</span> face analysis project, model pack buffalo_l.”</span> GitHub repository, 2024. Accessed: Sep. 24, 2026. [Online]. Available: <a href="https://github.com/deepinsight/insightface">https://github.com/deepinsight/insightface</a></div>
+<div class="csl-left-margin">[39] </div><div class="csl-right-inline">InsightFace contributors, <span>“<span>InsightFace</span>: <span>2D</span> and <span>3D</span> face analysis project, model pack buffalo_l.”</span> GitHub repository, 2024. Accessed: Sep. 24, 2026. [Online]. Available: <a href="https://github.com/deepinsight/insightface">https://github.com/deepinsight/insightface</a></div>
 </div>
 </div>
 <script type="application/ld+json">

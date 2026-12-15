@@ -105,7 +105,7 @@ div.csl-indent {
     const options = {
       valueNames: ['listing-date','listing-title','listing-subtitle','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-csl","listing-execute","listing-website","listing-filters","listing-format","listing-engines","listing-language","listing-comments","listing-title","listing-pagetitle","listing-subtitle","listing-description","listing-image","listing-image-alt","listing-author","listing-date","listing-date-format","listing-categories","listing-bibliography","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
+      searchColumns: ["listing-project","listing-csl","listing-execute","listing-website","listing-filters","listing-format","listing-engines","listing-language","listing-comments","listing-title","listing-pagetitle","listing-subtitle","listing-description","listing-image","listing-image-alt","listing-author","listing-date","listing-date-format","listing-categories","listing-bibliography","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-crossref"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -432,7 +432,7 @@ section.level2 > h2 + p:has(> .section-sub) { border-bottom: 1px solid #6f7173; 
 <p>The work applies foundation models such as FLUX.1-dev using parameter-efficient fine-tuning with low-rank adaptation (LoRA) and controlled generation with ControlNet. Experiments are evaluated against explicit metrics, including face similarity and image-text similarity. Findings are grounded in systematic experiments and reproducible evaluation, with documented trade-offs, limitations, and failure modes.</p>
 <div id="listing-research-posts" class="quarto-listing quarto-listing-container-custom">
 <div class="list quarto-listing-default">
-<div class="quarto-post series-card" data-index="0" data-categories="Q29udHJvbE5ldCUyQ0ZMVVglMkNkaWZmdXNpb24lMjBtb2RlbHMlMkNjb25kaXRpb25pbmclMkNpZGVudGl0eSUyMHBlcnNvbmFsaXphdGlvbg==" data-listing-date-sort="1791367200000" data-listing-file-modified-sort="1793080000319" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="165" data-listing-word-count-sort="32980">
+<div class="quarto-post series-card" data-index="0" data-categories="Q29udHJvbE5ldCUyQ0ZMVVglMkNkaWZmdXNpb24lMjBtb2RlbHMlMkNjb25kaXRpb25pbmclMkNpZGVudGl0eSUyMHBlcnNvbmFsaXphdGlvbg==" data-listing-date-sort="1791367200000" data-listing-file-modified-sort="1797374565592" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="165" data-listing-word-count-sort="32983">
 <div class="body">
 <div class="card-head">
 <h3 class="no-anchor listing-title">
@@ -457,14 +457,14 @@ section.level2 > h2 + p:has(> .section-sub) { border-bottom: 1px solid #6f7173; 
 </div>
 </div>
 </div>
-<div class="quarto-post series-card" data-index="1" data-categories="TG9SQSUyQ0ZMVVglMkNkaWZmdXNpb24lMjBtb2RlbHMlMkNoeXBlcnBhcmFtZXRlciUyMHNlYXJjaCUyQ2lkZW50aXR5JTIwcGVyc29uYWxpemF0aW9u" data-listing-date-sort="1787392800000" data-listing-file-modified-sort="1793080000040" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="76" data-listing-word-count-sort="15055">
+<div class="quarto-post series-card" data-index="1" data-categories="TG9SQSUyQ0ZMVVglMkNkaWZmdXNpb24lMjBtb2RlbHMlMkNoeXBlcnBhcmFtZXRlciUyMHNlYXJjaCUyQ2lkZW50aXR5JTIwcGVyc29uYWxpemF0aW9u" data-listing-date-sort="1787392800000" data-listing-file-modified-sort="1797374565509" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="76" data-listing-word-count-sort="15086">
 <div class="body">
 <div class="card-head">
 <h3 class="no-anchor listing-title">
 <span class="listing-date">Aug 22, 2026</span> <a href="./flux-lora-likeness/index.html" class="no-external">FLUX LoRA Influencer-Likeness Research</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./flux-lora-likeness/index.html" class="no-external">A three-stage hyperparameter study (Pilot, Partial Sweep, Full Sweep) of how learning rate, rank, training steps, dataset size, timestep sampling, dropout and inference scale trade identity fidelity against prompt adherence for one subject.</a>
+<a href="./flux-lora-likeness/index.html" class="no-external">A three-stage experiment on how seven LoRA training and inference factors (learning rate, rank, training steps, dataset size, timestep sampling, dropout and LoRA scale) trade identity fidelity against prompt adherence.</a>
 </div>
 <div class="listing-categories">
 
@@ -482,7 +482,7 @@ section.level2 > h2 + p:has(> .section-sub) { border-bottom: 1px solid #6f7173; 
 </div>
 </div>
 </div>
-<div class="quarto-post series-card" data-index="2" data-categories="c2VjdXJpdHklMkNtYWx3YXJlJTJDY2x1c3RlcmluZw==" data-listing-date-sort="1786442400000" data-listing-file-modified-sort="1793087928402" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4491">
+<div class="quarto-post series-card" data-index="2" data-categories="c2VjdXJpdHklMkNtYWx3YXJlJTJDY2x1c3RlcmluZw==" data-listing-date-sort="1786442400000" data-listing-file-modified-sort="1797374565385" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4491">
 <div class="body">
 <div class="card-head">
 <h3 class="no-anchor listing-title">
@@ -535,7 +535,7 @@ Title
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-categories="c3RvY2hhc3RpYyUyMGNhbGN1bHVzJTJDQnJvd25pYW4lMjBtb3Rpb24lMkNJdCVDMyVCNCdzJTIwbGVtbWElMkNGb2trZXItUGxhbmNrJTIwZXF1YXRpb24lMkNCbGFjay1TY2hvbGVzJTJDb3B0aW9ucyUyMHByaWNpbmclMkNkaWZmdXNpb24lMjBtb2RlbHMlMkN2YXJpYXRpb25hbCUyMGF1dG9lbmNvZGVycyUyQ25vcm1hbGl6aW5nJTIwZmxvd3MlMkNlbmVyZ3ktYmFzZWQlMjBtb2RlbHMlMkNERFBNJTJDVlAtU0RF" data-listing-date-sort="1786356000000" data-listing-file-modified-sort="1793342469378" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="181" data-listing-word-count-sort="36149" data-listing-title-sort="Itô's Lemma: From Black-Scholes to Diffusion Models" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="0" data-categories="c3RvY2hhc3RpYyUyMGNhbGN1bHVzJTJDQnJvd25pYW4lMjBtb3Rpb24lMkNJdCVDMyVCNCdzJTIwbGVtbWElMkNGb2trZXItUGxhbmNrJTIwZXF1YXRpb24lMkNCbGFjay1TY2hvbGVzJTJDb3B0aW9ucyUyMHByaWNpbmclMkNkaWZmdXNpb24lMjBtb2RlbHMlMkN2YXJpYXRpb25hbCUyMGF1dG9lbmNvZGVycyUyQ25vcm1hbGl6aW5nJTIwZmxvd3MlMkNlbmVyZ3ktYmFzZWQlMjBtb2RlbHMlMkNERFBNJTJDVlAtU0RF" data-listing-date-sort="1786356000000" data-listing-file-modified-sort="1797374565410" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="181" data-listing-word-count-sort="36179" data-listing-title-sort="Itô's Lemma: From Black-Scholes to Diffusion Models" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-order">1</span>
@@ -549,7 +549,7 @@ Title
 
 </tr>
 
-<tr data-index="1" data-categories="ZGlmZnVzaW9uJTIwbW9kZWxzJTJDdmFyaWF0aW9uYWwlMjBhdXRvZW5jb2RlcnMlMkNFTEJPJTJDRERQTSUyQ2VuZXJneS1iYXNlZCUyMG1vZGVscyUyQ3Njb3JlJTIwbWF0Y2hpbmclMkNkZW5vaXNpbmclMjBzY29yZSUyMG1hdGNoaW5nJTJDVHdlZWRpZSdzJTIwZm9ybXVsYSUyQ0xhbmdldmluJTIwZHluYW1pY3MlMkNOQ1NO" data-listing-date-sort="1789034400000" data-listing-file-modified-sort="1793342469380" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="187" data-listing-word-count-sort="37306" data-listing-title-sort="The Variational Bound (ELBO) and Score Matching: Two Routes to Denoising Diffusion" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="1" data-categories="ZGlmZnVzaW9uJTIwbW9kZWxzJTJDdmFyaWF0aW9uYWwlMjBhdXRvZW5jb2RlcnMlMkNFTEJPJTJDRERQTSUyQ2VuZXJneS1iYXNlZCUyMG1vZGVscyUyQ3Njb3JlJTIwbWF0Y2hpbmclMkNkZW5vaXNpbmclMjBzY29yZSUyMG1hdGNoaW5nJTJDVHdlZWRpZSdzJTIwZm9ybXVsYSUyQ0xhbmdldmluJTIwZHluYW1pY3MlMkNOQ1NO" data-listing-date-sort="1789034400000" data-listing-file-modified-sort="1797374565427" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="192" data-listing-word-count-sort="38311" data-listing-title-sort="The Variational Bound (ELBO) and Score Matching: Two Routes to Denoising Diffusion" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-order">2</span>
@@ -563,7 +563,7 @@ Title
 
 </tr>
 
-<tr data-index="2" data-categories="c3RvY2hhc3RpYyUyMGNhbGN1bHVzJTJDbGluZWFyJTIwU0RFcyUyQ0Zva2tlci1QbGFuY2slMjBlcXVhdGlvbiUyQ0dpcnNhbm92J3MlMjB0aGVvcmVtJTJDZGlmZnVzaW9uJTIwbW9kZWxzJTJDVlAtU0RFJTJDVkUtU0RFJTJDcmV2ZXJzZS10aW1lJTIwU0RFJTJDcHJvYmFiaWxpdHktZmxvdyUyME9ERSUyQ3Njb3JlJTIwbWF0Y2hpbmclMkNkZW5vaXNpbmclMjBzY29yZSUyMG1hdGNoaW5nJTJDcHJlZGljdG9yLWNvcnJlY3RvciUyMHNhbXBsaW5n" data-listing-date-sort="1792144800000" data-listing-file-modified-sort="1793342469383" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="174" data-listing-word-count-sort="34746" data-listing-title-sort="SDE-Based Generative Models: The Unification of the Variational Bound and Score Matching" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="2" data-categories="c3RvY2hhc3RpYyUyMGNhbGN1bHVzJTJDbGluZWFyJTIwU0RFcyUyQ0Zva2tlci1QbGFuY2slMjBlcXVhdGlvbiUyQ0dpcnNhbm92J3MlMjB0aGVvcmVtJTJDZGlmZnVzaW9uJTIwbW9kZWxzJTJDVlAtU0RFJTJDVkUtU0RFJTJDcmV2ZXJzZS10aW1lJTIwU0RFJTJDcHJvYmFiaWxpdHktZmxvdyUyME9ERSUyQ3Njb3JlJTIwbWF0Y2hpbmclMkNkZW5vaXNpbmclMjBzY29yZSUyMG1hdGNoaW5nJTJDcHJlZGljdG9yLWNvcnJlY3RvciUyMHNhbXBsaW5n" data-listing-date-sort="1792144800000" data-listing-file-modified-sort="1797374565446" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="174" data-listing-word-count-sort="34762" data-listing-title-sort="SDE-Based Generative Models: The Unification of the Variational Bound and Score Matching" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-order">3</span>
@@ -577,7 +577,7 @@ Title
 
 </tr>
 
-<tr data-index="3" data-categories="Zmx1aWQlMjBtZWNoYW5pY3MlMkNjb250aW51aXR5JTIwZXF1YXRpb24lMkNvcHRpbWFsJTIwdHJhbnNwb3J0JTJDZGlmZnVzaW9uJTIwbW9kZWxzJTJDbm9ybWFsaXppbmclMjBmbG93cyUyQ2Zsb3clMjBtb2RlbHMlMkNmbG93JTIwbWF0Y2hpbmclMkNjb25kaXRpb25hbCUyMGZsb3clMjBtYXRjaGluZyUyQ3Byb2JhYmlsaXR5LWZsb3clMjBPREU=" data-listing-date-sort="1792663200000" data-listing-file-modified-sort="1793342469384" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="180" data-listing-word-count-sort="35934" data-listing-title-sort="Flow-Based Generative Models: When Probability Flows Like a Fluid" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="3" data-categories="Zmx1aWQlMjBtZWNoYW5pY3MlMkNjb250aW51aXR5JTIwZXF1YXRpb24lMkNvcHRpbWFsJTIwdHJhbnNwb3J0JTJDZGlmZnVzaW9uJTIwbW9kZWxzJTJDbm9ybWFsaXppbmclMjBmbG93cyUyQ2Zsb3clMjBtb2RlbHMlMkNmbG93JTIwbWF0Y2hpbmclMkNjb25kaXRpb25hbCUyMGZsb3clMjBtYXRjaGluZyUyQ3Byb2JhYmlsaXR5LWZsb3clMjBPREU=" data-listing-date-sort="1792663200000" data-listing-file-modified-sort="1797374565461" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="180" data-listing-word-count-sort="35935" data-listing-title-sort="Flow-Based Generative Models: When Probability Flows Like a Fluid" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-order">4</span>
@@ -591,7 +591,7 @@ Title
 
 </tr>
 
-<tr data-index="4" data-categories="ZGlmZnVzaW9uJTIwbW9kZWxzJTJDZmxvdyUyMG1hdGNoaW5nJTJDcmVjdGlmaWVkJTIwZmxvdyUyQ3N0b2NoYXN0aWMlMjBpbnRlcnBvbGFudHMlMkNvcHRpbWFsJTIwdHJhbnNwb3J0JTJDTW9uZ2UtQW1wJUMzJUE4cmUlMjBlcXVhdGlvbiUyQ1NjaHIlQzMlQjZkaW5nZXIlMjBicmlkZ2VzJTJDU2lua2hvcm4lMjBhbGdvcml0aG0lMkNwcm9iYWJpbGl0eS1mbG93JTIwT0RFJTJDY29udGludWl0eSUyMGVxdWF0aW9uJTJDVHdlZWRpZSdzJTIwZm9ybXVsYQ==" data-listing-date-sort="1793268000000" data-listing-file-modified-sort="1793342469386" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="171" data-listing-word-count-sort="34044" data-listing-title-sort="Rectified Flow and Optimal Transport: Straight Paths from Noise to Data" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="4" data-categories="ZGlmZnVzaW9uJTIwbW9kZWxzJTJDZmxvdyUyMG1hdGNoaW5nJTJDcmVjdGlmaWVkJTIwZmxvdyUyQ3N0b2NoYXN0aWMlMjBpbnRlcnBvbGFudHMlMkNvcHRpbWFsJTIwdHJhbnNwb3J0JTJDTW9uZ2UtQW1wJUMzJUE4cmUlMjBlcXVhdGlvbiUyQ1NjaHIlQzMlQjZkaW5nZXIlMjBicmlkZ2VzJTJDU2lua2hvcm4lMjBhbGdvcml0aG0lMkNwcm9iYWJpbGl0eS1mbG93JTIwT0RFJTJDY29udGludWl0eSUyMGVxdWF0aW9uJTJDVHdlZWRpZSdzJTIwZm9ybXVsYQ==" data-listing-date-sort="1793268000000" data-listing-file-modified-sort="1797374565477" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="171" data-listing-word-count-sort="34047" data-listing-title-sort="Rectified Flow and Optimal Transport: Straight Paths from Noise to Data" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-order">5</span>
@@ -618,7 +618,7 @@ Title
 <p>Now that you have the full context, dive in. Each post is math-first and derives its results in full, building on the posts before it. They are listed below in reading order, starting with post 1, each with a summary of what it covers.</p>
 <div id="listing-posts-full" class="quarto-listing quarto-listing-container-custom">
 <div class="list quarto-listing-default">
-<div class="quarto-post series-card" data-index="0" data-categories="c3RvY2hhc3RpYyUyMGNhbGN1bHVzJTJDQnJvd25pYW4lMjBtb3Rpb24lMkNJdCVDMyVCNCdzJTIwbGVtbWElMkNGb2trZXItUGxhbmNrJTIwZXF1YXRpb24lMkNCbGFjay1TY2hvbGVzJTJDb3B0aW9ucyUyMHByaWNpbmclMkNkaWZmdXNpb24lMjBtb2RlbHMlMkN2YXJpYXRpb25hbCUyMGF1dG9lbmNvZGVycyUyQ25vcm1hbGl6aW5nJTIwZmxvd3MlMkNlbmVyZ3ktYmFzZWQlMjBtb2RlbHMlMkNERFBNJTJDVlAtU0RF" data-listing-date-sort="1786356000000" data-listing-file-modified-sort="1793342469378" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="181" data-listing-word-count-sort="36149">
+<div class="quarto-post series-card" data-index="0" data-categories="c3RvY2hhc3RpYyUyMGNhbGN1bHVzJTJDQnJvd25pYW4lMjBtb3Rpb24lMkNJdCVDMyVCNCdzJTIwbGVtbWElMkNGb2trZXItUGxhbmNrJTIwZXF1YXRpb24lMkNCbGFjay1TY2hvbGVzJTJDb3B0aW9ucyUyMHByaWNpbmclMkNkaWZmdXNpb24lMjBtb2RlbHMlMkN2YXJpYXRpb25hbCUyMGF1dG9lbmNvZGVycyUyQ25vcm1hbGl6aW5nJTIwZmxvd3MlMkNlbmVyZ3ktYmFzZWQlMjBtb2RlbHMlMkNERFBNJTJDVlAtU0RF" data-listing-date-sort="1786356000000" data-listing-file-modified-sort="1797374565410" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="181" data-listing-word-count-sort="36179">
 <div class="body">
 <div class="card-head">
 <h3 class="no-anchor listing-title">
@@ -662,7 +662,7 @@ Title
 </div>
 </div>
 </div>
-<div class="quarto-post series-card" data-index="1" data-categories="ZGlmZnVzaW9uJTIwbW9kZWxzJTJDdmFyaWF0aW9uYWwlMjBhdXRvZW5jb2RlcnMlMkNFTEJPJTJDRERQTSUyQ2VuZXJneS1iYXNlZCUyMG1vZGVscyUyQ3Njb3JlJTIwbWF0Y2hpbmclMkNkZW5vaXNpbmclMjBzY29yZSUyMG1hdGNoaW5nJTJDVHdlZWRpZSdzJTIwZm9ybXVsYSUyQ0xhbmdldmluJTIwZHluYW1pY3MlMkNOQ1NO" data-listing-date-sort="1789034400000" data-listing-file-modified-sort="1793342469380" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="187" data-listing-word-count-sort="37306">
+<div class="quarto-post series-card" data-index="1" data-categories="ZGlmZnVzaW9uJTIwbW9kZWxzJTJDdmFyaWF0aW9uYWwlMjBhdXRvZW5jb2RlcnMlMkNFTEJPJTJDRERQTSUyQ2VuZXJneS1iYXNlZCUyMG1vZGVscyUyQ3Njb3JlJTIwbWF0Y2hpbmclMkNkZW5vaXNpbmclMjBzY29yZSUyMG1hdGNoaW5nJTJDVHdlZWRpZSdzJTIwZm9ybXVsYSUyQ0xhbmdldmluJTIwZHluYW1pY3MlMkNOQ1NO" data-listing-date-sort="1789034400000" data-listing-file-modified-sort="1797374565427" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="192" data-listing-word-count-sort="38311">
 <div class="body">
 <div class="card-head">
 <h3 class="no-anchor listing-title">
@@ -697,12 +697,12 @@ Title
 </div>
 <div class="listing-blurb">
 <p>This post focuses entirely on generative AI, tracing the two main lineages of diffusion modeling. It begins with the variational route, from latent-variable models to variational autoencoders (VAEs), the evidence lower bound (ELBO), variational inference, and hierarchical VAEs. It then shows how DDPM can be understood as a hierarchical VAE with a fixed encoder, trained with the same variational bound, which reduces to a noise-prediction loss, and sampled through ancestral sampling.</p>
-<p>The second half develops the score-based route from first principles. Energy-based models leave a normalizing constant that cannot be computed, and the score does not depend on it. Explicit and implicit score matching with Langevin sampling work in principle but meet four pitfalls on real data. Denoising score matching resolves them and cuts the cost per example from <span class="math inline">O(d)</span> to <span class="math inline">O(1)</span>. Vincent’s theorem shows it has the same minimizer as score matching on the perturbed data, and Tweedie’s formula ties that minimizer to the posterior mean.</p>
+<p>The second half develops the score-based route from first principles, which learns the score, the gradient of the log-density, instead of the density. The density of an energy-based model needs a normalizing constant that cannot be computed. The score does not depend on that constant, yet it determines the density up to it, so Langevin dynamics can generate samples from the score alone. Explicit and implicit score matching with Langevin sampling work in principle but meet four pitfalls on real data. Denoising score matching resolves them by regressing onto a conditional score known in closed form, which cuts the cost per example from <span class="math inline">O(d)</span> to <span class="math inline">O(1)</span>. Vincent’s theorem shows it has the same minimizer as regressing onto the marginal score, and Tweedie’s formula ties that minimizer to the posterior mean.</p>
 <p>A single noise level still forces a dilemma. Song and Ermon’s score matching with Langevin dynamics resolves it by perturbing the data at a finite sequence of noise levels, training one noise-conditional score network across them, and sampling with annealed Langevin dynamics. The post closes by weighing what the reformulation from densities to scores gained and what it cost, leaving the unification of the two lineages to post 3.</p>
 </div>
 </div>
 </div>
-<div class="quarto-post series-card" data-index="2" data-categories="c3RvY2hhc3RpYyUyMGNhbGN1bHVzJTJDbGluZWFyJTIwU0RFcyUyQ0Zva2tlci1QbGFuY2slMjBlcXVhdGlvbiUyQ0dpcnNhbm92J3MlMjB0aGVvcmVtJTJDZGlmZnVzaW9uJTIwbW9kZWxzJTJDVlAtU0RFJTJDVkUtU0RFJTJDcmV2ZXJzZS10aW1lJTIwU0RFJTJDcHJvYmFiaWxpdHktZmxvdyUyME9ERSUyQ3Njb3JlJTIwbWF0Y2hpbmclMkNkZW5vaXNpbmclMjBzY29yZSUyMG1hdGNoaW5nJTJDcHJlZGljdG9yLWNvcnJlY3RvciUyMHNhbXBsaW5n" data-listing-date-sort="1792144800000" data-listing-file-modified-sort="1793342469383" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="174" data-listing-word-count-sort="34746">
+<div class="quarto-post series-card" data-index="2" data-categories="c3RvY2hhc3RpYyUyMGNhbGN1bHVzJTJDbGluZWFyJTIwU0RFcyUyQ0Zva2tlci1QbGFuY2slMjBlcXVhdGlvbiUyQ0dpcnNhbm92J3MlMjB0aGVvcmVtJTJDZGlmZnVzaW9uJTIwbW9kZWxzJTJDVlAtU0RFJTJDVkUtU0RFJTJDcmV2ZXJzZS10aW1lJTIwU0RFJTJDcHJvYmFiaWxpdHktZmxvdyUyME9ERSUyQ3Njb3JlJTIwbWF0Y2hpbmclMkNkZW5vaXNpbmclMjBzY29yZSUyMG1hdGNoaW5nJTJDcHJlZGljdG9yLWNvcnJlY3RvciUyMHNhbXBsaW5n" data-listing-date-sort="1792144800000" data-listing-file-modified-sort="1797374565446" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="174" data-listing-word-count-sort="34762">
 <div class="body">
 <div class="card-head">
 <h3 class="no-anchor listing-title">
@@ -746,7 +746,7 @@ Title
 </div>
 </div>
 </div>
-<div class="quarto-post series-card" data-index="3" data-categories="Zmx1aWQlMjBtZWNoYW5pY3MlMkNjb250aW51aXR5JTIwZXF1YXRpb24lMkNvcHRpbWFsJTIwdHJhbnNwb3J0JTJDZGlmZnVzaW9uJTIwbW9kZWxzJTJDbm9ybWFsaXppbmclMjBmbG93cyUyQ2Zsb3clMjBtb2RlbHMlMkNmbG93JTIwbWF0Y2hpbmclMkNjb25kaXRpb25hbCUyMGZsb3clMjBtYXRjaGluZyUyQ3Byb2JhYmlsaXR5LWZsb3clMjBPREU=" data-listing-date-sort="1792663200000" data-listing-file-modified-sort="1793342469384" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="180" data-listing-word-count-sort="35934">
+<div class="quarto-post series-card" data-index="3" data-categories="Zmx1aWQlMjBtZWNoYW5pY3MlMkNjb250aW51aXR5JTIwZXF1YXRpb24lMkNvcHRpbWFsJTIwdHJhbnNwb3J0JTJDZGlmZnVzaW9uJTIwbW9kZWxzJTJDbm9ybWFsaXppbmclMjBmbG93cyUyQ2Zsb3clMjBtb2RlbHMlMkNmbG93JTIwbWF0Y2hpbmclMkNjb25kaXRpb25hbCUyMGZsb3clMjBtYXRjaGluZyUyQ3Byb2JhYmlsaXR5LWZsb3clMjBPREU=" data-listing-date-sort="1792663200000" data-listing-file-modified-sort="1797374565461" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="180" data-listing-word-count-sort="35935">
 <div class="body">
 <div class="card-head">
 <h3 class="no-anchor listing-title">
@@ -784,7 +784,7 @@ Title
 </div>
 </div>
 </div>
-<div class="quarto-post series-card" data-index="4" data-categories="ZGlmZnVzaW9uJTIwbW9kZWxzJTJDZmxvdyUyMG1hdGNoaW5nJTJDcmVjdGlmaWVkJTIwZmxvdyUyQ3N0b2NoYXN0aWMlMjBpbnRlcnBvbGFudHMlMkNvcHRpbWFsJTIwdHJhbnNwb3J0JTJDTW9uZ2UtQW1wJUMzJUE4cmUlMjBlcXVhdGlvbiUyQ1NjaHIlQzMlQjZkaW5nZXIlMjBicmlkZ2VzJTJDU2lua2hvcm4lMjBhbGdvcml0aG0lMkNwcm9iYWJpbGl0eS1mbG93JTIwT0RFJTJDY29udGludWl0eSUyMGVxdWF0aW9uJTJDVHdlZWRpZSdzJTIwZm9ybXVsYQ==" data-listing-date-sort="1793268000000" data-listing-file-modified-sort="1793342469386" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="171" data-listing-word-count-sort="34044">
+<div class="quarto-post series-card" data-index="4" data-categories="ZGlmZnVzaW9uJTIwbW9kZWxzJTJDZmxvdyUyMG1hdGNoaW5nJTJDcmVjdGlmaWVkJTIwZmxvdyUyQ3N0b2NoYXN0aWMlMjBpbnRlcnBvbGFudHMlMkNvcHRpbWFsJTIwdHJhbnNwb3J0JTJDTW9uZ2UtQW1wJUMzJUE4cmUlMjBlcXVhdGlvbiUyQ1NjaHIlQzMlQjZkaW5nZXIlMjBicmlkZ2VzJTJDU2lua2hvcm4lMjBhbGdvcml0aG0lMkNwcm9iYWJpbGl0eS1mbG93JTIwT0RFJTJDY29udGludWl0eSUyMGVxdWF0aW9uJTJDVHdlZWRpZSdzJTIwZm9ybXVsYQ==" data-listing-date-sort="1793268000000" data-listing-file-modified-sort="1797374565477" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="171" data-listing-word-count-sort="34047">
 <div class="body">
 <div class="card-head">
 <h3 class="no-anchor listing-title">
