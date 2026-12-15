@@ -500,9 +500,9 @@ window.Quarto = {
 </div>
 </div>
 <p>Denoising Diffusion Probabilistic Models (DDPM) and score matching with Langevin dynamics appear to be two different models, but they share one goal, which is to reverse a noising process. Each perturbs the data at a finite sequence of noise levels and learns to remove the noise one level at a time. They differ in how the noise grows from level to level, in what the network is trained to output and in how samples are generated. This post shows that all three differences are choices within one framework.</p>
-<p>Post #2 developed the two routes to denoising diffusion. The variational route, built on an ELBO loss, led to a denoising network trained by a noise-prediction loss, and to ancestral sampling. The score-based route began with plain score matching and ended with denoising score matching over a finite sequence of noise levels, since no single level serves both fidelity and signal, and sampled with annealed Langevin dynamics.</p>
+<p>Post #2 developed the two routes to denoising diffusion. The variational route, built on the evidence lower bound (ELBO), led to a denoising network trained by a noise-prediction loss, and to ancestral sampling. The score-based route began with plain score matching and ended with denoising score matching over a finite sequence of noise levels, since no single level serves both fidelity and signal, and sampled with annealed Langevin dynamics.</p>
 <p>This post picks up from there. Song et al. <span class="citation" data-cites="song2021scoresde"><a href="#ref-song2021scoresde" role="doc-biblioref">[1]</a></span> unified the two lineages by letting the noise level become a continuum indexed by time and the forward process a stochastic differential equation (SDE), and the two predecessors became two instances of one general form, the Variance-Preserving and Variance-Exploding SDEs.</p>
-<p>In both, the drift is linear in the state and the diffusion coefficient depends on time alone, so Itô’s lemma derives one Gaussian perturbation kernel for the whole family, with a closed-form mean and variance. The noise schedule of the Variance-Preserving SDE, such as DDPM’s linear schedule <span class="citation" data-cites="ho2020denoising"><a href="#ref-ho2020denoising" role="doc-biblioref">[2]</a></span> or the cosine schedule <span class="citation" data-cites="nichol2021improved"><a href="#ref-nichol2021improved" role="doc-biblioref">[3]</a></span>, sets how fast that variance grows. Song et al.’s sub-VP SDE is a third instance, whose variance never exceeds the Variance-Preserving one.</p>
+<p>In both, the drift is linear in the state and the diffusion coefficient depends on time alone, so Itô’s lemma derives one Gaussian perturbation kernel for the whole family, with a closed-form mean and variance. The noise schedule of the Variance-Preserving SDE, such as DDPM’s linear schedule <span class="citation" data-cites="ho2020denoising"><a href="#ref-ho2020denoising" role="doc-biblioref">[2]</a></span> or the cosine schedule <span class="citation" data-cites="nichol2021improved"><a href="#ref-nichol2021improved" role="doc-biblioref">[3]</a></span>, sets how fast that variance grows. Song et al.’s sub-VP (sub-Variance-Preserving) SDE is a third instance, whose variance never exceeds the Variance-Preserving one.</p>
 <p>Side by side, the three SDEs fall into two variance regimes. The Variance-Exploding SDE has no drift and a growing variance, while the Variance-Preserving and sub-VP SDEs have a mean-reverting drift and a bounded variance.</p>
 <p>The forward SDE turns data into noise. Generation needs the opposite direction, from noise back to an image, so the question is how to run the SDE backward. Anderson’s 1982 theorem <span class="citation" data-cites="anderson1982reverse"><a href="#ref-anderson1982reverse" role="doc-biblioref">[4]</a></span> answers it. Under regularity conditions, the solution of the forward SDE, run backward in time, solves another SDE, the reverse-time SDE. Besides the forward coefficients, it needs one more quantity, the score <span class="math inline">\nabla_x \log p_t</span>.</p>
 <p>The post derives the theorem twice, once through the equivalence between the marginals of an SDE’s solution and the Fokker-Planck equation, and once through Bayes’ rule, whose reweighting is the change of measure of Girsanov’s theorem <span class="citation" data-cites="girsanov1960transforming"><a href="#ref-girsanov1960transforming" role="doc-biblioref">[5]</a></span>, the one behind risk-neutral pricing. For Gaussian data it then checks the result in closed form.</p>
@@ -511,7 +511,7 @@ window.Quarto = {
 <p>The regression needs the kernel’s score in closed form, which the linear SDEs above provide. For an SDE with a nonlinear drift the kernel is in general unknown, and sliced score matching <span class="citation" data-cites="song2019sliced"><a href="#ref-song2019sliced" role="doc-biblioref">[7]</a></span>, which needs no target score, replaces denoising score matching.</p>
 <p>Generation solves the reverse-time SDE with the learned score. Reverse diffusion sampling is its Euler-Maruyama discretization, post #2’s ancestral sampler is a second discretization of the same equation, and the predictor-corrector sampler adds Langevin correction steps. A final application of Tweedie’s formula <span class="citation" data-cites="efron2011tweedie"><a href="#ref-efron2011tweedie" role="doc-biblioref">[8]</a></span> removes the noise that the last sampling step injects. Every sampler uses the model only through its score, so once the score is learned any sampler can be used, thus training and sampling are decoupled.</p>
 <p>The post ends with why the unification matters. More than any single model, Song et al.’s main contribution is a common framework: the forward SDE, the score-based reverse-time SDE, and the deterministic probability-flow ODE. A generative model written in this framework inherits a century of mathematics on diffusion processes, from the Fokker-Planck equation to Itô calculus and Girsanov’s theorem.</p>
-<p>The noise schedule becomes a design choice rather than the defining feature of a model, and the methods that followed, Karras et al.’s EDM <span class="citation" data-cites="karras2022elucidating"><a href="#ref-karras2022elucidating" role="doc-biblioref">[9]</a></span>, flow matching <span class="citation" data-cites="lipman2023flow"><a href="#ref-lipman2023flow" role="doc-biblioref">[10]</a></span> and consistency models <span class="citation" data-cites="song2023consistency"><a href="#ref-song2023consistency" role="doc-biblioref">[11]</a></span>, are built on the same framework.</p>
+<p>The noise schedule becomes a design choice rather than the defining feature of a model, and the methods that followed, Karras et al.’s EDM, which revisits each design choice of a diffusion model <span class="citation" data-cites="karras2022elucidating"><a href="#ref-karras2022elucidating" role="doc-biblioref">[9]</a></span>, flow matching <span class="citation" data-cites="lipman2023flow"><a href="#ref-lipman2023flow" role="doc-biblioref">[10]</a></span> and consistency models <span class="citation" data-cites="song2023consistency"><a href="#ref-song2023consistency" role="doc-biblioref">[11]</a></span>, are built on the same framework.</p>
 <p>Post #1 built the forward process, post #2 reversed it by two methods, and this post unifies the two methods as one forward SDE and its reverse-time SDE.</p>
 <section id="roadmap" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="roadmap">Roadmap</h2>
@@ -587,7 +587,7 @@ dh = \left(\frac{\partial h}{\partial t} + f\, \frac{\partial h}{\partial x} + \
 \tag{6}</span></span></p>
 <p>where the partial derivatives of <span class="math inline">h(x, t)</span> are taken in its scalar argument <span class="math inline">x</span> and evaluated at <span class="math inline">x = x^k_t</span>.</p>
 <p><strong>Integrating factor:</strong></p>
-<p>A linear ODE is solved by multiplying it by an integrating factor, a function that turns it into a total derivative. Its analogue for a linear SDE applies Itô’s lemma to the transform <span class="math inline">y^k_t = h(x^k_t, t)</span>, with</p>
+<p>A linear ODE is solved by multiplying it by an integrating factor, a function that turns it into a total derivative. Its analog for a linear SDE applies Itô’s lemma to the transform <span class="math inline">y^k_t = h(x^k_t, t)</span>, with</p>
 <p><span id="eq-integrating-factor"><span class="math display">
 h(x, t) = e^{-F(t)}\, x, \qquad F(t) = \int_0^t f_{\mathrm{lin}}(s)\, ds
 \tag{7}</span></span></p>
@@ -603,7 +603,7 @@ h(x, t) = e^{-F(t)}\, x, \qquad F(t) = \int_0^t f_{\mathrm{lin}}(s)\, ds
 <p><span class="math display">
 dy^k_t = \Big(-f_{\mathrm{lin}}(t)\, e^{-F(t)}\, x^k_t + f_{\mathrm{lin}}(t)\, x^k_t\, e^{-F(t)} + \tfrac{1}{2}\, g(t)^2 \cdot 0\Big)\, dt + g(t)\, e^{-F(t)}\, dW^k_t
 </span></p>
-<p>Cancelling the explicit-time term against the drift term,</p>
+<p>Canceling the explicit-time term against the drift term,</p>
 <p><span class="math display">
 dy^k_t = g(t)\, e^{-F(t)}\, dW^k_t
 </span></p>
@@ -1000,7 +1000,7 @@ f_{\mathrm{lin}}(t) = -\tfrac12 \beta(t), \qquad g(t)^2 = \beta(t)\big(1 - \bar\
 \tag{16}</span></span></p>
 <p>This is the sub-VP perturbation kernel. <span class="math inline">\square</span></p>
 <p>Sub-VP shares the VP mean, and its variance is the VP variance squared. For <span class="math inline">\bar\alpha(t) \in (0, 1)</span>, <span class="math inline">(1 - \bar\alpha)^2 &lt; 1 - \bar\alpha</span>, so the sub-VP variance lies strictly below the VP variance at each intermediate time. The two meet at both ends: at <span class="math inline">0</span> when <span class="math inline">t = 0</span>, and at <span class="math inline">1</span> as <span class="math inline">\bar\alpha \to 0</span>. Sub-VP therefore has the same initial condition, the data, and reaches the same prior <span class="math inline">\mathcal{N}(0, I)</span> with less noise in between.</p>
-<p>This is the bound the name captures. In Song et al.’s experiments on CIFAR-10, a dataset of <span class="math inline">32 \times 32</span> colour images, it gives higher likelihoods than VP for each model compared <span class="citation" data-cites="song2021scoresde"><a href="#ref-song2021scoresde" role="doc-biblioref">[1]</a></span>. The likelihood here is the density the trained model assigns to held-out test images, computed exactly through the instantaneous change of variables (<a href="../04-flow-matching/index.html#sec-exact-likelihood">P4:§3.4</a>), which <a href="../05-rectified-flow-optimal-transport/index.html#sec-pf-likelihood">P5:§4.2</a> applies to diffusion models.</p>
+<p>This is the bound the name captures. In Song et al.’s experiments on CIFAR-10, a dataset of <span class="math inline">32 \times 32</span> color images, it gives higher likelihoods than VP for each model compared <span class="citation" data-cites="song2021scoresde"><a href="#ref-song2021scoresde" role="doc-biblioref">[1]</a></span>. The likelihood here is the density the trained model assigns to held-out test images, computed exactly through the instantaneous change of variables (<a href="../04-flow-matching/index.html#sec-exact-likelihood">P4:§3.4</a>), which <a href="../05-rectified-flow-optimal-transport/index.html#sec-pf-likelihood">P5:§4.2</a> applies to diffusion models.</p>
 <p>On CIFAR-10 sub-VP reached <span class="math inline">2.99</span> bits per dimension <span class="citation" data-cites="song2021scoresde"><a href="#ref-song2021scoresde" role="doc-biblioref">[1]</a></span>, the negative base-2 log-likelihood of a test image divided by its number of pixel values, so lower is better. The integer pixel values were first dequantized, by adding uniform noise, so that the data has a density.</p>
 </section>
 </section>
@@ -1600,7 +1600,7 @@ d\bar x_t = \Big[f(\bar x_t, t) - \tfrac{1}{2}\big(g(t)^2 + h(t)^2\big)\, \nabla
 <p><span id="eq-tweedie-linear"><span class="math display">
 \boxed{\mathbb{E}\big[x_0 \mid x_t = x\big] = \frac{x + \Sigma(t)\, \nabla_x \log p_t(x)}{m(t)}}
 \tag{24}</span></span></p>
-<p>which is Tweedie’s formula, <a href="../02-variational-vs-score-matching/index.html#eq-tweedie">P2:Eq. 47</a>, for the perturbation kernel <a href="#eq-kernel" class="quarto-xref">Eq.&nbsp;3</a>.</p>
+<p>which is Tweedie’s formula, <a href="../02-variational-vs-score-matching/index.html#eq-tweedie">P2:Eq. 52</a>, for the perturbation kernel <a href="#eq-kernel" class="quarto-xref">Eq.&nbsp;3</a>.</p>
 <p><strong>The posterior covariance:</strong></p>
 <p>Differentiating a second time, Step 2 of the proof obtains</p>
 <p><span class="math display">
@@ -1846,7 +1846,7 @@ a(\tau) = -f_{\mathrm{lin}}(t) - \frac{g(t)^2}{v(t)}, \qquad b(\tau) = \frac{g(t
 <p><span class="math display">
 d\big(e^{-A} y_\tau\big) = \Big(-a\, e^{-A}\, y_\tau + \big(a\, y_\tau + b\big)\, e^{-A}\Big)\, d\tau + g\, e^{-A}\, d\bar W_\tau
 </span></p>
-<p>Cancelling the terms in <span class="math inline">y_\tau</span>,</p>
+<p>Canceling the terms in <span class="math inline">y_\tau</span>,</p>
 <p><span class="math display">
 d\big(e^{-A} y_\tau\big) = e^{-A}\, b\, d\tau + e^{-A}\, g\, d\bar W_\tau
 </span></p>
@@ -2022,7 +2022,7 @@ Figure&nbsp;8: Trajectories of the probability-flow ODE for the same two-mode se
 <h3 data-number="3.3.1" class="anchored" data-anchor-id="sec-pf-round-trip"><span class="header-section-number">3.3.1</span> Solving forward from data and back</h3>
 <p>Exactly one trajectory passes through each state at each time <span class="math inline">t &gt; 0</span>, as the paragraph after the derivation in <a href="#sec-pf-fp-derivation" class="quarto-xref">§3.1</a> shows. The same holds at <span class="math inline">t = 0</span> when the score is Lipschitz in <span class="math inline">x</span> down to <span class="math inline">t = 0</span>, as in the two-mode example, whose modes have a positive variance; for other data the round trip starts at the cutoff <span class="math inline">t_{\min}</span> of Part 2 instead.</p>
 <p>With a unique trajectory through each state, solving the probability-flow ODE forward from <span class="math inline">x_0 \in \mathbb{R}^d</span> to time <span class="math inline">T</span>, and then backward from the state it reaches, returns <span class="math inline">x_0</span>. The map that the forward solve defines, from the state at <span class="math inline">t = 0</span> to the state at <span class="math inline">T</span>, is invertible, with the backward solve as its inverse. It is deterministic, and with the exact score it depends only on <span class="math inline">p_0</span> and the forward SDE, which has no trainable parameters <span class="citation" data-cites="song2021scoresde"><a href="#ref-song2021scoresde" role="doc-biblioref">[1]</a></span>.</p>
-<p>With a trained model, <span class="math inline">s_\theta</span> replaces the score, and the map assigns each image a point of the prior’s space. Song, Meng and Ermon reconstructed images this way, with very low error, using their deterministic DDIM sampler <span class="citation" data-cites="song2021denoising"><a href="#ref-song2021denoising" role="doc-biblioref">[21]</a></span>, which post #8 relates to the probability-flow ODE. Song et al.&nbsp;edit images by modifying that point, interpolating between two such points or rescaling its norm, and then solving back <span class="citation" data-cites="song2021scoresde"><a href="#ref-song2021scoresde" role="doc-biblioref">[1]</a></span>.</p>
+<p>With a trained model, <span class="math inline">s_\theta</span> replaces the score, and the map assigns each image a point of the prior’s space. Song, Meng and Ermon reconstructed images this way, with very low error, using the deterministic sampler of their denoising diffusion implicit models (DDIM) <span class="citation" data-cites="song2021denoising"><a href="#ref-song2021denoising" role="doc-biblioref">[21]</a></span>, which post #8 relates to the probability-flow ODE. Song et al.&nbsp;edit images by modifying that point, interpolating between two such points or rescaling its norm, and then solving back <span class="citation" data-cites="song2021scoresde"><a href="#ref-song2021scoresde" role="doc-biblioref">[1]</a></span>.</p>
 <p>A numerical solver makes the round trip inexact. Each step here is a step of the Euler-Maruyama scheme with zero diffusion. A backward step from the state at <span class="math inline">t_{i+1}</span> evaluates the drift of the ODE at <span class="math inline">t_{i+1}</span>, while the forward step that produced that state evaluated it at <span class="math inline">t_i</span>. So each pair of steps returns to its starting state only up to <span class="math inline">\Delta t</span> times the change of the drift over the step, an error of order <span class="math inline">\Delta t^2</span>, and the <span class="math inline">T/\Delta t</span> pairs add up to a round-trip error of order <span class="math inline">\Delta t</span>.</p>
 <p><strong>Solving forward and back:</strong></p>
 <p>Here we solve the ODE forward from samples of the two-mode data distribution and back from the states they reach, with the exact score, and measure the round-trip error against the number of steps, as <a href="#fig-pf-round-trip" class="quarto-xref">Figure&nbsp;9</a> shows below.</p>
@@ -2063,7 +2063,7 @@ Figure&nbsp;9: Solving the probability-flow ODE forward from data and back, for 
 <p><strong>Theorem:</strong></p>
 <p>For each <span class="math inline">t \in (0, T]</span>, the DSM objective at time <span class="math inline">t</span>, <span class="math inline">\mathcal{L}_{\mathrm{DSM}_{p_t}}</span>, is minimized over <span class="math inline">s_\theta(\cdot, t)</span> by the marginal score, <span class="math inline">s_\theta(\cdot, t) = \nabla_x \log p_t</span>. So a model flexible enough to represent the score for each <span class="math inline">t</span> minimizes <a href="#eq-dsm" class="quarto-xref">Eq.&nbsp;31</a> with the marginal score for each <span class="math inline">t \in (0, T]</span>.</p>
 <p><strong>Proof:</strong></p>
-<p>Post #2 defined the DSM objective for one noise level <span class="math inline">\sigma</span>, <a href="../02-variational-vs-score-matching/index.html#eq-dsm-objective">P2:Eq. 44</a>,</p>
+<p>Post #2 defined the DSM objective for one noise level <span class="math inline">\sigma</span>, <a href="../02-variational-vs-score-matching/index.html#eq-dsm-objective">P2:Eq. 49</a>,</p>
 <p><span class="math display">
 \mathcal{L}_{\mathrm{DSM}_{p_\sigma}}(\theta)=\mathbb{E}_{p_\sigma(x,\tilde{x})}\big[\tfrac{1}{2}\lVert s_\theta(\tilde{x})-\nabla_{\tilde{x}}\log p_\sigma(\tilde{x}\mid x)\rVert^{2}\big]
 </span></p>
@@ -2079,7 +2079,7 @@ Figure&nbsp;9: Solving the probability-flow ODE forward from data and back, for 
 <p><span class="math display">
 \mathcal{L}_{\mathrm{ESM}_{p_t}}(\theta) = \mathbb{E}_{p_t}\big[\tfrac{1}{2}\lVert s_\theta(x_t, t) - \nabla_{x_t} \log p_t(x_t)\rVert^{2}\big]
 </span></p>
-<p>Post #2 proved that the two differ only by a constant, <a href="../02-variational-vs-score-matching/index.html#eq-dsm-theorem">P2:Eq. 45</a>. Its proof used three facts about the setup, and each holds here.</p>
+<p>Post #2 proved that the two differ only by a constant, <a href="../02-variational-vs-score-matching/index.html#eq-dsm-theorem">P2:Eq. 50</a>. Its proof used three facts about the setup, and each holds here.</p>
 <p><em>Fact 1 — the joint density:</em> The joint density is the base distribution times the kernel. Here it is the joint <span class="math inline">p_t(x_0, x_t)</span>.</p>
 <p><em>Fact 2 — the perturbed density:</em> The perturbed density is the integral of the joint over the base variable. Here it is the marginal, <span class="math inline">p_t(x_t) = \int p_{0t}(x_t \mid x_0)\, p_0(x_0)\, dx_0</span>.</p>
 <p><em>Fact 3 — the gradient under the integral:</em> The gradient in <span class="math inline">x_t</span> may be taken under that integral. In post #2 the integral was a finite sum, so this needed no argument. Here it needs a bound on the gradient of the integrand that is integrable in <span class="math inline">x_0</span> and the same for each <span class="math inline">x_t</span>.</p>
@@ -2112,12 +2112,12 @@ p_{0t}(x_t \mid x_0) = \big(2\pi\Sigma(t)\big)^{-d/2}\, e^{-\lVert y \rVert^2/(2
 </section>
 <section id="sec-ddpm-from-dsm" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="sec-ddpm-from-dsm"><span class="header-section-number">4.2</span> The noise-prediction loss shared by the ELBO and DSM</h2>
-<p>Post #2 trained the two lineages with different objectives. The variational route bounded the log-likelihood by the evidence lower bound (ELBO) and, by dropping its time-dependent weights, reached DDPM’s simple objective, a noise-prediction loss. The score-based route trained by DSM, which post #2 also rewrote as a noise-prediction loss, at a different perturbation of the data. Whether the two routes lead to one loss was left open.</p>
+<p>Post #2 trained the two lineages with different objectives. The variational route bounded the log-likelihood by the ELBO and, by dropping its time-dependent weights, reached DDPM’s simple objective, a noise-prediction loss. The score-based route trained by DSM, which post #2 also rewrote as a noise-prediction loss, at a different perturbation of the data. Whether the two routes lead to one loss was left open.</p>
 <p>They do. On DDPM’s own perturbation, the weighted DSM objective <a href="#eq-dsm" class="quarto-xref">Eq.&nbsp;31</a> with the weighting <span class="math inline">\lambda(t) = 1 - \bar\alpha(t)</span> is DDPM’s simple objective, once the network’s output is parameterized as a noise prediction. The two lineages therefore train on the same loss and differ only in the weighting <span class="math inline">\lambda(t)</span> and in how the network’s output is parameterized. The ELBO’s sum over the denoising steps, with its weights kept, corresponds in the continuous-time limit to another choice of <span class="math inline">\lambda</span>, Song et al.’s likelihood weighting <span class="math inline">\lambda(t) = g(t)^2</span> <span class="citation" data-cites="song2021maximum"><a href="#ref-song2021maximum" role="doc-biblioref">[22]</a></span>, which is <span class="math inline">\beta(t)</span> for the VP SDE, as <a href="#sec-elbo-continuous" class="quarto-xref">§4.2.4</a> derives. P6:§3.3 develops the likelihood bound that this weighting gives.</p>
 <p>Showing that the weighting <span class="math inline">\lambda(t) = 1 - \bar\alpha(t)</span> gives the simple objective requires two steps. DDPM’s simple objective averages over <span class="math inline">N</span> discrete steps, while <a href="#eq-dsm" class="quarto-xref">Eq.&nbsp;31</a> averages over continuous time, so the first subsection below converts the simple objective to continuous time, and the second derives the result from <a href="#eq-dsm" class="quarto-xref">Eq.&nbsp;31</a>.</p>
 <section id="sec-simple-continuous" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="sec-simple-continuous"><span class="header-section-number">4.2.1</span> Converting DDPM’s simple objective to continuous time</h3>
-<p>DDPM’s simple objective, <a href="../02-variational-vs-score-matching/index.html#eq-ddpm-loss">P2:Eq. 32</a>, is</p>
+<p>DDPM’s simple objective, <a href="../02-variational-vs-score-matching/index.html#eq-ddpm-loss">P2:Eq. 37</a>, is</p>
 <p><span class="math display">
 L_{\text{simple}}(\theta) = \mathbb{E}_{i,\, x_0,\, \epsilon}\big[\lVert \epsilon - \epsilon_\theta\big(\sqrt{\bar\alpha_i}\, x_0 + \sqrt{1 - \bar\alpha_i}\, \epsilon,\ i\big)\rVert^2\big]
 </span></p>
@@ -2209,7 +2209,7 @@ s_\theta = -\frac{\epsilon_\theta}{\sqrt{\Sigma(t)}} \qquad \lambda(t) = \Sigma(
 <section id="sec-elbo-continuous" class="level3" data-number="4.2.4">
 <h3 data-number="4.2.4" class="anchored" data-anchor-id="sec-elbo-continuous"><span class="header-section-number">4.2.4</span> The ELBO in continuous time</h3>
 <p>The simple objective drops the weights that the ELBO puts on its terms. The ELBO with its weights kept also has a continuous-time limit, which Kingma et al.&nbsp;derived for each Gaussian forward process <span class="citation" data-cites="kingma2021variational"><a href="#ref-kingma2021variational" role="doc-biblioref">[23]</a></span>.</p>
-<p>This section derives it for the linear SDEs of Part 1 and shows that it is the weighted DSM objective with Song et al.’s likelihood weighting <span class="math inline">\lambda(t) = g(t)^2</span> <span class="citation" data-cites="song2021maximum"><a href="#ref-song2021maximum" role="doc-biblioref">[22]</a></span>. It needs three Gaussian quantities of the forward SDE, in the order the ELBO uses them: the distribution of a later state given an earlier one, the true reverse posterior, and the KL divergence of one reverse step.</p>
+<p>This section derives it for the linear SDEs of Part 1 and shows that it is the weighted DSM objective with Song et al.’s likelihood weighting <span class="math inline">\lambda(t) = g(t)^2</span> <span class="citation" data-cites="song2021maximum"><a href="#ref-song2021maximum" role="doc-biblioref">[22]</a></span>. It needs three Gaussian quantities of the forward SDE, in the order the ELBO uses them: the distribution of a later state given an earlier one, the true reverse posterior, and the Kullback-Leibler (KL) divergence of one reverse step.</p>
 <p><strong>The forward transition:</strong></p>
 <p>For <span class="math inline">0 \le s &lt; t \le T</span>, the forward transition from <span class="math inline">s</span> to <span class="math inline">t</span> is the distribution <span class="math inline">p(x_t \mid x_s)</span> of the state at time <span class="math inline">t</span> given the state at time <span class="math inline">s</span>, and the perturbation kernel is its case <span class="math inline">s = 0</span>. Over one step of width <span class="math inline">\Delta t</span>, the Euler-Maruyama transition <a href="#eq-em-transition" class="quarto-xref">Eq.&nbsp;26</a> approximates it to first order. From here on, <span class="math inline">p(\cdot \mid \cdot)</span> denotes the exact transition.</p>
 <p>Integrating the driftless SDE of <a href="#sec-linear-sde-general" class="quarto-xref">§1.1</a> from <span class="math inline">s</span> to <span class="math inline">t</span> instead of from <span class="math inline">0</span>,</p>
@@ -2288,13 +2288,13 @@ q(x_s \mid x_t, x_0) &amp;= \mathcal{N}\big(x_s;\; \tilde\mu_{s|t}(x_t, x_0),\; 
 \tilde\mu_{s|t}(x_t, x_0) &amp;= \frac{m_{t|s}\, \Sigma(s)}{\Sigma(t)}\, x_t + \frac{m(s)\, \Sigma_{t|s}}{\Sigma(t)}\, x_0, \qquad \tilde\Sigma_{s|t} = \frac{\Sigma(s)\, \Sigma_{t|s}}{\Sigma(t)}
 \end{aligned}}
 \tag{35}</span></span></p>
-<p>the continuous-time counterpart of post #2’s true reverse posterior, <a href="../02-variational-vs-score-matching/index.html#eq-posterior-moments">P2:Eq. 24</a>.</p>
+<p>the continuous-time counterpart of post #2’s true reverse posterior, <a href="../02-variational-vs-score-matching/index.html#eq-posterior-moments">P2:Eq. 29</a>.</p>
 <p><strong>One step of the ELBO:</strong></p>
-<p>The ELBO’s main terms, the <span class="math inline">L_{i-1}</span> of <a href="../02-variational-vs-score-matching/index.html#eq-elbo-terms">P2:Eq. 22</a>, each compare the true reverse posterior with a learned reverse step. Following Kingma et al. <span class="citation" data-cites="kingma2021variational"><a href="#ref-kingma2021variational" role="doc-biblioref">[23]</a></span>, the learned reverse step from <span class="math inline">t</span> to <span class="math inline">s</span> is the true reverse posterior with <span class="math inline">x_0</span> replaced by a data prediction <span class="math inline">\hat x_\theta(\cdot, t): \mathbb{R}^d \to \mathbb{R}^d</span>, the parameterization post #2 calls predicting <span class="math inline">x_0</span>,</p>
+<p>The ELBO’s main terms, the <span class="math inline">L_{i-1}</span> of <a href="../02-variational-vs-score-matching/index.html#eq-elbo-terms">P2:Eq. 27</a>, each compare the true reverse posterior with a learned reverse step. Following Kingma et al. <span class="citation" data-cites="kingma2021variational"><a href="#ref-kingma2021variational" role="doc-biblioref">[23]</a></span>, the learned reverse step from <span class="math inline">t</span> to <span class="math inline">s</span> is the true reverse posterior with <span class="math inline">x_0</span> replaced by a data prediction <span class="math inline">\hat x_\theta(\cdot, t): \mathbb{R}^d \to \mathbb{R}^d</span>, the parameterization post #2 calls predicting <span class="math inline">x_0</span>,</p>
 <p><span class="math display">
 q_\theta(x_s \mid x_t) = \mathcal{N}\big(x_s;\; \tilde\mu_{s|t}\big(x_t, \hat x_\theta(x_t, t)\big),\; \tilde\Sigma_{s|t}\, I\big)
 </span></p>
-<p>The two Gaussians share the covariance <span class="math inline">\tilde\Sigma_{s|t}\, I</span>, so their KL divergence is the squared distance between the means divided by <span class="math inline">2\tilde\Sigma_{s|t}</span>, <a href="../02-variational-vs-score-matching/index.html#eq-mean-matching">P2:Eq. 26</a>, whose constant <span class="math inline">C</span> is zero when the two variances agree,</p>
+<p>The two Gaussians share the covariance <span class="math inline">\tilde\Sigma_{s|t}\, I</span>, so their KL divergence is the squared distance between the means divided by <span class="math inline">2\tilde\Sigma_{s|t}</span>, <a href="../02-variational-vs-score-matching/index.html#eq-mean-matching">P2:Eq. 31</a>, whose constant <span class="math inline">C</span> is zero when the two variances agree,</p>
 <p><span class="math display">
 D_{\mathrm{KL}}\big(q(x_s \mid x_t, x_0) \,\|\, q_\theta(x_s \mid x_t)\big) = \frac{1}{2\tilde\Sigma_{s|t}}\, \big\lVert \tilde\mu_{s|t}(x_t, x_0) - \tilde\mu_{s|t}\big(x_t, \hat x_\theta(x_t, t)\big) \big\rVert^2
 </span></p>
@@ -2305,7 +2305,7 @@ D_{\mathrm{KL}}\big(q(x_s \mid x_t, x_0) \,\|\, q_\theta(x_s \mid x_t)\big) = \f
 &amp; - \frac{m_{t|s}\, \Sigma(s)}{\Sigma(t)}\, x_t - \frac{m(s)\, \Sigma_{t|s}}{\Sigma(t)}\, \hat x_\theta(x_t, t) \Big\rVert^2
 \end{aligned}
 </span></p>
-<p>Cancelling the <span class="math inline">x_t</span> terms,</p>
+<p>Canceling the <span class="math inline">x_t</span> terms,</p>
 <p><span class="math display">
 D_{\mathrm{KL}}\big(q(x_s \mid x_t, x_0) \,\|\, q_\theta(x_s \mid x_t)\big) = \frac{1}{2\tilde\Sigma_{s|t}}\, \Big\lVert \frac{m(s)\, \Sigma_{t|s}}{\Sigma(t)}\, \big(x_0 - \hat x_\theta(x_t, t)\big) \Big\rVert^2
 </span></p>
@@ -2331,7 +2331,7 @@ D_{\mathrm{KL}}\big(q(x_s \mid x_t, x_0) \,\|\, q_\theta(x_s \mid x_t)\big) = \f
 \tag{36}</span></span></p>
 <p>which is Kingma et al.’s form of one step of the ELBO <span class="citation" data-cites="kingma2021variational"><a href="#ref-kingma2021variational" role="doc-biblioref">[23]</a></span>.</p>
 <p><strong>The continuous-time limit:</strong></p>
-<p>On a grid <span class="math inline">t_{\min} = t_1 &lt; t_2 &lt; \cdots &lt; t_N = T</span>, whose first time is the cutoff <span class="math inline">t_{\min}</span> of Part 2, the terms <span class="math inline">L_{i-1}</span> of <a href="../02-variational-vs-score-matching/index.html#eq-elbo-terms">P2:Eq. 22</a> are the expected KL divergences of the steps from <span class="math inline">t_i</span> to <span class="math inline">t_{i-1}</span>. Summing <a href="#eq-elbo-step" class="quarto-xref">Eq.&nbsp;36</a> with <span class="math inline">s = t_{i-1}</span> and <span class="math inline">t = t_i</span>,</p>
+<p>On a grid <span class="math inline">t_{\min} = t_1 &lt; t_2 &lt; \cdots &lt; t_N = T</span>, whose first time is the cutoff <span class="math inline">t_{\min}</span> of Part 2, the terms <span class="math inline">L_{i-1}</span> of <a href="../02-variational-vs-score-matching/index.html#eq-elbo-terms">P2:Eq. 27</a> are the expected KL divergences of the steps from <span class="math inline">t_i</span> to <span class="math inline">t_{i-1}</span>. Summing <a href="#eq-elbo-step" class="quarto-xref">Eq.&nbsp;36</a> with <span class="math inline">s = t_{i-1}</span> and <span class="math inline">t = t_i</span>,</p>
 <p><span class="math display">
 \sum_{i=2}^{N} L_{i-1} = \sum_{i=2}^{N} \frac{1}{2}\big(\mathrm{SNR}(t_{i-1}) - \mathrm{SNR}(t_i)\big)\, \mathbb{E}_{x_0}\, \mathbb{E}_{x_{t_i} \mid x_0}\big\lVert x_0 - \hat x_\theta(x_{t_i}, t_i) \big\rVert^2
 </span></p>
@@ -2357,7 +2357,7 @@ L_\infty(\theta) = \frac{1}{2} \int_{t_{\min}}^T \big(-\mathrm{SNR}'\big)\, \mat
 <p><span class="math display">
 L_\infty(\theta) = \frac{1}{2} \int_{t_{\min}}^T \big(-\mathrm{SNR}'\big)\, \mathbb{E}_{x_0}\, \mathbb{E}_{x_t \mid x_0}\Big\lVert \frac{x_t + \Sigma\, \nabla_{x_t} \log p_{0t}(x_t \mid x_0)}{m} - \frac{x_t + \Sigma\, s_\theta(x_t, t)}{m} \Big\rVert^2\, dt
 </span></p>
-<p>Cancelling <span class="math inline">x_t/m</span>,</p>
+<p>Canceling <span class="math inline">x_t/m</span>,</p>
 <p><span class="math display">
 L_\infty(\theta) = \frac{1}{2} \int_{t_{\min}}^T \big(-\mathrm{SNR}'\big)\, \mathbb{E}_{x_0}\, \mathbb{E}_{x_t \mid x_0}\Big\lVert \frac{\Sigma}{m}\, \nabla_{x_t} \log p_{0t}(x_t \mid x_0) - \frac{\Sigma}{m}\, s_\theta(x_t, t) \Big\rVert^2\, dt
 </span></p>
@@ -2377,11 +2377,11 @@ L_\infty(\theta) = \frac{1}{2} \int_{t_{\min}}^T \frac{m^2\, \Sigma' - 2 m\, m'\
 <p><span class="math display">
 L_\infty(\theta) = \frac{1}{2} \int_{t_{\min}}^T \frac{m^2\, \big(2 f_{\mathrm{lin}}\, \Sigma + g^2\big) - 2 f_{\mathrm{lin}}\, m^2\, \Sigma}{\Sigma^2}\, \frac{\Sigma^2}{m^2}\, \mathbb{E}_{x_0}\, \mathbb{E}_{x_t \mid x_0}\big\lVert s_\theta(x_t, t) - \nabla_{x_t} \log p_{0t}(x_t \mid x_0) \big\rVert^2\, dt
 </span></p>
-<p>Cancelling the <span class="math inline">f_{\mathrm{lin}}</span> terms,</p>
+<p>Canceling the <span class="math inline">f_{\mathrm{lin}}</span> terms,</p>
 <p><span class="math display">
 L_\infty(\theta) = \frac{1}{2} \int_{t_{\min}}^T \frac{m^2\, g^2}{\Sigma^2}\, \frac{\Sigma^2}{m^2}\, \mathbb{E}_{x_0}\, \mathbb{E}_{x_t \mid x_0}\big\lVert s_\theta(x_t, t) - \nabla_{x_t} \log p_{0t}(x_t \mid x_0) \big\rVert^2\, dt
 </span></p>
-<p>Cancelling <span class="math inline">m^2/\Sigma^2</span> against <span class="math inline">\Sigma^2/m^2</span>,</p>
+<p>Canceling <span class="math inline">m^2/\Sigma^2</span> against <span class="math inline">\Sigma^2/m^2</span>,</p>
 <p><span class="math display">
 L_\infty(\theta) = \frac{1}{2} \int_{t_{\min}}^T g(t)^2\, \mathbb{E}_{x_0}\, \mathbb{E}_{x_t \mid x_0}\big\lVert s_\theta(x_t, t) - \nabla_{x_t} \log p_{0t}(x_t \mid x_0) \big\rVert^2\, dt
 </span></p>
@@ -2869,13 +2869,13 @@ Figure&nbsp;12: Kernels of the SDE <span class="math inline">dx_t = -x_t^3\, dt 
 <p>Here we reweight the endpoints of Brownian paths by <span class="math inline">Z_T</span> for <span class="math inline">d = 1</span> and a constant <span class="math inline">\psi</span>, as <a href="#fig-girsanov-reweight" class="quarto-xref">Figure&nbsp;13</a> shows below.</p>
 <div id="cell-fig-girsanov-reweight" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
-<div id="fig-girsanov-reweight" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two histograms of the same width: a grey one centered at zero and a teal one centered at one, with a bell curve over the teal one.">
+<div id="fig-girsanov-reweight" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two histograms of the same width: a gray one centered at zero and a teal one centered at one, with a bell curve over the teal one.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-girsanov-reweight-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="index_files/figure-html/fig-girsanov-reweight-output-1.png" alt="Two histograms of the same width: a grey one centered at zero and a teal one centered at one, with a bell curve over the teal one." width="755" height="328" class="figure-img">
+<img src="index_files/figure-html/fig-girsanov-reweight-output-1.png" alt="Two histograms of the same width: a gray one centered at zero and a teal one centered at one, with a bell curve over the teal one." width="755" height="328" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-girsanov-reweight-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;13: A change of measure in action for <span class="math inline">d = 1</span>. Endpoints <span class="math inline">W_T</span> of 100,000 Brownian paths with <span class="math inline">T = 1</span> under <span class="math inline">\mathbb{P}</span> (grey), and the same endpoints reweighted by <span class="math inline">Z_T = \exp(\psi W_T - \tfrac{1}{2}\psi^2 T)</span> with <span class="math inline">\psi = 1</span> (teal), against <span class="math inline">\mathcal{N}(\psi T, T)</span> (curve). Reweighting shifts the mean by <span class="math inline">\psi T</span> and leaves the spread unchanged, which is the drift shift of the theorem.
+Figure&nbsp;13: A change of measure in action for <span class="math inline">d = 1</span>. Endpoints <span class="math inline">W_T</span> of 100,000 Brownian paths with <span class="math inline">T = 1</span> under <span class="math inline">\mathbb{P}</span> (gray), and the same endpoints reweighted by <span class="math inline">Z_T = \exp(\psi W_T - \tfrac{1}{2}\psi^2 T)</span> with <span class="math inline">\psi = 1</span> (teal), against <span class="math inline">\mathcal{N}(\psi T, T)</span> (curve). Reweighting shifts the mean by <span class="math inline">\psi T</span> and leaves the spread unchanged, which is the drift shift of the theorem.
 </figcaption>
 </figure>
 </div>
@@ -2906,7 +2906,7 @@ dX_t = -\tfrac{1}{2}\lVert\psi_t\rVert^2\, dt + \psi_t^\top dW_t
 <p><span class="math display">
 dZ_t = \Big(0 - \tfrac{1}{2}\lVert\psi_t\rVert^2\, e^{X_t} + \tfrac{1}{2}\lVert\psi_t\rVert^2\, e^{X_t}\Big)\, dt + e^{X_t}\, \psi_t^\top dW_t
 </span></p>
-<p>Cancelling the two <span class="math inline">dt</span> terms,</p>
+<p>Canceling the two <span class="math inline">dt</span> terms,</p>
 <p><span class="math display">
 dZ_t = e^{X_t}\, \psi_t^\top dW_t
 </span></p>
@@ -3072,7 +3072,7 @@ f \cdot \nabla_x u + \tfrac{1}{2} g^2\, \Delta_x u \;\longrightarrow\; f \cdot \
 \tag{51}</span></span></p>
 <p>For <span class="math inline">G = g(t)\, I</span>, <span class="math inline">\nabla_x \cdot D = 0</span> and <span class="math inline">D = g^2 I</span>, so <a href="#eq-reverse-sde-general" class="quarto-xref">Eq.&nbsp;50</a> and <a href="#eq-pf-ode-general" class="quarto-xref">Eq.&nbsp;51</a> reduce to <a href="#eq-reverse-sde" class="quarto-xref">Eq.&nbsp;19</a> and <a href="#eq-pf-ode" class="quarto-xref">Eq.&nbsp;30</a>.</p>
 <p><strong>Training without a closed-form kernel:</strong></p>
-<p>When <span class="math inline">f</span> is not affine, the perturbation kernel is in general not Gaussian, as <a href="#sec-gaussian-affine">§A.2</a> proves, with a state-independent diffusion <span class="math inline">g(t)</span>, in one dimension and for a drift acting on each coordinate separately, and it has no closed form, so the regression target <span class="math inline">\nabla_{x_t} \log p_{0t}(x_t \mid x_0)</span> of DSM is unavailable. Song et al. <span class="citation" data-cites="song2021scoresde"><a href="#ref-song2021scoresde" role="doc-biblioref">[1]</a></span> then sample <span class="math inline">x_t</span> by simulating the forward SDE with data samples as initial conditions and train with sliced score matching (SSM) <span class="citation" data-cites="song2019sliced"><a href="#ref-song2019sliced" role="doc-biblioref">[7]</a></span>, which needs no target score. Its starting point is the implicit score matching (ISM) objective <span class="citation" data-cites="hyvarinen2005estimation"><a href="#ref-hyvarinen2005estimation" role="doc-biblioref">[29]</a></span>, <a href="../02-variational-vs-score-matching/index.html#eq-ism">P2:Eq. 36</a>,</p>
+<p>When <span class="math inline">f</span> is not affine, the perturbation kernel is in general not Gaussian, as <a href="#sec-gaussian-affine">§A.2</a> proves, with a state-independent diffusion <span class="math inline">g(t)</span>, in one dimension and for a drift acting on each coordinate separately, and it has no closed form, so the regression target <span class="math inline">\nabla_{x_t} \log p_{0t}(x_t \mid x_0)</span> of DSM is unavailable. Song et al. <span class="citation" data-cites="song2021scoresde"><a href="#ref-song2021scoresde" role="doc-biblioref">[1]</a></span> then sample <span class="math inline">x_t</span> by simulating the forward SDE with data samples as initial conditions and train with sliced score matching (SSM) <span class="citation" data-cites="song2019sliced"><a href="#ref-song2019sliced" role="doc-biblioref">[7]</a></span>, which needs no target score. Its starting point is the implicit score matching (ISM) objective <span class="citation" data-cites="hyvarinen2005estimation"><a href="#ref-hyvarinen2005estimation" role="doc-biblioref">[29]</a></span>, <a href="../02-variational-vs-score-matching/index.html#eq-ism">P2:Eq. 41</a>,</p>
 <p><span id="eq-ism-general"><span class="math display">
 \mathcal{L}_{\mathrm{ISM}_{p_0}}(\theta) = \mathbb{E}_{p_0}\Big[\tfrac{1}{2}\lVert s_\theta(x)\rVert^2 + \operatorname{tr}\big(\nabla_x s_\theta(x)\big)\Big]
 \tag{52}</span></span></p>
@@ -3196,7 +3196,7 @@ f \cdot \nabla_x u + \tfrac{1}{2} g^2\, \Delta_x u \;\longrightarrow\; f \cdot \
   "description": "The forward SDE of Song, the reverse-time SDE of Anderson and the probability-flow ODE of Maoutsa and Song, built from first principles.",
   "image": "https://aja-ekapada.github.io/continuous-time-generative-models/03-the-unification/share.png",
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-29",
+  "dateModified": "2026-10-31",
   "url": "https://aja-ekapada.github.io/continuous-time-generative-models/03-the-unification/",
   "mainEntityOfPage": "https://aja-ekapada.github.io/continuous-time-generative-models/03-the-unification/",
   "inLanguage": "en",

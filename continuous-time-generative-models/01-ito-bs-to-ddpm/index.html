@@ -504,7 +504,7 @@ window.Quarto = {
   <li><a href="#sec-ito-multid" id="toc-sec-ito-multid" class="nav-link" data-scroll-target="#sec-ito-multid">A.8 Itô calculus in <span class="math inline">d</span> dimensions</a></li>
   </ul></li>
   <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
-  <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
+  <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgments</a></li>
   <li><a href="#how-to-cite" id="toc-how-to-cite" class="nav-link" data-scroll-target="#how-to-cite">How to cite</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></li>
@@ -607,12 +607,12 @@ window.Quarto = {
 
 <p class="series-list-note">A reference such as P2:§3.8 points to Section 3.8 of post 2.</p>
 </div>
-<p>The first time I saw the forward process of a diffusion model written as an SDE by Song et al. <span class="citation" data-cites="song2021scoresde"><a href="#ref-song2021scoresde" role="doc-biblioref">[1]</a></span>, what struck me was not the idea but the notation. Change a few words, "noise schedule" for "volatility", and it was an equation I had solved many times before. The process is presented as something new, a device for training image generators that adds a little Gaussian noise step after step until the data dissolves into pure noise. But the equation underneath was one I had spent years with in a different domain. I had seen that drift-plus-noise structure before; I had taken that same <span class="math inline">N \to \infty</span> limit before; I had used that same lemma to reduce a state-dependent SDE to one I could solve.</p>
-<p>That lemma is Itô’s. In quantitative finance it underlies the Black-Scholes equation: feed it a stochastic stock price, hedge away the randomness, and a deterministic PDE for the option’s fair value remains. In a diffusion model it performs two operations that look unrelated. Applied one way it turns the noised state into a Gaussian that can be sampled in a single step; applied another it yields a PDE for how that noise spreads. Same lemma, two fields, half a century apart.</p>
+<p>The first time I saw the forward process of a diffusion model written as an SDE, a differential equation driven by random noise, by Song et al. <span class="citation" data-cites="song2021scoresde"><a href="#ref-song2021scoresde" role="doc-biblioref">[1]</a></span>, what struck me was not the idea but the notation. Change a few words, "noise schedule" for "volatility", and it was an equation I had solved many times before. The process is presented as something new, a device for training image generators that adds a little Gaussian noise step after step until the data dissolves into pure noise. But the equation underneath was one I had spent years with in a different domain. I had seen that drift-plus-noise structure before; I had taken that same <span class="math inline">N \to \infty</span> limit before; I had used that same lemma to reduce a state-dependent SDE to one I could solve.</p>
+<p>That lemma is Itô’s. In quantitative finance it underlies the Black-Scholes equation: feed it a stochastic stock price, hedge away the randomness, and a deterministic PDE (an equation in partial derivatives) for the option’s fair value remains. In a diffusion model it performs two operations that look unrelated. Applied one way it turns the noised state into a Gaussian that can be sampled in a single step; applied another it yields a PDE for how that noise spreads. Same lemma, two fields, half a century apart.</p>
 <p>What connects them is a single rule of stochastic calculus, <span class="math inline">(dW)^2 = dt</span>, the one fact for which ordinary calculus has no term. Pricing derivatives, I had taken its consequences for granted. In image generation, the very same correction term reappears at the heart of the diffusion machinery.</p>
 <p>This post lays the mathematical foundation for the series. It develops Brownian motion and that rule from first principles, derives Itô’s lemma from them, and solves geometric Brownian motion and the Ornstein-Uhlenbeck process with it. The lemma then derives the Black-Scholes equation through hedging and the no-arbitrage condition.</p>
-<p>Between the finance and the diffusion halves, the post sets out what a generative model is. It learns from data through a model family, a divergence that measures how far the model is from the data, and an optimization procedure that minimizes it, and it then answers queries such as sampling and density estimation. Variational autoencoders, normalizing flows and energy-based models illustrate the framework. Diffusion models follow, with their two lineages and DDPM.</p>
-<p>The post then writes DDPM’s forward process as a Variance-Preserving SDE and returns to Itô’s lemma twice, to derive its closed-form perturbation kernel and the Fokker-Planck equation for the density of the noised state. A closing comparison sets the three derivations (Black-Scholes, the perturbation kernel and the Fokker-Planck equation) side by side. One identity, <span class="math inline">(dW)^2 = dt</span>, carried to two ends of a bridge that quantitative finance and generative AI did not know they shared.</p>
+<p>Between the finance and the diffusion halves, the post sets out what a generative model is. It learns from data through a model family, a divergence that measures how far the model is from the data, and an optimization procedure that minimizes it, and it then answers queries such as sampling and density estimation. Variational autoencoders, normalizing flows and energy-based models illustrate the framework. Diffusion models follow, with their two lineages and DDPM, the discrete-time diffusion model of Ho et al. <span class="citation" data-cites="ho2020denoising"><a href="#ref-ho2020denoising" role="doc-biblioref">[2]</a></span>.</p>
+<p>The post then writes DDPM’s forward process as a Variance-Preserving SDE and returns to Itô’s lemma twice, to derive its closed-form perturbation kernel and the Fokker-Planck equation for the density of the noised state. A closing comparison sets the three derivations (Black-Scholes, the perturbation kernel and the Fokker-Planck equation) side by side. One identity, <span class="math inline">(dW)^2 = dt</span>, carried to two ends of a bridge that quantitative finance and generative artificial intelligence (AI) did not know they shared.</p>
 <section id="roadmap" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="roadmap">Roadmap</h2>
 <p>This post is structured in ten parts:</p>
@@ -626,7 +626,7 @@ window.Quarto = {
 <li><strong>Part 7:</strong> Uses Itô’s lemma to derive the perturbation kernel of DDPM’s forward process <span class="citation" data-cites="ho2020denoising"><a href="#ref-ho2020denoising" role="doc-biblioref">[2]</a></span>, written as an SDE <span class="citation" data-cites="song2021scoresde"><a href="#ref-song2021scoresde" role="doc-biblioref">[1]</a></span>.</li>
 <li><strong>Part 8:</strong> Applies Itô’s lemma a second time to derive the Fokker-Planck equation for the density of the noised state.</li>
 <li><strong>Part 9:</strong> Draws the three derivations together (Black-Scholes, the perturbation kernel and the Fokker-Planck equation), comparing the effect of the Itô correction on each.</li>
-<li><strong>Part 10:</strong> Discusses why this unification matters, for ML practitioners and for quants.</li>
+<li><strong>Part 10:</strong> Discusses why this unification matters, for machine-learning practitioners and for quants.</li>
 </ul>
 </section>
 <section id="brownian-motion" class="level1" data-number="1">
@@ -650,10 +650,10 @@ Figure&nbsp;1: A particle released from a pollen grain, suspended in water and d
 <p>The mathematics describing such a path, and, crucially, describing how the probability of finding the particle at each location spreads over time, comes in two complementary forms: an equation for the random trajectory of one particle (the <strong>Langevin equation</strong> <span class="citation" data-cites="langevin1908theory"><a href="#ref-langevin1908theory" role="doc-biblioref">[5]</a></span>), and an equation for the evolving probability cloud of where it might be (the <strong>Fokker-Planck equation</strong>). These two views (one trajectory, one distribution) are the same physics seen two ways (<a href="#fig-two-views" class="quarto-xref">Figure&nbsp;2</a>).</p>
 <div id="cell-fig-two-views" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
-<div id="fig-two-views" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels sharing a position axis. Left: many irregular sample paths fanning out from a common start at zero, with a dashed square-root-t envelope tracing their typical spread, with a few paths highlighted. Right: a probability cloud dark and concentrated near time zero, spreading and fading into a widening band, the same dashed envelope tracing its typical spread, with a colourbar for probability density.">
+<div id="fig-two-views" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels sharing a position axis. Left: many irregular sample paths fanning out from a common start at zero, with a dashed square-root-t envelope tracing their typical spread, with a few paths highlighted. Right: a probability cloud dark and concentrated near time zero, spreading and fading into a widening band, the same dashed envelope tracing its typical spread, with a colorbar for probability density.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-two-views-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="index_files/figure-html/fig-two-views-output-1.png" alt="Two panels sharing a position axis. Left: many irregular sample paths fanning out from a common start at zero, with a dashed square-root-t envelope tracing their typical spread, with a few paths highlighted. Right: a probability cloud dark and concentrated near time zero, spreading and fading into a widening band, the same dashed envelope tracing its typical spread, with a colourbar for probability density." width="761" height="339" class="figure-img">
+<img src="index_files/figure-html/fig-two-views-output-1.png" alt="Two panels sharing a position axis. Left: many irregular sample paths fanning out from a common start at zero, with a dashed square-root-t envelope tracing their typical spread, with a few paths highlighted. Right: a probability cloud dark and concentrated near time zero, spreading and fading into a widening band, the same dashed envelope tracing its typical spread, with a colorbar for probability density." width="761" height="339" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-two-views-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The two complementary descriptions of the same diffusing particle. <strong>Left (trajectory view):</strong> individual random paths <span class="math inline">X_t</span> of a particle buffeted by noise (each irregular, continuous and unrepeatable), the object the Langevin equation describes. <strong>Right (density view):</strong> the probability cloud <span class="math inline">p(x,t)</span> of where the particle might be (dark and concentrated at first, then spreading and fading as probability is conserved), the object the Fokker-Planck equation describes. The identical <span class="math inline">\pm\sqrt{t}</span> envelope (dashed) traces the typical spread of the paths (the ±1-standard-deviation cone) on the left and the widening of the cloud on the right: one physics, two views.
@@ -1237,7 +1237,7 @@ df \;=\; \left(\frac{\partial f}{\partial t} \;+\; \mu\, \frac{\partial f}{\part
 <li><strong><a href="#sec-log-gbm" class="quarto-xref">§2.4.1</a>:</strong> <span class="math inline">f(S) = \log S</span> applied to the GBM stock price gives its closed-form lognormal distribution.</li>
 <li><strong><a href="#sec-ou-stationary-derivation" class="quarto-xref">§2.4.2</a>:</strong> The integrating-factor transform <span class="math inline">f(Z, t) = e^{\kappa t} Z</span> applied to the long-run-mean-centered OU process gives its closed-form Gaussian distribution.</li>
 <li><strong><a href="#sec-option-value" class="quarto-xref">§3.3</a> – <a href="#sec-bs-pde" class="quarto-xref">§3.7</a>:</strong> <span class="math inline">f = V(S, t)</span> applied to the GBM stock price yields the Black-Scholes PDE.</li>
-<li><strong><a href="#sec-closed-form-derivation" class="quarto-xref">§7.6</a>:</strong> A similar integrating-factor transform <span class="math inline">f(x, t) = x / \sqrt{\bar\alpha(t)}</span> applied to the DDPM VP-SDE turns it into a driftless process, giving its closed-form Gaussian distribution, the perturbation kernel.</li>
+<li><strong><a href="#sec-closed-form-derivation" class="quarto-xref">§7.6</a>:</strong> A similar integrating-factor transform <span class="math inline">f(x, t) = x / \sqrt{\bar\alpha(t)}</span> applied to the VP-SDE, the SDE form of DDPM’s forward process, turns it into a driftless process, giving its closed-form Gaussian distribution, the perturbation kernel.</li>
 </ul>
 <p><strong>Pattern B:</strong> Given an SDE for <span class="math inline">X_t</span>, derive a PDE for its probability density <span class="math inline">p(x, t)</span>, the Fokker-Planck equation. It appears once:</p>
 <ul>
@@ -1443,7 +1443,7 @@ Z_t \;=\; (X_0 - \bar\mu)\, e^{-\kappa t} \;+\; \sigma \int_0^t e^{-\kappa(t - s
 \boxed{V_{\text{put}}(S_T) = \max(K - S_T,\, 0)}
 \tag{21}</span></span></p>
 <p>The holder exercises if <span class="math inline">S_T &lt; K</span>, gaining <span class="math inline">K - S_T</span>; otherwise the option expires worthless.</p>
-<p>The kinked “hockey-stick” shape (<a href="#fig-option-payoffs" class="quarto-xref">Figure&nbsp;9</a>) is the structural signature of an option: identically zero on the unfavourable side of the strike, linear on the favourable side.</p>
+<p>The kinked “hockey-stick” shape (<a href="#fig-option-payoffs" class="quarto-xref">Figure&nbsp;9</a>) is the structural signature of an option: identically zero on the unfavorable side of the strike, linear on the favorable side.</p>
 <div id="cell-fig-option-payoffs" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div id="fig-option-payoffs" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two side-by-side line plots. Left panel (call): payoff is zero for stock prices below 100 and rises linearly with slope 1 above 100. Right panel (put): payoff is zero for stock prices above 100 and rises linearly with slope -1 below 100. Each panel has a dashed vertical line marking the strike K = 100.">
@@ -1452,7 +1452,7 @@ Z_t \;=\; (X_0 - \bar\mu)\, e^{-\kappa t} \;+\; \sigma \int_0^t e^{-\kappa(t - s
 <img src="index_files/figure-html/fig-option-payoffs-output-1.png" alt="Two side-by-side line plots. Left panel (call): payoff is zero for stock prices below 100 and rises linearly with slope 1 above 100. Right panel (put): payoff is zero for stock prices above 100 and rises linearly with slope -1 below 100. Each panel has a dashed vertical line marking the strike K = 100." width="1042" height="366" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-option-payoffs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: Payoff at expiry <span class="math inline">t = T</span> for European call (left) and put (right) options with strike <span class="math inline">K = 100</span>. The call holder exercises only if <span class="math inline">S_T &gt; K</span>, receiving <span class="math inline">S_T - K</span>; the put holder exercises only if <span class="math inline">S_T &lt; K</span>, receiving <span class="math inline">K - S_T</span>. The kinked ‘hockey-stick’ shape, flat on the unfavourable side of the strike, linear on the favourable side, is the structural signature of an option.
+Figure&nbsp;9: Payoff at expiry <span class="math inline">t = T</span> for European call (left) and put (right) options with strike <span class="math inline">K = 100</span>. The call holder exercises only if <span class="math inline">S_T &gt; K</span>, receiving <span class="math inline">S_T - K</span>; the put holder exercises only if <span class="math inline">S_T &lt; K</span>, receiving <span class="math inline">K - S_T</span>. The kinked ‘hockey-stick’ shape, flat on the unfavorable side of the strike, linear on the favorable side, is the structural signature of an option.
 </figcaption>
 </figure>
 </div>
@@ -1763,7 +1763,7 @@ p_\theta\big(x^{(1)}, \ldots, x^{(n)}\big) = \prod_{i=1}^{n} p_\theta\big(x^{(i)
 <p>The problem of <a href="#eq-generative-learning" class="quarto-xref">Eq.&nbsp;28</a> cannot be solved as stated, since <span class="math inline">p_0</span> is unknown and the divergence cannot be evaluated. Training instead minimizes a <strong>loss</strong>, a function of <span class="math inline">\theta</span> computable from <span class="math inline">\mathcal{D}</span> that equals a divergence up to a constant independent of <span class="math inline">\theta</span>, or bounds it from above. Minimizing the loss then minimizes the divergence, or an upper bound on it. The core losses of this series:</p>
 <ul>
 <li><strong>Negative log-likelihood:</strong> It equals the KL divergence between the data and the model, up to a constant, as derived above. Normalizing flows train on it directly, since their likelihood is exact (<a href="../04-flow-matching/index.html#sec-nf-likelihood">P4:§2</a> and <a href="../04-flow-matching/index.html#sec-cnf-mle">P4:§3.5</a>).</li>
-<li><strong>Negative evidence lower bound:</strong> It is an upper bound on the negative log-likelihood, used when the likelihood itself is intractable, as for VAEs (<a href="../02-variational-vs-score-matching/index.html#sec-vae-elbo">P2:§1.2.3</a>) and DDPM (<a href="../02-variational-vs-score-matching/index.html#sec-ddpm-training-full">P2:§2.3</a>).</li>
+<li><strong>Negative evidence lower bound:</strong> It is an upper bound on the negative log-likelihood, used when the likelihood itself is intractable, as for VAEs (<a href="../02-variational-vs-score-matching/index.html#sec-vae-elbo">P2:§1.4</a>) and DDPM (<a href="../02-variational-vs-score-matching/index.html#sec-ddpm-training-full">P2:§2.3</a>).</li>
 <li><strong>Score-matching loss:</strong> It equals the Fisher divergence between the data and the model, up to a constant (<a href="../02-variational-vs-score-matching/index.html#sec-score-matching-training">P2:§3.3.1</a>).</li>
 <li><strong>Denoising score matching objective:</strong> It equals the score-matching loss for data with Gaussian noise added, up to a constant independent of <span class="math inline">\theta</span>, and it can be computed without the score of the data (<a href="../02-variational-vs-score-matching/index.html#sec-dsm-objective">P2:§4.8</a>).</li>
 <li><strong>Flow matching and conditional flow matching objectives:</strong> Flow matching regresses a network onto the velocity field that carries noise to data, which is intractable. Conditional flow matching regresses it onto conditional velocities instead, with the same minimizer (<a href="../04-flow-matching/index.html#sec-cfm">P4:§5.2.2</a>).</li>
@@ -1871,7 +1871,7 @@ p_\theta(x) = \int p_\theta(x \mid z)\, p(z)\, dz
 <p><span id="eq-vae-elbo"><span class="math display">
 \boxed{\operatorname{ELBO}(x; \theta, \phi) = \mathbb{E}_{q_\phi(z \mid x)}\big[\log p_\theta(x \mid z) + \log p(z) - \log q_\phi(z \mid x)\big]}
 \tag{33}</span></span></p>
-<p>which is at most <span class="math inline">\log p_\theta(x)</span> (<a href="../02-variational-vs-score-matching/index.html#sec-vae-elbo">P2:§1.2.3</a> derives the bound). Training minimizes the negative ELBO averaged over the data,</p>
+<p>which is at most <span class="math inline">\log p_\theta(x)</span> (<a href="../02-variational-vs-score-matching/index.html#sec-vae-elbo">P2:§1.4</a> derives the bound). Training minimizes the negative ELBO averaged over the data,</p>
 <p><span id="eq-vae-objective"><span class="math display">
 \boxed{L_{\mathrm{VAE}}(\theta, \phi) = -\mathbb{E}_{p_0}\big[\operatorname{ELBO}(x; \theta, \phi)\big]}
 \tag{34}</span></span></p>
@@ -1992,7 +1992,7 @@ Figure&nbsp;15: Computation graph of an energy-based model, after Lai et al. <sp
 <p><span class="math display">\nabla_\theta \log p_\theta(x) = -\,\nabla_\theta E_\theta(x) - \frac{\nabla_\theta Z(\theta)}{Z(\theta)}</span></p>
 <p>Substituting the definition <span class="math inline">Z(\theta) = \int_{\mathbb{R}^d} e^{-E_\theta(\tilde x)}\, d\tilde x</span> into the numerator,</p>
 <p><span class="math display">\nabla_\theta \log p_\theta(x) = -\,\nabla_\theta E_\theta(x) - \frac{1}{Z(\theta)}\, \nabla_\theta \int_{\mathbb{R}^d} e^{-E_\theta(\tilde x)}\, d\tilde x</span></p>
-<p>Differentiation under the integral sign is permitted when there is an integrable function <span class="math inline">h: \mathbb{R}^d \to [0, \infty)</span> such that, for <span class="math inline">\theta</span> in a neighbourhood of each value and every <span class="math inline">\tilde x</span>,</p>
+<p>Differentiation under the integral sign is permitted when there is an integrable function <span class="math inline">h: \mathbb{R}^d \to [0, \infty)</span> such that, for <span class="math inline">\theta</span> in a neighborhood of each value and every <span class="math inline">\tilde x</span>,</p>
 <p><span class="math display">
 \lVert \nabla_\theta E_\theta(\tilde x) \rVert\, e^{-E_\theta(\tilde x)} \le h(\tilde x)
 </span></p>
@@ -2192,13 +2192,13 @@ Figure&nbsp;17: DDPM as a pair of Markov chains. The forward process, with trans
 <p>A fixed, parameter-free procedure that progressively adds Gaussian noise to a data sample <span class="math inline">x_0 \sim p_0</span>, producing a sequence <span class="math inline">x_0, x_1, \ldots, x_N</span> in which each <span class="math inline">x_i</span> is a noisier version of <span class="math inline">x_{i-1}</span> and the endpoint <span class="math inline">x_N</span> is close to pure noise, a sample from a fixed, data-independent distribution (<a href="#fig-forward-noising" class="quarto-xref">Figure&nbsp;18</a>). How much noise enters at each step is set by a noise schedule. This forward process is not an analogy to a diffusion; it <em>is</em> one.</p>
 <div id="cell-fig-forward-noising" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display">
-<div id="fig-forward-noising" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Five scatter-plot panels in a row. The leftmost shows two interleaving crescent-shaped clusters of points in two colours (the data). Moving right, the clusters scatter and spread as noise is added; the rightmost panel is a single isotropic Gaussian with the two colours fully mixed.">
+<div id="fig-forward-noising" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Five scatter-plot panels in a row. The leftmost shows two interleaving crescent-shaped clusters of points in two colors (the data). Moving right, the clusters scatter and spread as noise is added; the rightmost panel is a single isotropic Gaussian with the two colors fully mixed.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-forward-noising-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="index_files/figure-html/fig-forward-noising-output-1.png" alt="Five scatter-plot panels in a row. The leftmost shows two interleaving crescent-shaped clusters of points in two colours (the data). Moving right, the clusters scatter and spread as noise is added; the rightmost panel is a single isotropic Gaussian with the two colours fully mixed." width="1236" height="270" class="figure-img">
+<img src="index_files/figure-html/fig-forward-noising-output-1.png" alt="Five scatter-plot panels in a row. The leftmost shows two interleaving crescent-shaped clusters of points in two colors (the data). Moving right, the clusters scatter and spread as noise is added; the rightmost panel is a single isotropic Gaussian with the two colors fully mixed." width="1236" height="270" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-forward-noising-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;18: The forward (noising) process, illustrated on a 2-D toy dataset (two interleaving moons, standardized). Left to right, progressively more Gaussian noise is mixed into each sample; the two-moon structure dissolves until, at the final step, the points are indistinguishable from a sample from a standard Gaussian <span class="math inline">\mathcal{N}(0, I)</span>, the fixed, data-independent distribution the reverse process starts from. Colours mark the two moons, showing how all structure is erased.
+Figure&nbsp;18: The forward (noising) process, illustrated on a 2-D toy dataset (two interleaving moons, standardized). Left to right, progressively more Gaussian noise is mixed into each sample; the two-moon structure dissolves until, at the final step, the points are indistinguishable from a sample from a standard Gaussian <span class="math inline">\mathcal{N}(0, I)</span>, the fixed, data-independent distribution the reverse process starts from. Colors mark the two moons, showing how all structure is erased.
 </figcaption>
 </figure>
 </div>
@@ -2224,7 +2224,7 @@ Figure&nbsp;18: The forward (noising) process, illustrated on a 2-D toy dataset 
 <ul>
 <li><strong>Pattern A:</strong> Given the forward SDE, apply Itô to an integrating factor that collapses its drift; integrating the resulting driftless process gives a closed-form Gaussian distribution, the <strong>perturbation kernel</strong> for the noised state <span class="math inline">x_t</span> given <span class="math inline">x_0</span>. (<a href="#sec-closed-form-derivation" class="quarto-xref">§7.6</a>)</li>
 </ul>
-<p>Like Black-Scholes, this application ends in a <strong>closed-form result</strong>; but that result is the Gaussian <em>distribution</em> of <span class="math inline">x_t \mid x_0</span>, reached by integrating a driftless SDE, rather than a <em>price</em> reached by solving a PDE. Because the transform is linear in <span class="math inline">x</span>, the second-order Itô term <em>vanishes</em>, and the remaining terms cancel to leave a driftless process, so no analogue of the Black-Scholes second-order term arises.</p>
+<p>Like Black-Scholes, this application ends in a <strong>closed-form result</strong>; but that result is the Gaussian <em>distribution</em> of <span class="math inline">x_t \mid x_0</span>, reached by integrating a driftless SDE, rather than a <em>price</em> reached by solving a PDE. Because the transform is linear in <span class="math inline">x</span>, the second-order Itô term <em>vanishes</em>, and the remaining terms cancel to leave a driftless process, so no analog of the Black-Scholes second-order term arises.</p>
 <p>Throughout Parts 7 and 8, the data <span class="math inline">x_0</span>, the injected noise, and the state <span class="math inline">x_t</span> are vectors in <span class="math inline">\mathbb{R}^d</span>. The forward process acts on each coordinate separately, so the scalar Itô calculus of Parts 1–3 applies to it componentwise, and the algebra of this Part is written in one dimension.</p>
 <section id="why-convert-the-discrete-ddpm-forward-process-into-an-sde" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="why-convert-the-discrete-ddpm-forward-process-into-an-sde"><span class="header-section-number">7.1</span> Why convert the discrete DDPM forward process into an SDE</h2>
@@ -3012,7 +3012,7 @@ d(\Delta_t S_t) \;=\; (\Delta_t + d\Delta_t)(S_t + dS_t) \;-\; \Delta_t S_t
 <p><span class="math display">
 d(\Delta_t S_t) \;=\; \Delta_t S_t \;+\; \Delta_t\,dS_t \;+\; S_t\,d\Delta_t \;+\; d\Delta_t\,dS_t \;-\; \Delta_t S_t
 </span></p>
-<p>Cancelling <span class="math inline">\Delta_t S_t</span>, which leaves the Itô product rule,</p>
+<p>Canceling <span class="math inline">\Delta_t S_t</span>, which leaves the Itô product rule,</p>
 <p><span class="math display">
 d(\Delta_t S_t) \;=\; \Delta_t\,dS_t \;+\; S_t\,d\Delta_t \;+\; d\Delta_t\,dS_t
 </span></p>
@@ -3062,7 +3062,7 @@ d\Pi_t \;=\; dV_t \;-\; \Delta_t\,dS_t \;+\; r\,C_t\,dt
 <p><span class="math display">
 dV_t \;-\; \Delta_t\,dS_t \;+\; r\,C_t\,dt \;=\; r\,\big(V_t - \Delta_t S_t\big)\,dt \;+\; r\,C_t\,dt
 </span></p>
-<p>Cancelling the <span class="math inline">r\,C_t\,dt</span> terms on both sides,</p>
+<p>Canceling the <span class="math inline">r\,C_t\,dt</span> terms on both sides,</p>
 <p><span class="math display">
 dV_t \;-\; \Delta_t\,dS_t \;=\; r\,\big(V_t - \Delta_t S_t\big)\,dt
 </span></p>
@@ -3427,7 +3427,7 @@ df = \Big(\frac{\partial f}{\partial t} + \mu \cdot \nabla_x f + \tfrac{1}{2}\, 
 <p>All figures in this post are generated from runnable code in the companion repository: <a href="https://github.com/aja-ekapada/aja-ekapada.github.io">github.com/aja-ekapada/aja-ekapada.github.io</a>.</p>
 </section>
 <section id="acknowledgements" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
+<h2 class="unnumbered anchored" data-anchor-id="acknowledgements">Acknowledgments</h2>
 <p>Parts 4 and 5 of this post, the introduction to generative modeling and its examples, follow the presentation of Stefano Ermon and Aditya Grover’s Stanford course CS236, Deep Generative Models <span class="citation" data-cites="ermon2023cs236 grover2018dgmnotes"><a href="#ref-ermon2023cs236" role="doc-biblioref">[16]</a>, <a href="#ref-grover2018dgmnotes" role="doc-biblioref">[17]</a></span>. The schematic of generative learning in <a href="#fig-family-reach" class="quarto-xref">Figure&nbsp;11</a> is drawn after their notes.</p>
 </section>
 <section id="how-to-cite" class="level2 unnumbered">
@@ -3684,7 +3684,7 @@ df = \Big(\frac{\partial f}{\partial t} + \mu \cdot \nabla_x f + \tfrac{1}{2}\, 
   "description": "Brownian motion, quadratic variation, Itô integral, SDEs, Itô's lemma, Black-Scholes, generative models, DDPM's perturbation kernel and Fokker-Planck equation.",
   "image": "https://aja-ekapada.github.io/continuous-time-generative-models/01-ito-bs-to-ddpm/share.png",
   "datePublished": "2026-08-10",
-  "dateModified": "2026-10-29",
+  "dateModified": "2026-10-31",
   "url": "https://aja-ekapada.github.io/continuous-time-generative-models/01-ito-bs-to-ddpm/",
   "mainEntityOfPage": "https://aja-ekapada.github.io/continuous-time-generative-models/01-ito-bs-to-ddpm/",
   "inLanguage": "en",

@@ -456,7 +456,7 @@ Figure&nbsp;5: Simile as a set relation over the universe S of all extracted str
 <img src="figures/fig3-simile-example.svg" class="img-fluid figure-img" alt="A worked table of two binary vectors and their AND and XOR rows; columns are tinted green, rose, or amber according to whether each string is in both files, exactly one, or neither.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-simile-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Worked Simile computation. Columns are coloured green where the string is present in both files, rose where present in exactly one, and amber where absent from both.
+Figure&nbsp;6: Worked Simile computation. Columns are colored green where the string is present in both files, rose where present in exactly one, and amber where absent from both.
 </figcaption>
 </figure>
 </div>
@@ -551,7 +551,7 @@ Figure&nbsp;7: Assignment procedure for the streaming algorithm. Each incoming F
 <li><strong>Memory: approximately 2 GB reduced to approximately 20 MB</strong>, a factor of 100.</li>
 <li><strong>Time: approximately 9 hours reduced to approximately 12 minutes</strong>, a factor of 45.</li>
 </ul>
-<p>The output is unchanged. All three optimizations are exact, so the clustering produced after them is identical to the clustering produced before. What changed is the cost of obtaining it, which is what determines whether the method can be run daily on a growing corpus rather than occasionally on a favourable one.</p>
+<p>The output is unchanged. All three optimizations are exact, so the clustering produced after them is identical to the clustering produced before. What changed is the cost of obtaining it, which is what determines whether the method can be run daily on a growing corpus rather than occasionally on a favorable one.</p>
 </section>
 </section>
 </section>
@@ -699,7 +699,7 @@ Figure&nbsp;10: Analyst throughput under streaming clustering compared with the 
 <section id="patent-disclosure-and-citation-impact" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="patent-disclosure-and-citation-impact"><span class="header-section-number">4.4</span> Patent disclosure and citation impact</h2>
 <p>The method described here was filed with the USPTO and granted in 2013.</p>
-<p>It has since accumulated <strong>69 forward citations</strong>, placing it in roughly the <strong>92nd to 94th percentile</strong> among the approximately 8,000 US malware and malicious-software patents filed around that time. Citing organisations include Palo Alto Networks, Cisco, McAfee, and CrowdStrike, indicating that string-based clustering has remained an established technique within malware analysis.</p>
+<p>It has since accumulated <strong>69 forward citations</strong>, placing it in roughly the <strong>92nd to 94th percentile</strong> among the approximately 8,000 US malware and malicious-software patents filed around that time. Citing organizations include Palo Alto Networks, Cisco, McAfee, and CrowdStrike, indicating that string-based clustering has remained an established technique within malware analysis.</p>
 <p>Citation count and peer cohort are both taken from PatSnap; the percentile is an estimate obtained by fitting a log-normal distribution to that cohort, the standard approach in the patent citation literature.</p>
 </section>
 </section>
@@ -753,7 +753,7 @@ Figure&nbsp;10: Analyst throughput under streaming clustering compared with the 
 <p><strong>Static strings</strong> — human-readable text embedded within an executable file, including DLL names, API names, file paths, registry entries, and URLs. The term <em>static</em> indicates that they are read directly from the file without executing it.</p>
 <p><strong>Packer</strong> — a utility that compresses or encrypts an executable, frequently employed by malware authors to obscure their code. Packed files are more difficult to analyze, although residual strings often persist.</p>
 <p><strong>Cleared as non-malicious</strong> — an analyst triage outcome in which a sample is determined to be clean, corrupt, or otherwise not a threat, and is therefore dispensed with without a signature being written. Referred to internally as <em>junking</em>.</p>
-<p><strong>Signature written</strong> — a sample for which a detection signature has been authored and distributed to customers, so the product will thereafter recognise it. Referred to internally as a sample having been <em>deffed</em>, from <em>definition</em>.</p>
+<p><strong>Signature written</strong> — a sample for which a detection signature has been authored and distributed to customers, so the product will thereafter recognize it. Referred to internally as a sample having been <em>deffed</em>, from <em>definition</em>.</p>
 <p><strong>False positive</strong> — an erroneous match between a signature and a benign file. This is the principal constraint on generic signature construction: coverage must be broad without extending to legitimate software.</p>
 <script type="application/ld+json">
 {
