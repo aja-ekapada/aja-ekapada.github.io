@@ -125,5 +125,5 @@
 <circle cx="665.2" cy="398.0" r="4" fill="white" stroke="#628fd2" stroke-width="1.5"/>
 <text x="675" y="402">lr5e-5/r8, Partial Sweep at 2000 steps</text>
 <text x="70" y="448" font-size="10" fill="#666" text-anchor="start">Screen cells at best checkpoint, fixed order 2e-4 r4-r32, 1e-4 r4-r32, 5e-5 r4-r32; hue = learning rate, shade = rank, lighter for</text>
-<text x="70" y="462" font-size="10" fill="#666" text-anchor="start">lower. Gray bar: no adapter, the subject prompted by name. Dashed outline (identity_only): the Partial Sweep cell the Finding reads.</text>
+<text x="70" y="462" font-size="10" fill="#666" text-anchor="start">lower. Gray bar: no adapter, the subject prompted by name. Dashed outline (identity_only): the Partial Sweep cell compared with the no-adapter run.</text>
 </svg>
