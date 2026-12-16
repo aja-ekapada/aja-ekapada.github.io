@@ -115,7 +115,7 @@ L 161.224154 136
 L 47.668984 136 
 L 47.668984 296 
 z
-" clip-path="url(#pad4a959419)" style="fill: none; stroke: #d62728; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#pad4a959419)" style="fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -336,7 +336,7 @@ L 355.556908 136
 L 242.001738 136 
 L 242.001738 296 
 z
-" clip-path="url(#p7c8fbf126d)" style="fill: none; stroke: #d62728; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#p7c8fbf126d)" style="fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_4">
@@ -535,7 +535,7 @@ L 549.889661 136
 L 436.334492 136 
 L 436.334492 296 
 z
-" clip-path="url(#p9bd7bd17fd)" style="fill: none; stroke: #d62728; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#p9bd7bd17fd)" style="fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_5">
     <g id="xtick_7">
@@ -734,7 +734,7 @@ L 744.222415 136
 L 630.667246 136 
 L 630.667246 296 
 z
-" clip-path="url(#p91fed528b0)" style="fill: none; stroke: #d62728; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#p91fed528b0)" style="fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_7">
     <g id="xtick_10">

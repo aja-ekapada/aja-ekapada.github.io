@@ -9253,7 +9253,7 @@ Table&nbsp;59: U5.b: the mean of each score per persona-LoRA at tf11, one image 
 <img src="figures/F_U5b_template.svg" class="img-fluid figure-img" alt="U5.b: face_sim and the structure scores at every template at one cell">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-u5b-template-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;44: Each point is one template, the mean over the 7 persona-LoRAs generated on it at cs 0.25 and ds 0.30, 105 images. Gray dashed: the mean over the fifteen; red: the floor. face_sim clears the usable 80 at thirteen of fifteen templates; the structure scores are lowest at the same few.
+Figure&nbsp;44: Each point is one template, the mean over the 7 persona-LoRAs generated on it at cs 0.25 and ds 0.30, 105 images. Dashed: the mean over the fifteen; dotted: the floor. face_sim clears the usable 80 at thirteen of fifteen templates; the structure scores are lowest at the same few.
 </figcaption>
 </figure>
 </div>
@@ -9276,7 +9276,7 @@ Figure&nbsp;44: Each point is one template, the mean over the 7 persona-LoRAs ge
 <img src="figures/F_U5b_persona_id.svg" class="img-fluid figure-img" alt="U5.b: face_sim and the structure scores at every persona-LoRA at tf11">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-u5b-persona-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;45: Each point is one persona-LoRA at tf11, one image each at cs 0.25 and ds 0.30. The gray dashed line is the mean over the 7, the red one the floor: what a generation made from a different template scores.
+Figure&nbsp;45: Each point is one persona-LoRA at tf11, one image each at cs 0.25 and ds 0.30. The dashed line is the mean over the 7, the dotted one the floor: what a generation made from a different template scores.
 </figcaption>
 </figure>
 </div>
@@ -12439,7 +12439,7 @@ g = \frac{z^2 s_b^2}{b^2}
 \text{floor} = P_{90}\left\{\text{score}(T, u)\right\}
 \tag{12}</span></span></p>
 <p>where <span class="math inline">P_{90}</span> is the percentile by the same linear interpolation as the working ranges (<a href="#eq-percentile" class="quarto-xref">Equation&nbsp;4</a>).</p></li>
-<li><p><strong>Place of use:</strong> The stopping rule; the U5.b charts draw the floor as a red line and the U6 sweeps test each score against it; <a href="#tbl-floors" class="quarto-xref">Table&nbsp;2</a> and <a href="#fig-ranges" class="quarto-xref">Figure&nbsp;1</a> carry the values.</p></li>
+<li><p><strong>Place of use:</strong> The stopping rule; the U5.b charts draw the floor as a black line and the U6 sweeps test each score against it; <a href="#tbl-floors" class="quarto-xref">Table&nbsp;2</a> and <a href="#fig-ranges" class="quarto-xref">Figure&nbsp;1</a> carry the values.</p></li>
 <li><p><strong>Result:</strong> The floors are canny_f1 0.277, depth_corr 0.554 and pose_sim 0.156; depth_corr’s is the highest because unrelated generations already correlate, 0.34 on average, most ads sharing a centered-subject layout, which is why it is the weakest discriminator (<a href="#sec-depth-weakest" class="quarto-xref">Section&nbsp;6.10.3</a>).</p></li>
 </ul>
 </section>

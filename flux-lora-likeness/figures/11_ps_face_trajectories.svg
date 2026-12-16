@@ -15,16 +15,16 @@
 <rect x="60" y="60" width="240" height="220" fill="none" stroke="#888"/>
 <text x="180" y="312" text-anchor="middle" font-size="12">training steps</text>
 <text transform="translate(16,170) rotate(-90)" text-anchor="middle" font-size="12">face_sim</text>
-<polyline points="60.0,89.2 140.0,78.0 220.0,77.6 300.0,77.3" fill="none" stroke="#b8360a" stroke-width="1.6" stroke-opacity="0.85"/>
-<circle cx="60.0" cy="89.2" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="140.0" cy="78.0" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="220.0" cy="77.6" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="300.0" cy="77.3" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<polyline points="60.0,224.2 140.0,145.9 220.0,130.9 300.0,117.7" fill="none" stroke="#103060" stroke-width="1.6" stroke-opacity="0.85"/>
-<circle cx="60.0" cy="224.2" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="140.0" cy="145.9" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="220.0" cy="130.9" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="300.0" cy="117.7" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
+<polyline points="60.0,89.2 140.0,78.0 220.0,77.6 300.0,77.3" fill="none" stroke="#5c0a0d" stroke-width="1.6" stroke-opacity="0.85"/>
+<circle cx="60.0" cy="89.2" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="140.0" cy="78.0" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="220.0" cy="77.6" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="300.0" cy="77.3" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<polyline points="60.0,224.2 140.0,145.9 220.0,130.9 300.0,117.7" fill="none" stroke="#0e2b56" stroke-width="1.6" stroke-opacity="0.85"/>
+<circle cx="60.0" cy="224.2" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="140.0" cy="145.9" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="220.0" cy="130.9" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="300.0" cy="117.7" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
 <polyline points="60.0,162.0 140.0,86.7 220.0,82.0 300.0,82.0" fill="none" stroke="#f06292" stroke-width="1.6" stroke-opacity="0.85"/>
 <circle cx="60.0" cy="162.0" r="3.5" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
 <circle cx="140.0" cy="86.7" r="3.5" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
@@ -57,16 +57,16 @@
 <text x="364" y="79.2" text-anchor="end" fill="#444" font-size="11">100</text>
 <rect x="370" y="60" width="240" height="220" fill="none" stroke="#888"/>
 <text x="490" y="312" text-anchor="middle" font-size="12">training steps</text>
-<polyline points="370.0,91.5 450.0,80.1 530.0,78.6 610.0,77.8" fill="none" stroke="#b8360a" stroke-width="1.6" stroke-opacity="0.85"/>
-<circle cx="370.0" cy="91.5" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="450.0" cy="80.1" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="530.0" cy="78.6" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="610.0" cy="77.8" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<polyline points="370.0,222.2 450.0,139.5 530.0,128.7 610.0,123.9" fill="none" stroke="#103060" stroke-width="1.6" stroke-opacity="0.85"/>
-<circle cx="370.0" cy="222.2" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="450.0" cy="139.5" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="530.0" cy="128.7" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="610.0" cy="123.9" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
+<polyline points="370.0,91.5 450.0,80.1 530.0,78.6 610.0,77.8" fill="none" stroke="#5c0a0d" stroke-width="1.6" stroke-opacity="0.85"/>
+<circle cx="370.0" cy="91.5" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="450.0" cy="80.1" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="530.0" cy="78.6" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="610.0" cy="77.8" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<polyline points="370.0,222.2 450.0,139.5 530.0,128.7 610.0,123.9" fill="none" stroke="#0e2b56" stroke-width="1.6" stroke-opacity="0.85"/>
+<circle cx="370.0" cy="222.2" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="450.0" cy="139.5" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="530.0" cy="128.7" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="610.0" cy="123.9" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
 <polyline points="370.0,160.5 450.0,92.8 530.0,85.0 610.0,83.9" fill="none" stroke="#f06292" stroke-width="1.6" stroke-opacity="0.85"/>
 <circle cx="370.0" cy="160.5" r="3.5" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
 <circle cx="450.0" cy="92.8" r="3.5" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
@@ -99,16 +99,16 @@
 <text x="674" y="79.2" text-anchor="end" fill="#444" font-size="11">100</text>
 <rect x="680" y="60" width="240" height="220" fill="none" stroke="#888"/>
 <text x="800" y="312" text-anchor="middle" font-size="12">training steps</text>
-<polyline points="680.0,119.0 760.0,88.1 840.0,90.5 920.0,92.8" fill="none" stroke="#b8360a" stroke-width="1.6" stroke-opacity="0.85"/>
-<circle cx="680.0" cy="119.0" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="760.0" cy="88.1" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="840.0" cy="90.5" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="920.0" cy="92.8" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<polyline points="680.0,215.5 760.0,164.7 840.0,147.2 920.0,141.4" fill="none" stroke="#103060" stroke-width="1.6" stroke-opacity="0.85"/>
-<circle cx="680.0" cy="215.5" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="760.0" cy="164.7" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="840.0" cy="147.2" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="920.0" cy="141.4" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
+<polyline points="680.0,119.0 760.0,88.1 840.0,90.5 920.0,92.8" fill="none" stroke="#5c0a0d" stroke-width="1.6" stroke-opacity="0.85"/>
+<circle cx="680.0" cy="119.0" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="760.0" cy="88.1" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="840.0" cy="90.5" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="920.0" cy="92.8" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<polyline points="680.0,215.5 760.0,164.7 840.0,147.2 920.0,141.4" fill="none" stroke="#0e2b56" stroke-width="1.6" stroke-opacity="0.85"/>
+<circle cx="680.0" cy="215.5" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="760.0" cy="164.7" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="840.0" cy="147.2" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="920.0" cy="141.4" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
 <polyline points="680.0,173.8 760.0,116.9 840.0,110.6 920.0,109.7" fill="none" stroke="#f06292" stroke-width="1.6" stroke-opacity="0.85"/>
 <circle cx="680.0" cy="173.8" r="3.5" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
 <circle cx="760.0" cy="116.9" r="3.5" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
@@ -142,16 +142,16 @@
 <rect x="60" y="360" width="240" height="220" fill="none" stroke="#888"/>
 <text x="180" y="612" text-anchor="middle" font-size="12">training steps</text>
 <text transform="translate(16,470) rotate(-90)" text-anchor="middle" font-size="12">face_sim</text>
-<polyline points="60.0,434.5 140.0,413.1 220.0,418.6 300.0,410.3" fill="none" stroke="#b8360a" stroke-width="1.6" stroke-opacity="0.85"/>
-<circle cx="60.0" cy="434.5" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="140.0" cy="413.1" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="220.0" cy="418.6" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="300.0" cy="410.3" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<polyline points="60.0,536.4 140.0,490.9 220.0,478.5 300.0,477.6" fill="none" stroke="#103060" stroke-width="1.6" stroke-opacity="0.85"/>
-<circle cx="60.0" cy="536.4" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="140.0" cy="490.9" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="220.0" cy="478.5" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="300.0" cy="477.6" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
+<polyline points="60.0,434.5 140.0,413.1 220.0,418.6 300.0,410.3" fill="none" stroke="#5c0a0d" stroke-width="1.6" stroke-opacity="0.85"/>
+<circle cx="60.0" cy="434.5" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="140.0" cy="413.1" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="220.0" cy="418.6" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="300.0" cy="410.3" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<polyline points="60.0,536.4 140.0,490.9 220.0,478.5 300.0,477.6" fill="none" stroke="#0e2b56" stroke-width="1.6" stroke-opacity="0.85"/>
+<circle cx="60.0" cy="536.4" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="140.0" cy="490.9" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="220.0" cy="478.5" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="300.0" cy="477.6" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
 <polyline points="60.0,490.1 140.0,433.8 220.0,423.9 300.0,422.8" fill="none" stroke="#f06292" stroke-width="1.6" stroke-opacity="0.85"/>
 <circle cx="60.0" cy="490.1" r="3.5" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
 <circle cx="140.0" cy="433.8" r="3.5" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
@@ -184,16 +184,16 @@
 <text x="364" y="379.2" text-anchor="end" fill="#444" font-size="11">100</text>
 <rect x="370" y="360" width="240" height="220" fill="none" stroke="#888"/>
 <text x="490" y="612" text-anchor="middle" font-size="12">training steps</text>
-<polyline points="370.0,456.7 450.0,422.4 530.0,424.1 610.0,422.4" fill="none" stroke="#b8360a" stroke-width="1.6" stroke-opacity="0.85"/>
-<circle cx="370.0" cy="456.7" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="450.0" cy="422.4" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="530.0" cy="424.1" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="610.0" cy="422.4" r="3.5" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<polyline points="370.0,548.3 450.0,507.4 530.0,493.3 610.0,503.4" fill="none" stroke="#103060" stroke-width="1.6" stroke-opacity="0.85"/>
-<circle cx="370.0" cy="548.3" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="450.0" cy="507.4" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="530.0" cy="493.3" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="610.0" cy="503.4" r="3.5" fill="#103060" stroke="#103060" stroke-width="1.5"/>
+<polyline points="370.0,456.7 450.0,422.4 530.0,424.1 610.0,422.4" fill="none" stroke="#5c0a0d" stroke-width="1.6" stroke-opacity="0.85"/>
+<circle cx="370.0" cy="456.7" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="450.0" cy="422.4" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="530.0" cy="424.1" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="610.0" cy="422.4" r="3.5" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<polyline points="370.0,548.3 450.0,507.4 530.0,493.3 610.0,503.4" fill="none" stroke="#0e2b56" stroke-width="1.6" stroke-opacity="0.85"/>
+<circle cx="370.0" cy="548.3" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="450.0" cy="507.4" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="530.0" cy="493.3" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="610.0" cy="503.4" r="3.5" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
 <polyline points="370.0,527.8 450.0,457.1 530.0,426.8 610.0,426.0" fill="none" stroke="#f06292" stroke-width="1.6" stroke-opacity="0.85"/>
 <circle cx="370.0" cy="527.8" r="3.5" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
 <circle cx="450.0" cy="457.1" r="3.5" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
@@ -214,7 +214,7 @@
 <circle cx="530.0" cy="462.6" r="3.5" fill="#238023" stroke="#238023" stroke-width="1.5"/>
 <circle cx="610.0" cy="462.0" r="3.5" fill="#238023" stroke="#238023" stroke-width="1.5"/>
 <rect x="812" y="380" width="128" height="108" fill="white" fill-opacity="0.92" stroke="#bbb"/>
-<circle cx="823.6" cy="392.0" r="4" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
+<circle cx="823.6" cy="392.0" r="4" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
 <text x="834" y="396">lr2e-4/r64</text>
 <circle cx="823.6" cy="409.0" r="4" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
 <text x="834" y="413">lr2e-4/r8</text>
@@ -222,12 +222,12 @@
 <text x="834" y="430">lr1e-4/r16 n20</text>
 <circle cx="823.6" cy="443.0" r="4" fill="#76c176" stroke="#76c176" stroke-width="1.5"/>
 <text x="834" y="447">lr1e-4/r16 n10</text>
-<circle cx="823.6" cy="460.0" r="4" fill="#103060" stroke="#103060" stroke-width="1.5"/>
+<circle cx="823.6" cy="460.0" r="4" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
 <text x="834" y="464">lr5e-5/r64</text>
 <circle cx="823.6" cy="477.0" r="4" fill="#628fd2" stroke="#628fd2" stroke-width="1.5"/>
 <text x="834" y="481">lr5e-5/r8</text>
 <text x="690" y="500" font-size="10" fill="#666" text-anchor="start">Hue = learning rate; lighter = lower rank</text>
-<text x="690" y="516" font-size="10" fill="#666" text-anchor="start">(or n); 2e-4: pink r8, orange-red r64.</text>
+<text x="690" y="516" font-size="10" fill="#666" text-anchor="start">(or n); 2e-4: pink r8, darkest red r64.</text>
 <text x="690" y="532" font-size="10" fill="#666" text-anchor="start">Six configurations, test set 2.</text>
 <text x="690" y="548" font-size="10" fill="#666" text-anchor="start">lr1e-4/r16 n10 stops at 1500.</text>
 </svg>

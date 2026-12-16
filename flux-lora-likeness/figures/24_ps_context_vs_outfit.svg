@@ -21,14 +21,14 @@
 <text x="225" y="394" text-anchor="middle" font-size="12">face_sim</text>
 <text transform="translate(16,212) rotate(-90)" text-anchor="middle" font-size="12">cosine_sim</text>
 <polyline points="103.0,140.4 314.6,273.2" fill="none" stroke="#333" stroke-width="1.6" stroke-opacity="0.9" stroke-dasharray="6,4"/>
-<circle cx="278.2" cy="312.4" r="4" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="310.3" cy="263.7" r="4" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="302.1" cy="298.7" r="4" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="314.6" cy="301.8" r="4" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="125.4" cy="193.7" r="4" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="193.7" cy="139.0" r="4" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="212.2" cy="184.6" r="4" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="213.6" cy="198.3" r="4" fill="#103060" stroke="#103060" stroke-width="1.5"/>
+<circle cx="278.2" cy="312.4" r="4" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="310.3" cy="263.7" r="4" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="302.1" cy="298.7" r="4" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="314.6" cy="301.8" r="4" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="125.4" cy="193.7" r="4" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="193.7" cy="139.0" r="4" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="212.2" cy="184.6" r="4" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="213.6" cy="198.3" r="4" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
 <circle cx="194.8" cy="221.1" r="4" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
 <circle cx="279.3" cy="202.9" r="4" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
 <circle cx="294.1" cy="262.2" r="4" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
@@ -60,14 +60,14 @@
 <rect x="450" y="62" width="330" height="300" fill="none" stroke="#888"/>
 <text x="615" y="394" text-anchor="middle" font-size="12">face_sim</text>
 <polyline points="482.4,130.2 686.4,261.9" fill="none" stroke="#333" stroke-width="1.6" stroke-opacity="0.9" stroke-dasharray="6,4"/>
-<circle cx="634.9" cy="266.6" r="4" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="686.4" cy="302.5" r="4" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="683.8" cy="304.0" r="4" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="686.4" cy="281.0" r="4" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
-<circle cx="497.5" cy="156.0" r="4" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="559.0" cy="262.3" r="4" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="580.0" cy="210.6" r="4" fill="#103060" stroke="#103060" stroke-width="1.5"/>
-<circle cx="564.9" cy="237.9" r="4" fill="#103060" stroke="#103060" stroke-width="1.5"/>
+<circle cx="634.9" cy="266.6" r="4" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="686.4" cy="302.5" r="4" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="683.8" cy="304.0" r="4" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="686.4" cy="281.0" r="4" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
+<circle cx="497.5" cy="156.0" r="4" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="559.0" cy="262.3" r="4" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="580.0" cy="210.6" r="4" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
+<circle cx="564.9" cy="237.9" r="4" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
 <circle cx="528.2" cy="167.5" r="4" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
 <circle cx="634.3" cy="209.1" r="4" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
 <circle cx="679.9" cy="250.8" r="4" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
@@ -86,7 +86,7 @@
 <text x="450" y="414" font-size="10" fill="#666" text-anchor="start">slope -0.000128 cosine/face</text>
 <text x="450" y="428" font-size="10" fill="#666" text-anchor="start">residual sd 0.0026; ρ = -0.77; mean face_sim 39</text>
 <rect x="862" y="66" width="128" height="108" fill="white" fill-opacity="0.92" stroke="#bbb"/>
-<circle cx="873.6" cy="78.0" r="4" fill="#b8360a" stroke="#b8360a" stroke-width="1.5"/>
+<circle cx="873.6" cy="78.0" r="4" fill="#5c0a0d" stroke="#5c0a0d" stroke-width="1.5"/>
 <text x="884" y="82">lr2e-4/r64</text>
 <circle cx="873.6" cy="95.0" r="4" fill="#f06292" stroke="#f06292" stroke-width="1.5"/>
 <text x="884" y="99">lr2e-4/r8</text>
@@ -94,7 +94,7 @@
 <text x="884" y="116">lr1e-4/r16 n20</text>
 <circle cx="873.6" cy="129.0" r="4" fill="#76c176" stroke="#76c176" stroke-width="1.5"/>
 <text x="884" y="133">lr1e-4/r16 n10</text>
-<circle cx="873.6" cy="146.0" r="4" fill="#103060" stroke="#103060" stroke-width="1.5"/>
+<circle cx="873.6" cy="146.0" r="4" fill="#0e2b56" stroke="#0e2b56" stroke-width="1.5"/>
 <text x="884" y="150">lr5e-5/r64</text>
 <circle cx="873.6" cy="163.0" r="4" fill="#628fd2" stroke="#628fd2" stroke-width="1.5"/>
 <text x="884" y="167">lr5e-5/r8</text>

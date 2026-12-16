@@ -15,27 +15,27 @@
 <rect x="58" y="62" width="300" height="260" fill="none" stroke="#888"/>
 <text x="208" y="354" text-anchor="middle" font-size="12">training steps</text>
 <text transform="translate(14,192) rotate(-90)" text-anchor="middle" font-size="12">mean face_sim</text>
-<polyline points="58.0,246.3 158.0,202.3 258.0,192.2 358.0,191.7" fill="none" stroke="#b0b0b0" stroke-width="2.0" stroke-opacity="0.85"/>
-<circle cx="58.0" cy="246.3" r="4.5" fill="#b0b0b0" stroke="#b0b0b0" stroke-width="1.5"/>
-<circle cx="158.0" cy="202.3" r="4.5" fill="#b0b0b0" stroke="#b0b0b0" stroke-width="1.5"/>
-<circle cx="258.0" cy="192.2" r="4.5" fill="#b0b0b0" stroke="#b0b0b0" stroke-width="1.5"/>
-<circle cx="358.0" cy="191.7" r="4.5" fill="#b0b0b0" stroke="#b0b0b0" stroke-width="1.5"/>
-<polyline points="58.0,251.1 158.0,146.0 258.0,128.9 358.0,127.4" fill="none" stroke="#6e6e6e" stroke-width="2.0" stroke-opacity="0.85"/>
-<circle cx="58.0" cy="251.1" r="4.5" fill="#6e6e6e" stroke="#6e6e6e" stroke-width="1.5"/>
-<circle cx="158.0" cy="146.0" r="4.5" fill="#6e6e6e" stroke="#6e6e6e" stroke-width="1.5"/>
-<circle cx="258.0" cy="128.9" r="4.5" fill="#6e6e6e" stroke="#6e6e6e" stroke-width="1.5"/>
-<circle cx="358.0" cy="127.4" r="4.5" fill="#6e6e6e" stroke="#6e6e6e" stroke-width="1.5"/>
-<polyline points="58.0,196.4 158.0,148.3 258.0,141.0 358.0,138.2" fill="none" stroke="#1e1e1e" stroke-width="2.0" stroke-opacity="0.85"/>
-<circle cx="58.0" cy="196.4" r="4.5" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.5"/>
-<circle cx="158.0" cy="148.3" r="4.5" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.5"/>
-<circle cx="258.0" cy="141.0" r="4.5" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.5"/>
-<circle cx="358.0" cy="138.2" r="4.5" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.5"/>
+<polyline points="58.0,246.3 158.0,202.3 258.0,192.2 358.0,191.7" fill="none" stroke="#961e69" stroke-width="2.0" stroke-opacity="0.85"/>
+<circle cx="58.0" cy="246.3" r="4.5" fill="#961e69" stroke="#961e69" stroke-width="1.5"/>
+<circle cx="158.0" cy="202.3" r="4.5" fill="#961e69" stroke="#961e69" stroke-width="1.5"/>
+<circle cx="258.0" cy="192.2" r="4.5" fill="#961e69" stroke="#961e69" stroke-width="1.5"/>
+<circle cx="358.0" cy="191.7" r="4.5" fill="#961e69" stroke="#961e69" stroke-width="1.5"/>
+<polyline points="58.0,251.1 158.0,146.0 258.0,128.9 358.0,127.4" fill="none" stroke="#0f6969" stroke-width="2.0" stroke-opacity="0.85"/>
+<circle cx="58.0" cy="251.1" r="4.5" fill="#0f6969" stroke="#0f6969" stroke-width="1.5"/>
+<circle cx="158.0" cy="146.0" r="4.5" fill="#0f6969" stroke="#0f6969" stroke-width="1.5"/>
+<circle cx="258.0" cy="128.9" r="4.5" fill="#0f6969" stroke="#0f6969" stroke-width="1.5"/>
+<circle cx="358.0" cy="127.4" r="4.5" fill="#0f6969" stroke="#0f6969" stroke-width="1.5"/>
+<polyline points="58.0,196.4 158.0,148.3 258.0,141.0 358.0,138.2" fill="none" stroke="#e1692d" stroke-width="2.0" stroke-opacity="0.85"/>
+<circle cx="58.0" cy="196.4" r="4.5" fill="#e1692d" stroke="#e1692d" stroke-width="1.5"/>
+<circle cx="158.0" cy="148.3" r="4.5" fill="#e1692d" stroke="#e1692d" stroke-width="1.5"/>
+<circle cx="258.0" cy="141.0" r="4.5" fill="#e1692d" stroke="#e1692d" stroke-width="1.5"/>
+<circle cx="358.0" cy="138.2" r="4.5" fill="#e1692d" stroke="#e1692d" stroke-width="1.5"/>
 <rect x="377" y="66" width="175" height="57" fill="white" fill-opacity="0.92" stroke="#bbb"/>
-<circle cx="389.4" cy="78.0" r="4" fill="#b0b0b0" stroke="#b0b0b0" stroke-width="1.5"/>
+<circle cx="389.4" cy="78.0" r="4" fill="#961e69" stroke="#961e69" stroke-width="1.5"/>
 <text x="399" y="82">rank 8: 50.1 at 2000</text>
-<circle cx="389.4" cy="95.0" r="4" fill="#6e6e6e" stroke="#6e6e6e" stroke-width="1.5"/>
+<circle cx="389.4" cy="95.0" r="4" fill="#0f6969" stroke="#0f6969" stroke-width="1.5"/>
 <text x="399" y="99">rank 16: 78.8 at 2000</text>
-<circle cx="389.4" cy="112.0" r="4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.5"/>
+<circle cx="389.4" cy="112.0" r="4" fill="#e1692d" stroke="#e1692d" stroke-width="1.5"/>
 <text x="399" y="116">rank 64: 74.0 at 2000</text>
 <text x="58" y="402" font-size="10" fill="#666" text-anchor="start">Each line averages the five buckets and the configurations in its group:</text>
 <text x="58" y="416" font-size="10" fill="#666" text-anchor="start">rank 8 = lr 2e-4 + 5e-5; rank 16 = lr 1e-4; rank 64 = lr 2e-4 + 5e-5.</text>

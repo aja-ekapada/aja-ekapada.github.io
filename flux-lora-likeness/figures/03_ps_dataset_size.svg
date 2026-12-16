@@ -18,40 +18,40 @@
 <rect x="72" y="40" width="564" height="324" fill="none" stroke="#888"/>
 <text x="354" y="396" text-anchor="middle" font-size="12">face_sim, test set 2</text>
 <text transform="translate(28,202) rotate(-90)" text-anchor="middle" font-size="12">cosine_sim</text>
-<polyline points="495.0,338.3 596.1,341.7" fill="none" stroke="#1b1b1b" stroke-width="1.3" stroke-opacity="0.6"/>
-<circle cx="495.0" cy="338.3" r="4.5" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
-<circle cx="596.1" cy="341.7" r="4.5" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
-<text x="588.1" y="345.7" text-anchor="end" font-size="11" fill="#1b1b1b">identity_only</text>
-<circle cx="495.0" cy="338.3" r="4.5" fill="white" stroke="#1b1b1b" stroke-width="1.5"/>
-<polyline points="490.9,129.9 597.1,144.4" fill="none" stroke="#7f7f7f" stroke-width="1.3" stroke-opacity="0.6"/>
-<circle cx="490.9" cy="129.9" r="4.5" fill="#7f7f7f" stroke="#7f7f7f" stroke-width="1.5"/>
-<circle cx="597.1" cy="144.4" r="4.5" fill="#7f7f7f" stroke="#7f7f7f" stroke-width="1.5"/>
-<text x="589.1" y="148.4" text-anchor="end" font-size="11" fill="#7f7f7f">product_conditioning</text>
-<circle cx="490.9" cy="129.9" r="4.5" fill="white" stroke="#7f7f7f" stroke-width="1.5"/>
-<polyline points="374.4,280.4 518.5,293.0" fill="none" stroke="#7b3294" stroke-width="1.3" stroke-opacity="0.6"/>
-<circle cx="374.4" cy="280.4" r="4.5" fill="#7b3294" stroke="#7b3294" stroke-width="1.5"/>
-<circle cx="518.5" cy="293.0" r="4.5" fill="#7b3294" stroke="#7b3294" stroke-width="1.5"/>
-<text x="526.5" y="297.0" text-anchor="start" font-size="11" fill="#7b3294">style_shift</text>
-<circle cx="374.4" cy="280.4" r="4.5" fill="white" stroke="#7b3294" stroke-width="1.5"/>
-<polyline points="255.9,204.2 382.6,198.3" fill="none" stroke="#c9a227" stroke-width="1.3" stroke-opacity="0.6"/>
-<circle cx="255.9" cy="204.2" r="4.5" fill="#c9a227" stroke="#c9a227" stroke-width="1.5"/>
-<circle cx="382.6" cy="198.3" r="4.5" fill="#c9a227" stroke="#c9a227" stroke-width="1.5"/>
-<text x="390.6" y="202.3" text-anchor="start" font-size="11" fill="#c9a227">outfit_shift</text>
-<circle cx="255.9" cy="204.2" r="4.5" fill="white" stroke="#c9a227" stroke-width="1.5"/>
-<polyline points="110.9,67.2 214.1,62.3" fill="none" stroke="#8c564b" stroke-width="1.3" stroke-opacity="0.6"/>
-<circle cx="110.9" cy="67.2" r="4.5" fill="#8c564b" stroke="#8c564b" stroke-width="1.5"/>
-<circle cx="214.1" cy="62.3" r="4.5" fill="#8c564b" stroke="#8c564b" stroke-width="1.5"/>
-<text x="222.1" y="66.3" text-anchor="start" font-size="11" fill="#8c564b">context_shift</text>
-<circle cx="110.9" cy="67.2" r="4.5" fill="white" stroke="#8c564b" stroke-width="1.5"/>
+<polyline points="495.0,338.3 596.1,341.7" fill="none" stroke="#00b4d2" stroke-width="1.3" stroke-opacity="0.6"/>
+<circle cx="495.0" cy="338.3" r="4.5" fill="#00b4d2" stroke="#00b4d2" stroke-width="1.5"/>
+<circle cx="596.1" cy="341.7" r="4.5" fill="#00b4d2" stroke="#00b4d2" stroke-width="1.5"/>
+<text x="588.1" y="345.7" text-anchor="end" font-size="11" fill="#00b4d2">identity_only</text>
+<circle cx="495.0" cy="338.3" r="4.5" fill="white" stroke="#00b4d2" stroke-width="1.5"/>
+<polyline points="490.9,129.9 597.1,144.4" fill="none" stroke="#96962d" stroke-width="1.3" stroke-opacity="0.6"/>
+<circle cx="490.9" cy="129.9" r="4.5" fill="#96962d" stroke="#96962d" stroke-width="1.5"/>
+<circle cx="597.1" cy="144.4" r="4.5" fill="#96962d" stroke="#96962d" stroke-width="1.5"/>
+<text x="589.1" y="148.4" text-anchor="end" font-size="11" fill="#96962d">product_conditioning</text>
+<circle cx="490.9" cy="129.9" r="4.5" fill="white" stroke="#96962d" stroke-width="1.5"/>
+<polyline points="374.4,280.4 518.5,293.0" fill="none" stroke="#c34b78" stroke-width="1.3" stroke-opacity="0.6"/>
+<circle cx="374.4" cy="280.4" r="4.5" fill="#c34b78" stroke="#c34b78" stroke-width="1.5"/>
+<circle cx="518.5" cy="293.0" r="4.5" fill="#c34b78" stroke="#c34b78" stroke-width="1.5"/>
+<text x="526.5" y="297.0" text-anchor="start" font-size="11" fill="#c34b78">style_shift</text>
+<circle cx="374.4" cy="280.4" r="4.5" fill="white" stroke="#c34b78" stroke-width="1.5"/>
+<polyline points="255.9,204.2 382.6,198.3" fill="none" stroke="#d296b4" stroke-width="1.3" stroke-opacity="0.6"/>
+<circle cx="255.9" cy="204.2" r="4.5" fill="#d296b4" stroke="#d296b4" stroke-width="1.5"/>
+<circle cx="382.6" cy="198.3" r="4.5" fill="#d296b4" stroke="#d296b4" stroke-width="1.5"/>
+<text x="390.6" y="202.3" text-anchor="start" font-size="11" fill="#d296b4">outfit_shift</text>
+<circle cx="255.9" cy="204.2" r="4.5" fill="white" stroke="#d296b4" stroke-width="1.5"/>
+<polyline points="110.9,67.2 214.1,62.3" fill="none" stroke="#783c1e" stroke-width="1.3" stroke-opacity="0.6"/>
+<circle cx="110.9" cy="67.2" r="4.5" fill="#783c1e" stroke="#783c1e" stroke-width="1.5"/>
+<circle cx="214.1" cy="62.3" r="4.5" fill="#783c1e" stroke="#783c1e" stroke-width="1.5"/>
+<text x="222.1" y="66.3" text-anchor="start" font-size="11" fill="#783c1e">context_shift</text>
+<circle cx="110.9" cy="67.2" r="4.5" fill="white" stroke="#783c1e" stroke-width="1.5"/>
 <rect x="78" y="267" width="168" height="91" fill="white" fill-opacity="0.92" stroke="#bbb"/>
-<circle cx="90.0" cy="279.0" r="4" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="90.0" cy="279.0" r="4" fill="#00b4d2" stroke="#00b4d2" stroke-width="1.5"/>
 <text x="100" y="283">identity_only</text>
-<circle cx="90.0" cy="296.0" r="4" fill="#7f7f7f" stroke="#7f7f7f" stroke-width="1.5"/>
+<circle cx="90.0" cy="296.0" r="4" fill="#96962d" stroke="#96962d" stroke-width="1.5"/>
 <text x="100" y="300">product_conditioning</text>
-<circle cx="90.0" cy="313.0" r="4" fill="#7b3294" stroke="#7b3294" stroke-width="1.5"/>
+<circle cx="90.0" cy="313.0" r="4" fill="#c34b78" stroke="#c34b78" stroke-width="1.5"/>
 <text x="100" y="317">style_shift</text>
-<circle cx="90.0" cy="330.0" r="4" fill="#c9a227" stroke="#c9a227" stroke-width="1.5"/>
+<circle cx="90.0" cy="330.0" r="4" fill="#d296b4" stroke="#d296b4" stroke-width="1.5"/>
 <text x="100" y="334">outfit_shift</text>
-<circle cx="90.0" cy="347.0" r="4" fill="#8c564b" stroke="#8c564b" stroke-width="1.5"/>
+<circle cx="90.0" cy="347.0" r="4" fill="#783c1e" stroke="#783c1e" stroke-width="1.5"/>
 <text x="100" y="351">context_shift</text>
 </svg>
