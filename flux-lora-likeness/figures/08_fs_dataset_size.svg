@@ -35,6 +35,6 @@
 <text x="354.0" y="245.9" text-anchor="middle" font-size="11" fill="#666">slope −0.00087</text>
 <circle cx="512.8" cy="202.0" r="0" fill="#666" stroke="#666" stroke-width="1.5"/>
 <text x="520.8" y="206.0" text-anchor="start" font-size="11" fill="#666">slope −0.00378</text>
-<text x="72" y="422" font-size="10" fill="#666" text-anchor="start">Marker size = dataset size; arrows follow 10 -> 20 -> 30, each labelled with its slope</text>
+<text x="72" y="422" font-size="10" fill="#666" text-anchor="start">Marker size = dataset size; arrows follow 10 -> 20 -> 30, each labeled with its slope</text>
 <text x="72" y="436" font-size="10" fill="#666" text-anchor="start">(cosine/face); the ring marks the recommended n=20. All three runs read at the 3000-step budget.</text>
 </svg>

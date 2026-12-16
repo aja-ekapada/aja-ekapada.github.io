@@ -899,7 +899,7 @@ L 799.046176 131.769727
    <text style="font-size: 12px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="401" y="40.736328" transform="rotate(-0 401 40.736328)">U5.a, six personas x six templates x five seeds; each point is one conditioning sum (cs + ds), the mean over the cells</text>
   </g>
   <g id="text_58">
-   <text style="font-size: 12px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="401" y="56.736328" transform="rotate(-0 401 56.736328)">that share it, one colour each; arrows follow the conditioning sum (cs + ds) in increasing order</text>
+   <text style="font-size: 12px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="401" y="56.736328" transform="rotate(-0 401 56.736328)">that share it, one color each; arrows follow the conditioning sum (cs + ds) in increasing order</text>
   </g>
   <g id="legend_1">
    <g id="patch_23">

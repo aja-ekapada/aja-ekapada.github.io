@@ -29,5 +29,5 @@
 <circle cx="354.0" cy="207.8" r="0" fill="#666" stroke="#666" stroke-width="1.5"/>
 <text x="354.0" y="223.8" text-anchor="middle" font-size="11" fill="#666">slope −0.00108</text>
 <text x="72" y="422" font-size="10" fill="#666" text-anchor="start">Shade = dropout, darker for higher. The black arrow runs from the control to the dropout arm,</text>
-<text x="72" y="436" font-size="10" fill="#666" text-anchor="start">labelled with the trade-off slope (cosine/face).</text>
+<text x="72" y="436" font-size="10" fill="#666" text-anchor="start">labeled with the trade-off slope (cosine/face).</text>
 </svg>

@@ -1393,7 +1393,7 @@ z
    <text style="font-weight: bold; font-size: 14px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="401" y="16.192383" transform="rotate(-0 401 16.192383)">Both ControlNet implementations: the same descent at scale values that do not correspond</text>
   </g>
   <g id="text_95">
-   <text style="font-size: 12px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="401" y="40.736328" transform="rotate(-0 401 40.736328)">Every sweep conditioning on canny alone, both branches; colour = the ControlNet implementation, the number beside each</text>
+   <text style="font-size: 12px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="401" y="40.736328" transform="rotate(-0 401 40.736328)">Every sweep conditioning on canny alone, both branches; color = the ControlNet implementation, the number beside each</text>
   </g>
   <g id="text_96">
    <text style="font-size: 12px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="401" y="56.736328" transform="rotate(-0 401 56.736328)">point is its canny scale; arrows follow the canny scale in increasing order</text>

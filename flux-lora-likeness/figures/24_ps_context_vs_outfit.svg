@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" font-family="Helvetica, Arial, sans-serif" font-size="12">
 <rect width="1000" height="480" fill="white"/>
 <text x="500" y="22" text-anchor="middle" font-size="14" font-weight="bold">outfit_shift vs context_shift: similar slopes, more scatter in context_shift</text>
-<text x="500" y="40" text-anchor="middle" font-size="12" fill="#666">Partial Sweep, every configuration and checkpoint, coloured by configuration; dashed = pooled least-squares fit, test set 2</text>
+<text x="500" y="40" text-anchor="middle" font-size="12" fill="#666">Partial Sweep, every configuration and checkpoint, colored by configuration; dashed = pooled least-squares fit, test set 2</text>
 <text x="225" y="56" text-anchor="middle" font-size="12" font-weight="bold">outfit_shift</text>
 <line x1="82.8" y1="62" x2="82.8" y2="362" stroke="#e6e6e6"/>
 <text x="82.8" y="377" text-anchor="middle" fill="#444" font-size="11">0</text>

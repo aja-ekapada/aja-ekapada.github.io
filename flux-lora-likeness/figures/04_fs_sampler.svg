@@ -38,6 +38,6 @@
 <text x="570" y="79">linear</text>
 <circle cx="559.8" cy="92.0" r="4" fill="#783c96" stroke="#783c96" stroke-width="1.5"/>
 <text x="570" y="96">shift</text>
-<text x="72" y="422" font-size="10" fill="#666" text-anchor="start">Hue = sampler, with sigmoid in the screen's colour for the winner cell. Black arrows run from</text>
-<text x="72" y="436" font-size="10" fill="#666" text-anchor="start">the sigmoid baseline to each arm, labelled with the trade-off slope (cosine/face).</text>
+<text x="72" y="422" font-size="10" fill="#666" text-anchor="start">Hue = sampler, with sigmoid in the screen's color for the winner cell. Black arrows run from the</text>
+<text x="72" y="436" font-size="10" fill="#666" text-anchor="start">sigmoid baseline to each arm, labeled with the trade-off slope (cosine/face).</text>
 </svg>

@@ -3137,7 +3137,7 @@ Figure&nbsp;24: The two runs of the same cell, joined by the arrow, with the scr
 <ul>
 <li><strong>What is plotted:</strong> The same learning rate and rank as the Partial Sweep’s failed cell, retrained to the 5e-5 cap of 4000 steps at a constant learning rate, in place of 2000 steps under cosine decay (<a href="#tbl-fs-5e5-budget" class="quarto-xref">Table&nbsp;20</a>).</li>
 <li><strong>Result:</strong> Trained to its own convergence at constant LR, lr5e-5/r8 goes from face_sim 16 to 82. The Partial Sweep’s “5e-5 does not work” was a budget artifact.</li>
-<li><strong>Two mechanisms compounded in the Partial Sweep:</strong> 2000 steps are too few for a slow learning rate. Under cosine decay the cell labelled 5e-5 was already at <code>2.5e-05</code> by step 999 and still falling, an average rate closer to 3e-5. The label described what was configured, not what the optimizer used.</li>
+<li><strong>Two mechanisms compounded in the Partial Sweep:</strong> 2000 steps are too few for a slow learning rate. Under cosine decay the cell labeled 5e-5 was already at <code>2.5e-05</code> by step 999 and still falling, an average rate closer to 3e-5. The label described what was configured, not what the optimizer used.</li>
 <li><strong>The failed cell is one end of the trade-off, not off the chart:</strong> Its cosine_sim, 0.2519, is the highest in the experiment. Full Sweep cells top out at 0.2491, and no LoRA scale exceeds it. An adapter that learned almost no identity barely perturbs the base model, so the prompt is followed nearly as if none were loaded. That is the extreme prompt-adherence corner the learning rate × rank result (<a href="#sec-fs-lr-rank" class="quarto-xref">§6.6.3</a>) predicts.</li>
 </ul>
 <div id="fig-fs-transfer-mean-per-cell" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Full Sweep screen: mean transfer face_sim vs. training steps, one line per cell, test set 2">
@@ -3181,7 +3181,7 @@ Figure&nbsp;26: Arrows follow 10 → 20 → 30: the first step moves right, a fa
 <img src="figures/04_fs_sampler.svg" class="img-fluid figure-img" alt="Timestep sampling at the winner cell (lr2e-4/r8), test set 2">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fs-sampler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;27: Black arrows run from the sigmoid baseline to each arm, labelled with the trade-off slope.
+Figure&nbsp;27: Black arrows run from the sigmoid baseline to each arm, labeled with the trade-off slope.
 </figcaption>
 </figure>
 </div>
@@ -3215,7 +3215,7 @@ Figure&nbsp;28: The two within-rank effects the check compares: sigmoid → line
 <img src="figures/05_fs_dropout.svg" class="img-fluid figure-img" alt="LoRA dropout at the winner cell (lr2e-4/r8), test set 2">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fs-dropout-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;29: Dropout 0.1 at the winner cell: the black arrow runs from the control to the dropout arm, labelled with the trade-off slope. The trade-off it moves along is the screen’s between-cell fit (<a href="#fig-fs-screen" class="quarto-xref">Figure&nbsp;23</a>).
+Figure&nbsp;29: Dropout 0.1 at the winner cell: the black arrow runs from the control to the dropout arm, labeled with the trade-off slope. The trade-off it moves along is the screen’s between-cell fit (<a href="#fig-fs-screen" class="quarto-xref">Figure&nbsp;23</a>).
 </figcaption>
 </figure>
 </div>
