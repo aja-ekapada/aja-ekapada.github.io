@@ -16,7 +16,20 @@
 <link>https://aja-ekapada.github.io/research/</link>
 </image>
 <generator>quarto-1.9.38</generator>
-<lastBuildDate>Wed, 07 Oct 2026 10:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 10:00:00 GMT</lastBuildDate>
+<item>
+  <title>How Much Faster Can Wan 2.2 Run Without Losing Quality?</title>
+  <dc:creator>Aja S.</dc:creator>
+  <link>https://aja-ekapada.github.io/wan-2-2-faster-inference-blog/</link>
+  <description><![CDATA[ Wan 2.2 TI2V-5B on an H100: 6–8 sampling steps lose no more imaging quality than the margin allows, and decoding determines the allocated peak memory. ]]></description>
+  <category>video diffusion</category>
+  <category>Wan</category>
+  <category>inference</category>
+  <category>benchmarking</category>
+  <guid>https://aja-ekapada.github.io/wan-2-2-faster-inference-blog/</guid>
+  <pubDate>Tue, 29 Dec 2026 10:00:00 GMT</pubDate>
+  <media:content url="https://aja-ekapada.github.io/wan-2-2-faster-inference-blog/figures/link_preview.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>FLUX Persona-in-Template Ad Generation</title>
   <dc:creator>Aja S.</dc:creator>

@@ -1,10 +1,16 @@
 [
   {
-    "listing": "/research/index.html",
+    "listing": "/index.html",
     "items": [
+      "/wan-2-2-faster-inference-blog/index.html",
       "/flux-persona-in-template/index.html",
       "/flux-lora-likeness/index.html",
-      "/clustering/index.html"
+      "/clustering/index.html",
+      "/continuous-time-generative-models/01-ito-bs-to-ddpm/index.html",
+      "/continuous-time-generative-models/02-variational-vs-score-matching/index.html",
+      "/continuous-time-generative-models/03-the-unification/index.html",
+      "/continuous-time-generative-models/04-flow-matching/index.html",
+      "/continuous-time-generative-models/05-rectified-flow-optimal-transport/index.html"
     ]
   },
   {
@@ -18,16 +24,12 @@
     ]
   },
   {
-    "listing": "/index.html",
+    "listing": "/research/index.html",
     "items": [
+      "/wan-2-2-faster-inference-blog/index.html",
       "/flux-persona-in-template/index.html",
       "/flux-lora-likeness/index.html",
-      "/clustering/index.html",
-      "/continuous-time-generative-models/01-ito-bs-to-ddpm/index.html",
-      "/continuous-time-generative-models/02-variational-vs-score-matching/index.html",
-      "/continuous-time-generative-models/03-the-unification/index.html",
-      "/continuous-time-generative-models/04-flow-matching/index.html",
-      "/continuous-time-generative-models/05-rectified-flow-optimal-transport/index.html"
+      "/clustering/index.html"
     ]
   }
 ]
