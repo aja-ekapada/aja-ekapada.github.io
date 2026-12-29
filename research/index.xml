@@ -21,7 +21,7 @@
   <title>FLUX Persona-in-Template Ad Generation</title>
   <dc:creator>Aja S.</dc:creator>
   <link>https://aja-ekapada.github.io/flux-persona-in-template/</link>
-  <description><![CDATA[ A staged search of ControlNet scales on FLUX.1-dev with a persona-LoRA (21 sweeps, 2,716 scored rows) that maps identity fidelity against template structure. ]]></description>
+  <description><![CDATA[ A staged ControlNet-scale search on FLUX.1-dev with a persona-LoRA (twenty-one arms, 2,716 scored rows) that maps identity fidelity against template structure. ]]></description>
   <category>ControlNet</category>
   <category>FLUX</category>
   <category>diffusion models</category>
