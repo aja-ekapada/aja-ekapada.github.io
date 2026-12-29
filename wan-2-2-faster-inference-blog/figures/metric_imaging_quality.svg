@@ -618,7 +618,7 @@ L 783 110.249922
     <text style="font-size: 11px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #444444" x="498.717648" y="380.927341" transform="rotate(-0 498.717648 380.927341)">4</text>
    </g>
    <g id="text_29">
-    <text style="font-size: 11px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #444444" x="503.720413" y="285.337334" transform="rotate(-0 503.720413 285.337334)">6</text>
+    <text style="font-size: 11px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #444444" x="492.720413" y="291.337334" transform="rotate(-0 492.720413 291.337334)">6</text>
    </g>
    <g id="text_30">
     <text style="font-size: 11px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #444444" x="508.721994" y="245.540422" transform="rotate(-0 508.721994 245.540422)">8</text>
@@ -636,7 +636,7 @@ L 783 110.249922
     <text style="font-size: 11px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #444444" x="598.932154" y="158.867892" transform="rotate(-0 598.932154 158.867892)">20</text>
    </g>
    <g id="text_35">
-    <text style="font-size: 11px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #444444" x="623.712731" y="213.3386" transform="rotate(-0 623.712731 213.3386)">50</text>
+    <text style="font-size: 11px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #444444" x="618.712731" y="231.3386" transform="rotate(-0 618.712731 231.3386)">50</text>
    </g>
    <g id="text_36">
     <text style="font-size: 11px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #444444" x="758.870986" y="136.572503" transform="rotate(-0 758.870986 136.572503)">50</text>

@@ -191,13 +191,13 @@ window.Quarto = {
 <meta property="og:site_name" content="Aja S.">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:alt" content="Nine charts, one per metric, each against generation latency for sampling steps {4, 6, 8, 20, 50} with and without guidance, with each metric's fastest non-inferior configuration ringed: they lie between 4 and 8 sampling steps, except for subject and first-frame consistency, where no faster configuration passes.">
+<meta property="og:image:alt" content="Nine charts, one per metric, each against generation latency for sampling steps {4, 6, 8, 20, 50} with and without guidance, with the fastest non-inferior configuration ringed for each of the eight tested metrics: they lie between 4 and 8 sampling steps, except for subject and first-frame consistency, where no faster configuration passes.">
 <meta name="twitter:title" content="Wan 2.2: Faster Inference Without Losing Quality">
 <meta name="twitter:description" content="Wan 2.2 TI2V-5B on an H100: 6–8 sampling steps lose no more imaging quality than the margin allows, and decoding determines the allocated peak memory.">
 <meta name="twitter:image" content="https://aja-ekapada.github.io/wan-2-2-faster-inference-blog/figures/link_preview.png">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
-<meta name="twitter:image:alt" content="Nine charts, one per metric, each against generation latency for sampling steps {4, 6, 8, 20, 50} with and without guidance, with each metric's fastest non-inferior configuration ringed: they lie between 4 and 8 sampling steps, except for subject and first-frame consistency, where no faster configuration passes.">
+<meta name="twitter:image:alt" content="Nine charts, one per metric, each against generation latency for sampling steps {4, 6, 8, 20, 50} with and without guidance, with the fastest non-inferior configuration ringed for each of the eight tested metrics: they lie between 4 and 8 sampling steps, except for subject and first-frame consistency, where no faster configuration passes.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://aja-ekapada.github.io/wan-2-2-faster-inference-blog/">
 </head>
@@ -387,7 +387,7 @@ Table&nbsp;1: The experiment’s setup.
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Timing</td>
-<td style="text-align: left;">CUDA events around text encoding, denoising and decoding, on every generation</td>
+<td style="text-align: left;">CUDA events around denoising and decoding on every generation, with text encoding timed once per prompt and added</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Quality</td>
@@ -953,7 +953,7 @@ Figure&nbsp;4: Aesthetic quality at 4, 8 and 20 sampling steps against the refer
 <p>I use two approaches to set the margin.</p>
 <p>For <strong>imaging quality, aesthetic quality and text alignment</strong>, I use thresholds calibrated against VBench’s human pairwise preferences. For each metric, the threshold is the score difference at which the fitted preference model predicts that the video with the higher score will be preferred 75% of the time. This gives the margin a human-preference interpretation, but it is not a threshold for what viewers can notice. Because the calibration is based on comparisons between different video-generation models, applying it to settings of the same model is a transfer assumption, so I treat these margins as provisional.</p>
 <p>The calibrated margins also have uncertainty. Each margin is estimated from a limited set of human comparisons, so another set would give a somewhat different value. Resampling the annotated prompts and refitting gives the margin’s 95% calibration interval, the range in which it plausibly lies. I therefore check the main conclusions at the lower and upper ends of each margin’s 95% calibration interval, rather than relying only on its point estimate. Where the conclusion changes across that interval, I report the sensitivity.</p>
-<p>For every other metric I use seed-spread margins. The VBench annotations did not provide a sufficiently reliable basis for transferring a human-preference margin for <strong>subject consistency, background consistency, dynamic degree and motion smoothness</strong>, and they do not cover <strong>first-frame consistency, warping error or period-4 flicker</strong> at all. A seed-spread margin is one standard deviation of the score across the 3 seeds of a prompt, pooled over every prompt and configuration, so it accepts a drop no larger than what changing the seed alone produces. It provides an operational criterion based on variation across random seeds, not a human-calibrated perceptual threshold.</p>
+<p>For every other metric I use seed-spread margins. The VBench annotations did not provide a sufficiently reliable basis for transferring a human-preference margin for <strong>subject consistency, background consistency, dynamic degree and motion smoothness</strong>, and they do not cover <strong>first-frame consistency or warping error</strong> at all. <strong>Period-4 flicker</strong> is counted rather than tested. A seed-spread margin is one standard deviation of the score across the 3 seeds of a prompt, pooled over every prompt and every text-to-video configuration at the baseline size with more than one seed, so it accepts a drop no larger than what changing the seed alone produces. It provides an operational criterion based on variation across random seeds, not a human-calibrated perceptual threshold.</p>
 <p>Throughout the results, non-inferior therefore means not worse than the reference by more than the stated margin. It does not mean identical, nor indistinguishable to every viewer.</p>
 </section>
 <section id="how-the-tests-are-used-in-taking-decisions" class="level4" data-number="3.1.5">
@@ -1047,7 +1047,7 @@ Figure&nbsp;4: Aesthetic quality at 4, 8 and 20 sampling steps against the refer
 <section id="frame-wise-quality-and-text-alignment-fastest-non-inferior-configurations-at-68-sampling-steps" class="level3" data-number="3.2">
 <h3 data-number="3.2" class="anchored" data-anchor-id="frame-wise-quality-and-text-alignment-fastest-non-inferior-configurations-at-68-sampling-steps"><span class="header-section-number">3.2</span> Frame-wise quality and text alignment: fastest non-inferior configurations at 6–8 sampling steps</h3>
 <p>When you watch a generated video, you notice how sharp it looks, how appealing it is, and how well it matches the prompt. Can we make generation faster without giving up too much on any of them?</p>
-<p>Each metric below has two charts. The first shows quality against generation latency on the left, with one line for each guidance setting. On the right, it shows the frontier, the configurations that offer the best speed–quality trade-offs. The second chart compares every configuration with the reference. The confidence intervals show both whether a score changed and whether it fell by more than the allowed margin. The ring marks the fastest non-inferior configuration.</p>
+<p>Each metric below has two charts. The first shows quality against generation latency on the left, with one line for each guidance setting and its points labeled by sampling steps. On the right, it shows the frontier, the configurations that offer the best speed–quality trade-offs. The second chart compares every configuration with the reference. The confidence intervals show both whether a score changed and whether it fell by more than the allowed margin. The ring marks the fastest non-inferior configuration.</p>
 <section id="imaging-quality-fastest-non-inferior-configuration-at-68-sampling-steps" class="level4" data-number="3.2.1">
 <h4 data-number="3.2.1" class="anchored" data-anchor-id="imaging-quality-fastest-non-inferior-configuration-at-68-sampling-steps"><span class="header-section-number">3.2.1</span> Imaging quality: fastest non-inferior configuration at 6–8 sampling steps</h4>
 <div class="callout callout-style-default callout-note callout-titled" title="Imaging quality data table">
@@ -1163,7 +1163,7 @@ Figure&nbsp;6: Each configuration’s difference in imaging quality from the ref
 </figcaption>
 </figure>
 </div>
-<p>At the calibrated margin, 6 sampling steps with guidance are enough to <span class="good">pass the imaging-quality test</span> (<a href="#fig-metric-imaging-quality" class="quarto-xref">Fig.&nbsp;5</a> and <a href="#fig-metric-imaging-quality-tests" class="quarto-xref">Fig.&nbsp;6</a>). At 8.56s instead of 32.08, generation takes 73% less time. The imaging-quality score is 0.127 lower. The configuration <span class="good">passes the non-inferiority test</span> because its 95% confidence interval [−0.179, −0.076] lies within the non-inferiority region starting at −0.191. The drop is statistically significant because the interval excludes zero, but statistical significance does not automatically mean a loss that matters.</p>
+<p>At the calibrated margin, 6 sampling steps with guidance are enough to <span class="good">pass the imaging-quality test</span> (<a href="#fig-metric-imaging-quality" class="quarto-xref">Fig.&nbsp;5</a> and <a href="#fig-metric-imaging-quality-tests" class="quarto-xref">Fig.&nbsp;6</a>). At 8.56s instead of 32.08, generation takes 73% less time. The imaging-quality score is 0.127 lower. The configuration <span class="good">passes the non-inferiority test</span> because its 95% confidence interval [−0.178, −0.076] lies within the non-inferiority region starting at −0.191. The drop is statistically significant because the interval excludes zero, but statistical significance does not automatically mean a loss that matters.</p>
 <p>There is a wrinkle, though. The margin itself is an estimate, not an exact boundary. Its 95% calibration interval gives us a range of plausible values, and the fastest passing configuration shifts slightly across that range.</p>
 <p>At the stricter end, the winner is 8 sampling steps with guidance. At the more generous end, it is 8 sampling steps without guidance. So the practical answer is not tied to one exact configuration but falls between 6 and 8 sampling steps, depending on how conservatively we set the margin.</p>
 </section>
@@ -1653,7 +1653,7 @@ Figure&nbsp;14: Each configuration’s difference in background consistency from
 </div>
 <p>Background consistency gives us a different result depending on whether guidance is enabled (<a href="#fig-metric-background-consistency" class="quarto-xref">Fig.&nbsp;13</a> and <a href="#fig-metric-background-consistency-tests" class="quarto-xref">Fig.&nbsp;14</a>). With guidance, 4 sampling steps come close but <span class="bad">fail the non-inferiority test</span>. The first guided configuration that passes is 6 sampling steps, taking 8.56s. Its score drops by 0.007, a drop that <span class="good">passes the non-inferiority test</span> and is only narrowly statistically significant. It’s another case, like imaging quality, where a statistically significant drop is not a meaningful loss by the chosen criterion.</p>
 <p>Without guidance, even 4 sampling steps <span class="inconclusive">pass</span>. The score is actually 0.002 higher than the reference, a difference that <span class="inconclusive">passes the non-inferiority test</span> and is not statistically significant. But remember from the start of this section that a good background-consistency score doesn’t tell the whole story as these videos barely move.</p>
-<p>Of the three consistency frontiers, this one is the least stable. When we split the prompts into two matched groups, only about half of the same configurations are selected. Both fastest non-inferior configurations are selected in both groups, though, so the result itself holds.</p>
+<p>Of the three consistency frontiers, this one is the least stable. When we split the prompts into two matched groups, only 5 of the 8 configurations on its frontier are selected in both. Both fastest non-inferior configurations are selected in both groups, though, so the result itself holds.</p>
 </section>
 <section id="first-frame-consistency-no-configuration-faster-than-the-reference-is-non-inferior" class="level4" data-number="3.3.3">
 <h4 data-number="3.3.3" class="anchored" data-anchor-id="first-frame-consistency-no-configuration-faster-than-the-reference-is-non-inferior"><span class="header-section-number">3.3.3</span> First-frame consistency: no configuration faster than the reference is non-inferior</h4>
@@ -2120,7 +2120,7 @@ Figure&nbsp;20: Each configuration’s difference in warping error from the refe
 </div>
 </div>
 </div>
-<p>Period-4 flicker is a brightness pulse every fourth frame, left by the VAE, which decodes frames in groups of four. Its score measures how strongly the pulse stands out from the rest of the frame-to-frame change, so it works as a detector rather than as an amount. A quiet video shows a small pulse clearly while a busy one hides a larger pulse. We therefore count how many of the 36 videos of each configuration show a significant pulse and leave flicker out of the non-inferiority comparison.</p>
+<p>Period-4 flicker is a pulse in the frame-to-frame change every fourth frame, which matches the VAE’s stride because it decodes frames in groups of four. Its score measures how strongly the pulse stands out from the rest of the frame-to-frame change, so it works as a detector rather than as an amount. A quiet video shows a small pulse clearly while a busy one hides a larger pulse. We therefore count how many of the 36 videos of each configuration show a significant pulse and leave flicker out of the non-inferiority comparison.</p>
 <div id="fig-flicker-peaks" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Period-4 flicker: present in every configuration">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-flicker-peaks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2684,11 +2684,11 @@ Figure&nbsp;25: One row per change and number of sampling steps, GGUF Q8_0 weigh
 <ul>
 <li>It stores the DiT’s weights and computes its activations as FP8 numbers instead of 16-bit ones.</li>
 <li>It cuts the time of each denoiser forward pass by 20–26%, so generation latency falls by 1.1s (−13%) at 8 sampling steps and by 6.7s (−21%) at 50.</li>
-<li>Allocated peak memory decreases by −5.0 GB from the baseline’s 34.8 GB.</li>
+<li>Allocated peak memory decreases by 5.0 GB from the baseline’s 34.8 GB.</li>
 </ul></li>
 <li><strong>Step cache</strong> <span class="citation" data-cites="diffusers_cache"><a href="#ref-diffusers_cache" role="doc-biblioref">[15]</a></span>
 <ul>
-<li>It compares the output of the DiT’s first block with that of the previous sampling step and, when it barely changes, reuses the cached result instead of running the remaining blocks.</li>
+<li>It compares the change the DiT’s first block makes with the same change at the last sampling step that ran every block and, when the two barely differ, reuses the cached result instead of running the remaining blocks.</li>
 <li>Compared with its eager generation it reduces generation latency by 13.7s (−31%) at 50 sampling steps but by only 4% at 8, within the 6% variation between eager processes.</li>
 <li>Allocated peak memory increases by +0.4 GB.</li>
 </ul></li>
@@ -2702,7 +2702,7 @@ Figure&nbsp;25: One row per change and number of sampling steps, GGUF Q8_0 weigh
 <ul>
 <li>It stores the DiT’s weights as 8-bit integers in the GGUF file format and converts them back during every denoiser forward pass.</li>
 <li>It does not reduce the time of a denoiser forward pass either, and generation latency decreases by 2% at 8 sampling steps and 3% at 50, within the ±7% variation across processes.</li>
-<li>Allocated peak memory decreases by −4.5 GB.</li>
+<li>Allocated peak memory decreases by 4.5 GB.</li>
 <li>It was tested separately, in the precision arm.</li>
 </ul></li>
 </ul>
@@ -2715,19 +2715,19 @@ Figure&nbsp;25: One row per change and number of sampling steps, GGUF Q8_0 weigh
 <ul>
 <li>It replaces the VAE’s decoder with a tiny decoder designed for this model’s VAE.</li>
 <li>It reduces decoding time by 4.4s (−99%), so generation latency falls by 4.7s (−53%) at 8 sampling steps and by 6.0s (−19%) at 50.</li>
-<li>Allocated peak memory decreases by −18.2 GB.</li>
+<li>Allocated peak memory decreases by 18.2 GB.</li>
 </ul></li>
 <li><strong>bfloat16 decoding</strong>
 <ul>
 <li>It runs the VAE decoder in bfloat16 instead of float32, which halves the storage per value.</li>
 <li>It reduces decoding time by 1.9s (−43%), so generation latency falls by 1.9s (−22%) at 8 sampling steps but by only 6% at 50, within the ±7% variation across processes.</li>
-<li>Allocated peak memory decreases by −12.3 GB.</li>
+<li>Allocated peak memory decreases by 12.3 GB.</li>
 </ul></li>
 <li><strong>Tiled decoding</strong>
 <ul>
 <li>It splits the latent into smaller pieces and decodes them one after another instead of all at once.</li>
 <li>It increases decoding time by 4.5s (+100%), so generation latency rises by 4.2s (+48%) at 8 sampling steps and by 2.9s (+9%) at 50.</li>
-<li>Allocated peak memory decreases by −19.3 GB.</li>
+<li>Allocated peak memory decreases by 19.3 GB.</li>
 </ul></li>
 </ul>
 <p>FP8 quantization and the lightweight decoder directly address the two main sources of latency, denoising and decoding. FP8 makes each denoiser pass faster, and the lightweight decoder almost eliminates its own processing cost while substantially reducing peak memory. The step cache helps only when there are enough sampling steps to make reuse worthwhile, and bfloat16 decoding cuts decoding time by 43% while reducing peak memory. Neither FlashAttention-3 nor GGUF Q8_0 speeds up denoising in this setup, and tiled decoding trades latency for the lowest peak memory.</p>
@@ -3068,7 +3068,7 @@ Figure&nbsp;26: One row per change and number of sampling steps, GGUF Q8_0 weigh
 </figure>
 </div>
 <p>At both 8 and 50 sampling steps every tested change is non-inferior on all eight tested metrics, so none makes a metric worse than the baseline by more than its margin (<a href="#fig-optimised-quality" class="quarto-xref">Fig.&nbsp;26</a>). All 112 differences are small, 74 of them losses and 38 gains. Of these, 17 losses are statistically significant, 8 of them for the lightweight decoder, and so are 8 gains.</p>
-<p>The lightweight decoder needs a closer look. At 8 sampling steps, 28 of the 36 videos carry a period-4 pulse, a brightness variation that repeats every four frames and matches the VAE’s temporal stride. That is 6 more than its baseline (<a href="#fig-optimised-quality" class="quarto-xref">Fig.&nbsp;26</a>), while every other change changes the count by 3 or fewer. At 50 sampling steps the lightweight decoder has one fewer than its baseline. The pulse is counted rather than tested against a margin, so the non-inferiority result above does not cover it.</p>
+<p>The lightweight decoder needs a closer look. At 8 sampling steps, 28 of the 36 videos carry a period-4 pulse, a variation that repeats every four frames and matches the VAE’s temporal stride. That is 6 more than its baseline (<a href="#fig-optimised-quality" class="quarto-xref">Fig.&nbsp;26</a>), while every other change changes the count by 3 or fewer. At 50 sampling steps the lightweight decoder has one fewer than its baseline. The pulse is counted rather than tested against a margin, so the non-inferiority result above does not cover it.</p>
 <p>The takeaway is encouraging. The metrics show no loss beyond the chosen margins, but that does not make every change visually indistinguishable, so the videos still need a look, particularly for the lightweight decoder.</p>
 </section>
 </section>
@@ -3189,7 +3189,7 @@ Figure&nbsp;27: Timed pipeline stages (text encoding, denoising and decoding) fo
 </figcaption>
 </figure>
 </div>
-<p>With FP8 and the lightweight decoder together, generation latency at 20 sampling steps falls by 6.4s (−42%) to 8.76s (<a href="#fig-stack-latency" class="quarto-xref">Fig.&nbsp;27</a>), almost exactly the 8.79s of the baseline at 8 sampling steps. Allocated peak memory decreases by −23.2 GB, to a third of the baseline’s 34.8 GB.</p>
+<p>With FP8 and the lightweight decoder together, generation latency at 20 sampling steps falls by 6.45s (−42%) to 8.76s (<a href="#fig-stack-latency" class="quarto-xref">Fig.&nbsp;27</a>), almost exactly the 8.79s of the baseline at 8 sampling steps. Allocated peak memory decreases by 23.2 GB, to a third of the baseline’s 34.8 GB.</p>
 </section>
 <section id="impact-on-quality-1" class="level4" data-number="4.2.2">
 <h4 data-number="4.2.2" class="anchored" data-anchor-id="impact-on-quality-1"><span class="header-section-number">4.2.2</span> Impact on quality</h4>
@@ -3642,8 +3642,8 @@ Figure&nbsp;30: Imaging quality’s start − end difference (left) and its abso
 <p>At 49 frames, guidance disabled, there is even less evidence of a downward trend. At 6, 8, 20 and 50 sampling steps, the confidence intervals all include zero. At 4 sampling steps, the result goes in the opposite direction, as the final frames score 0.034 points higher than the first, with a confidence interval of [0.015, 0.053] points.</p>
 <p>That does not mean the videos are temporally uniform. Ignoring direction, the start and end differ by 0.034 to 0.066 in every configuration. The other frames serve as a yardstick here. Two random sets of frames of the same size from the same clip differ by only 0.007 to 0.020, and two windows at random positions by 0.018 to 0.040. So on average frame quality varies over a video more than chance would produce, even when there is no consistent direction to that change.</p>
 <p>The more striking finding appears when looking beyond the start and end points. At 49 frames, flicker repeating every four frames is worst at 4 sampling steps with guidance disabled, where 32 of the 36 videos show it. From 6 sampling steps up it drops to 9 to 18 videos.</p>
-<p>Guidance does not cure it, though. With guidance enabled, 17 to 25 videos show it at each number of sampling steps, more than without guidance from 6 sampling steps up, and the reference at 50 sampling steps has the most, 25 (<a href="#fig-flicker-peaks" class="quarto-xref">Fig.&nbsp;21</a>). The 121-frame clips with guidance enabled fall in the same range. This periodic brightness variation matches the VAE’s temporal stride.</p>
-<p>An average imaging-quality score can largely smooth over a repeating artifact like this. The brightness fluctuates from frame to frame, while the whole-video average may barely move. The start-to-end differences in <a href="#fig-drift-spine" class="quarto-xref">Fig.&nbsp;30</a> cannot capture it either, so only the frame-by-frame analysis reveals it.</p>
+<p>Guidance does not cure it, though. With guidance enabled, 17 to 25 videos show it at each number of sampling steps, more than without guidance from 6 sampling steps up, and the reference at 50 sampling steps has the most, 25 (<a href="#fig-flicker-peaks" class="quarto-xref">Fig.&nbsp;21</a>). The 121-frame clips with guidance enabled fall in the same range. This periodic variation matches the VAE’s temporal stride.</p>
+<p>An average imaging-quality score can largely smooth over a repeating artifact like this. The pulse recurs every fourth frame, while the whole-video average may barely move. The start-to-end differences in <a href="#fig-drift-spine" class="quarto-xref">Fig.&nbsp;30</a> cannot capture it either, so only the frame-by-frame analysis reveals it.</p>
 </section>
 <section id="sec-face-drift" class="level3" data-number="6.2">
 <h3 data-number="6.2" class="anchored" data-anchor-id="sec-face-drift"><span class="header-section-number">6.2</span> In image-to-video, the face drifts</h3>

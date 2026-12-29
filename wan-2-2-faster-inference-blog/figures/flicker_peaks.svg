@@ -218,7 +218,7 @@ L 783 95.864961
      </g>
     </g>
     <g id="text_13">
-     <text style="font-size: 12px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="34.240547" y="247.364961" transform="rotate(-90 34.240547 247.364961)">period-4 flicker</text>
+     <text style="font-size: 12px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="34.240547" y="247.364961" transform="rotate(-90 34.240547 247.364961)">videos with a period-4 pulse</text>
     </g>
    </g>
    <g id="line2d_23">
@@ -345,7 +345,7 @@ z
     </g>
    </g>
    <g id="text_14">
-    <text style="font-size: 11px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #444444" x="210.787307" y="252.781628" transform="rotate(-0 210.787307 252.781628)">4</text>
+    <text style="font-size: 11px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #444444" x="205.787307" y="270.781628" transform="rotate(-0 205.787307 270.781628)">4</text>
    </g>
    <g id="line2d_25">
     <g clip-path="url(#p603388bc25)">
@@ -353,7 +353,7 @@ z
     </g>
    </g>
    <g id="text_15">
-    <text style="font-size: 11px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #444444" x="241.799859" y="235.948294" transform="rotate(-0 241.799859 235.948294)">6</text>
+    <text style="font-size: 11px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #444444" x="236.799859" y="231.948294" transform="rotate(-0 236.799859 231.948294)">6</text>
    </g>
    <g id="line2d_26">
     <g clip-path="url(#p603388bc25)">
@@ -433,7 +433,7 @@ z
     <text style="font-size: 11px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #444444" x="448.143932" y="244.364961" transform="rotate(-0 448.143932 244.364961)">50</text>
    </g>
    <g id="text_24">
-    <text style="font-weight: bold; font-size: 12px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="421.5" y="89.344961" transform="rotate(-0 421.5 89.344961)">period-4 flicker vs. generation latency</text>
+    <text style="font-weight: bold; font-size: 12px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="421.5" y="89.344961" transform="rotate(-0 421.5 89.344961)">videos with a period-4 pulse vs. generation latency</text>
    </g>
   </g>
   <g id="text_25">
